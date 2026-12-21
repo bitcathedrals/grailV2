@@ -11,8 +11,6 @@
 
 (require 'eglot)
 
-(require 'puni)
-
 (require 'syntax-move)
 
 (setq indent-tabs-mode nil)
@@ -85,13 +83,19 @@
     (when fn-search
         (set (make-local-variable 'programming-generic/buffer-functions) fn-search))
 
-    (custom-key-group "syntax" "k" nil
-        ("<right>" . puni-forward-kill-word)
-        ("<left>"  . puni-backward-kill-word)
-        ("<up>"    . puni-kill-line)
-        ("<down>"  . puni-backward-kill-line)
-        ("b"       . puni-beginning-of-sexp)
-        ("e"       . puni-end-of-sexp) )
+    (grail-ignore
+     "programming-generic load/configure puni navigation"
+     "load + bind keys"
+
+     (require 'puni)
+
+     (custom-key-group "syntax" "k" nil
+		       ("<right>" . puni-forward-kill-word)
+		       ("<left>"  . puni-backward-kill-word)
+		       ("<up>"    . puni-kill-line)
+		       ("<down>"  . puni-backward-kill-line)
+		       ("b"       . puni-beginning-of-sexp)
+		       ("e"       . puni-end-of-sexp))))
 
     (custom-key-group "coding" "x" nil
         ("c" . toggle-comment-region)
