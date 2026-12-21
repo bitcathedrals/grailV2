@@ -222,12 +222,6 @@
 	branch = master
 	ignore = dirty
 
-[submodule "emacs/dist/git/emacs-lsp-scheme"]
-	path = emacs/dist/git/emacs-lsp-scheme
-	url = https://codeberg.org/rgherdt/emacs-lsp-scheme.git
-	branch = main
-	ignore = dirty
-
 [submodule "emacs/dist/git/lsp-mode"]
 	path = emacs/dist/git/lsp-mode
 	url = https://github.com/emacs-lsp/lsp-mode.git
