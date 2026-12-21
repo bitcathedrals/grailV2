@@ -35,8 +35,6 @@
 (add-hook 'lsp-mode-hook #'lsp-lens-mode)
 (setq lsp-signature-render-documentation nil)
 
-(require 'helm-lsp)
-
 ;; Trigger completion immediately.
 (setq company-idle-delay 0)
 
