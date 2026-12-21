@@ -111,8 +111,9 @@
         "configure mic-paren which performs background highlighting"
 
         (require 'mic-paren)
-        (paren-activate)
 
+        (paren-activate)
+	
         (set-face-background 'paren-face-match grail-micparen-background)
         (set-face-foreground 'paren-face-match "SandyBrown")
 
@@ -178,7 +179,6 @@
 
         (set-face-background 'ediff-even-diff-B diff-even-bg)
         (set-face-foreground 'ediff-even-diff-B diff-even-fg)
-
         (set-face-background 'ediff-even-diff-C diff-even-bg)
         (set-face-foreground 'ediff-even-diff-C diff-even-fg)
 
@@ -216,23 +216,27 @@
   "
     (interactive)
 
-    (set-face-background 'magit-diff-removed-highlight "black")
-    (set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
+    (grail-ignore
+        "Load and configure magit"
+        "theme magit"
 
-    (set-face-background 'magit-diff-context-highlight "grey25")
-    (set-face-foreground 'magit-diff-context-highlight "grey75")
+	(set-face-background 'magit-diff-removed-highlight "black")
+	(set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
 
-    (set-face-background 'magit-diff-added-highlight "orange4")
-    (set-face-foreground 'magit-diff-added-highlight "grey75")
+	(set-face-background 'magit-diff-context-highlight "grey25")
+	(set-face-foreground 'magit-diff-context-highlight "grey75")
 
-    (set-face-background 'magit-diff-removed "DarkOrange4")
-    (set-face-foreground 'magit-diff-removed "goldenrod1")
+	(set-face-background 'magit-diff-added-highlight "orange4")
+	(set-face-foreground 'magit-diff-added-highlight "grey75")
 
-    (set-face-background 'magit-diff-context "grey25")
-    (set-face-foreground 'magit-diff-context "grey80")
+	(set-face-background 'magit-diff-removed "DarkOrange4")
+	(set-face-foreground 'magit-diff-removed "goldenrod1")
 
-    (set-face-background 'magit-diff-added "wheat4")
-    (set-face-foreground 'magit-diff-added "grey90"))
+	(set-face-background 'magit-diff-context "grey25")
+	(set-face-foreground 'magit-diff-context "grey80")
+
+	(set-face-background 'magit-diff-added "wheat4")
+	(set-face-foreground 'magit-diff-added "grey90")))
 
 (defun display-faces-for-whitespace-mode ()
     (set-face-background 'whitespace-tab "red")
@@ -248,20 +252,27 @@
     (set-face-attribute 'whitespace-trailing nil :inverse-video nil))
 
 (defun display-faces-for-helm ()
-    (set-face-background 'helm-source-header "black")
-    (set-face-foreground 'helm-source-header "DeepSkyBlue4")
+    (interactive)
+    (grail-ignore
+       "Load and configure helm"
+       "theme helm"
 
-    (set-face-background 'helm-visible-mark "black")
-    (set-face-foreground 'helm-visible-mark "orange1")
+       (require 'helm)
 
-    (set-face-background 'helm-header "black")
-    (set-face-foreground 'helm-header "LightSteelBlue")
+       (set-face-background 'helm-source-header "black")
+       (set-face-foreground 'helm-source-header "DeepSkyBlue4")
 
-    (set-face-background 'helm-candidate-number "black")
-    (set-face-foreground 'helm-candidate-number "firebrick1")
+       (set-face-background 'helm-visible-mark "black")
+       (set-face-foreground 'helm-visible-mark "orange1")
 
-    (set-face-background 'helm-selection "grey20")
-    (set-face-foreground 'helm-selection "LightSteelBlue"))
+       (set-face-background 'helm-header "black")
+       (set-face-foreground 'helm-header "LightSteelBlue")
+
+       (set-face-background 'helm-candidate-number "black")
+       (set-face-foreground 'helm-candidate-number "firebrick1")
+
+       (set-face-background 'helm-selection "grey20")
+       (set-face-foreground 'helm-selection "LightSteelBlue")))
 
 (defun display-faces-for-paren ()
     (set-face-background 'paren-face-match "grey15"))
@@ -295,17 +306,15 @@
     (require 'ediff)
     (display-faces-for-ediff)
 
-    (require 'magit)
     (display-faces-for-magit)
 
     (require 'whitespace)
     (display-faces-for-whitespace-mode)
 
-    (require 'helm)
     (display-faces-for-helm)
 
-    (require 'mic-paren)
-    (display-faces-for-paren)
+    ;; face doesn't exist
+    ;; (display-faces-for-paren)
 
     (require 'flyspell)
     (display-faces-for-flyspell)
