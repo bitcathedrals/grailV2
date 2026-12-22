@@ -211,10 +211,7 @@
         'python/environment-default)
 
     (dwim-tab-localize-context
-        (dwim-tab-make-expander 'dwim-tab/after-word 'elgot-completion-at-point))
-
-    ;; should work without this , but python doesn't. Too tired to track down the real issue.
-    (font-lock-mode 1))
+        (dwim-tab-make-expander 'dwim-tab/after-word 'elgot-completion-at-point)))
 
 (add-hook
     (if (use-tree-sitter 'python)

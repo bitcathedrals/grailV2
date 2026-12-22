@@ -67,6 +67,5 @@
     (turn-on-dwim-tab 'lisp-indent-line))
 
 (add-hook 'scheme-mode-hook 'profile/scheme-setup)
-(add-hook 'scheme-mode-hook #'font-lock-mode)
 
 (provide 'profile/scheme)
