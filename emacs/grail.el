@@ -72,7 +72,7 @@
                                   (t               (pp-to-string info)) )) ))
 
             ;; put in both messages and the scratch buffer
-            (message report)
+            (message "%s" report)
             (insert (concat "; " report)) )
 
         (insert "\n\n") ))
@@ -193,15 +193,14 @@
 (defmacro grail-backtrace (where what &rest body)
     `(let ((captured-bt nil))
          (condition-case err
-	               (handler-bind ((error (lambda (err)
-				                                   (setq captured-bt (backtrace-to-string)))))
+                (handler-bind ((error (lambda (err)
+                                       (setq captured-bt (backtrace-to-string)))))
                      (progn ,@body)
-	                   t)
+                    t)
              (error
-	            (progn
-	                (message "grail error+backtrace: %S\nBacktrace:\n%s" err captured-bt)
-	                nil)))))
-
+             (progn
+                 (grail-report-error ,where ,what (format "grail error+backtrace: %S\nBacktrace:\n%s" err captured-bt))
+                 nil)))))
 ;;
 ;; path handling
 ;;
