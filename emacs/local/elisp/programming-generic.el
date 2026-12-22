@@ -11,10 +11,19 @@
 
 (require 'eglot)
 
-(require 'syntax-move)
+;; keep this as a reference.
 
-(setq indent-tabs-mode nil)
-(setq-default indent-tabs-mode nil)
+;; (when (not (grail-backtrace
+;; 	    "programming-generic configuration"
+;; 	    "loading syntax-move"
+;; 	    (require 'syntax-move)))
+;;   (defun syntax-mode/bind-for-mode (mode)))
+
+(when (not (grail-ignore
+	    "programming-generic configuration"
+	    "loading syntax-move"
+	    (require 'syntax-move)))
+  (defun syntax-mode/bind-for-mode (mode)))
 
 ;;
 ;; some generic code editing stuff
@@ -78,33 +87,19 @@
 
     (display-line-numbers-mode)
 
-    (syntax-move/bind-lang lang)
-
     (when fn-search
         (set (make-local-variable 'programming-generic/buffer-functions) fn-search))
 
-    (grail-ignore
-     "programming-generic load/configure puni navigation"
-     "load + bind keys"
-
-     (require 'puni)
-
-     (custom-key-group "syntax" "k" nil
-		       ("<right>" . puni-forward-kill-word)
-		       ("<left>"  . puni-backward-kill-word)
-		       ("<up>"    . puni-kill-line)
-		       ("<down>"  . puni-backward-kill-line)
-		       ("b"       . puni-beginning-of-sexp)
-		       ("e"       . puni-end-of-sexp))))
-
     (custom-key-group "coding" "x" nil
-        ("c" . toggle-comment-region)
-        ("f" . xref-find-definitions)
-        ("a" . xref-find-apropos)
-        ("w" . xref-find-definitions-other-window)
-        ("p" . xref-go-back)
-        ("n" . xref-go-forward)
-        ("g" . search-buffer-functions) )
+		      ("c" . toggle-comment-region)
+		      ("f" . xref-find-definitions)
+		  ("a" . xref-find-apropos)
+		  ("w" . xref-find-definitions-other-window)
+		  ("p" . xref-go-back)
+		  ("n" . xref-go-forward)
+		  ("g" . search-buffer-functions))
+
+    (syntax-mode/bind-for-mode mode-name)
 
     (buffer-ring/add (or mode-name (symbol-name major-mode)))
     (buffer-ring/local-keybindings)
@@ -116,7 +111,7 @@
         ("s" . hs-show-all)
         ("f" . hs-toggle-hiding)
         ("b" . hs-hide-block-at-point)
-        ("c" . hs-show-block)) )
+        ("c" . hs-show-block)))
 
 (defun get-clean-report-buffer ()
     (let
