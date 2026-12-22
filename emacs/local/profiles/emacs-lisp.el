@@ -7,12 +7,6 @@
 (defconst elisp/mode-name "elisp-mode")
 
 ;;
-;; global settings
-;;
-
-(setq lisp-indent-offset 4)
-
-;;
 ;; search functions
 ;;
 
