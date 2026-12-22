@@ -179,15 +179,16 @@
 
 (defmacro grail-ignore ( where what &rest body )
   `(condition-case trap-error
-       (progn ,@body)
+       (progn ,@body
+          t)
 
      ('grail-fail
       (grail-report-error ,where ,what trap-error)
-      nil )
+      nil)
 
      ('error
       (grail-report-error ,where ,what trap-error)
-      nil) ))
+      nil)))
 
 (defmacro grail-backtrace (where what &rest body)
   `(let ((captured-bt nil))
