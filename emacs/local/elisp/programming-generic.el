@@ -91,7 +91,7 @@
         ("n" . xref-go-forward)
         ("g" . search-buffer-functions))
 
-    (syntax-mode/bind-for-mode mode-name)
+    (syntax-mode/bind-for-mode lang)
 
     (buffer-ring/add (or mode-name (symbol-name major-mode)))
     (buffer-ring/local-keybindings)
