@@ -30,6 +30,7 @@
 
   undo-no-redo t)
 
+(setq font-lock-maximum-decoration t)
 (global-font-lock-mode 1)
 
 (transient-mark-mode -1)
