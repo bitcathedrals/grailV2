@@ -7,6 +7,18 @@
 (make-variable-buffer-local 'syntax-move/down)
 (make-variable-buffer-local 'syntax-move/mark)
 
+(defun syntax-mode/bind-for-mode (mode)
+  (syntax-move/bind-lang lang)
+
+  (custom-key-group "syntax" "k" nil
+		    ("<right>" . puni-forward-kill-word)
+		    ("<left>"  . puni-backward-kill-word)
+		    ("<up>"    . puni-kill-line)
+		    ("<down>"  . puni-backward-kill-line)
+		    ("b"       . puni-beginning-of-sexp)
+		    ("e"       . puni-end-of-sexp)))
+
+
 (defun syntax-move/error-msg ( msg &rest info )
   (message "syntax-move Error: %s %s" msg
     (if info
