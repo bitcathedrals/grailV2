@@ -1,5 +1,7 @@
 ;; -*-no-byte-compile: t; -*-
 
+(defconst my-tab-width 4 "my tab indention")
+
 (require 'buffer-ring)
 
 (require 'programming-generic)
@@ -21,19 +23,22 @@
 (setq use-tree-sitter nil)
 
 (defun use-tree-sitter (lang)
-  (and
-   (eq use-tree-sitter t)
-   (treesit-language-available-p lang)))
+    (and
+     (eq use-tree-sitter t)
+     (treesit-language-available-p lang)))
 
 (require 'eglot)
 
-(require 'lsp-mode)
-(require 'lsp-lens)
-(require 'lsp-modeline)
-(require 'lsp-headerline)
+;; (grail-ignore
+;;  "programming.el
+;;   loading lsp support"
+;;  (require 'lsp-mode)
+;;  (require 'lsp-lens)
+;;  (require 'lsp-modeline)
+;;  (require 'lsp-headerline)
 
-(add-hook 'lsp-mode-hook #'lsp-lens-mode)
-(setq lsp-signature-render-documentation nil)
+;;  (add-hook 'lsp-mode-hook #'lsp-lens-mode)
+;; (setq lsp-signature-render-documentation nil))
 
 ;; Trigger completion immediately.
 (setq company-idle-delay 0)
@@ -43,7 +48,9 @@
 
 (electric-indent-mode 0)
 
-(setq-default tab-width 4)
+(setq-default tab-width my-tab-width)
+(setq-default indent-tabs-mode nil)
+(setq-default lisp-body-indent my-tab-width)
 
 ;; programming packages not dependent on third party support
 
@@ -52,7 +59,7 @@
 
 ;; higher level functionality
 
-(use-grail-profiles 1 "emacs-lisp" "common-lisp" "scheme" "shell-scripting" "python")
+;; (use-grail-profiles 1 "emacs-lisp" "common-lisp" "scheme" "shell-scripting" "python")
 
 ;; advanced functionality
 
@@ -65,7 +72,7 @@
 ;;
 
 (defun makefile-tuning ()
-  (setq indent-tabs-mode t))
+    (setq indent-tabs-mode t))
 
 (add-hook 'makefile-mode-hook 'makefile-tuning)
 
@@ -73,44 +80,44 @@
 
 
 (setq auto-mode-alist (if (use-tree-sitter 'c)
-                        (append '(("\\.c\\'" . c-ts-mode)) auto-mode-alist)
-                        (append '(("\\.c\\'" . c-mode)) auto-mode-alist)))
+                              (append '(("\\.c\\'" . c-ts-mode)) auto-mode-alist)
+                          (append '(("\\.c\\'" . c-mode)) auto-mode-alist)))
 
 (setq auto-mode-alist (if (use-tree-sitter 'cpp)
-                        (append '(("\\.cc\\'"      . c++-ts-mode)
-                                  ("\\.cpp\\'"     . c++-ts-mode)
-                                  ("\\.h\\'"       . c++-ts-mode)) auto-mode-alist)
-                        (append '(("\\.cc\\'"      . c++-mode)
-                                  ("\\.cpp\\'"     . c++-mode)
-                                  ("\\.h\\'"       . c++-mode)) auto-mode-alist)))
+                              (append '(("\\.cc\\'"      . c++-ts-mode)
+									    ("\\.cpp\\'"     . c++-ts-mode)
+									    ("\\.h\\'"       . c++-ts-mode)) auto-mode-alist)
+                          (append '(("\\.cc\\'"      . c++-mode)
+                                    ("\\.cpp\\'"     . c++-mode)
+                                    ("\\.h\\'"       . c++-mode)) auto-mode-alist)))
 
 (defun cc-syntax-offset ()
-  (interactive)
+    (interactive)
 
-  (c-set-offset 'substatement-open 0)
-  (c-set-offset 'defun-open 0))
+    (c-set-offset 'substatement-open 0)
+    (c-set-offset 'defun-open 0))
 
 (add-hook 'c-mode-common-hook 'cc-syntax-offset)
 
 (defun c-mode-generic-setup ()
-  (setq
-    c-basic-offset 4
-    indent-tabs-mode nil)
+    (setq
+     c-basic-offset my-tab-width
+     indent-tabs-mode nil)
 
-  (setq c-default-style '((c++-mode . "stroustrup")
-                          (c-mode . "linux")
-                          (other . "k&r")))
+    (setq c-default-style '((c++-mode . "stroustrup")
+                            (c-mode . "linux")
+                            (other . "k&r")))
 
-  (c-toggle-auto-hungry-state 1))
+    (c-toggle-auto-hungry-state 1))
 
 (add-hook 'c-mode-common-hook 'c-mode-generic-setup t)
 
 (defconst c-mode-name "C")
 
 (defun c-mode-setup ()
-  (programming-mode-generic 'c))
+    (programming-mode-generic 'c))
 
- (add-hook 'c-mode-hook 'c-mode-setup t)
+(add-hook 'c-mode-hook 'c-mode-setup t)
 
 (defconst c-mode-name "C++")
 
@@ -130,26 +137,26 @@
 (require 'sh-script)
 
 (setq auto-mode-alist (append
-                        (if (use-tree-sitter 'bash)
-                          '(("\\.sh\\'" . bash-ts-mode))
-                          '(("\\.sh\\'" . bash-mode)))
-                        auto-mode-alist))
+                       (if (use-tree-sitter 'bash)
+                               '(("\\.sh\\'" . bash-ts-mode))
+                           '(("\\.sh\\'" . bash-mode)))
+                       auto-mode-alist))
 
 (defun shell-mode-functions ()
-  "shell-mode-functions
+    "shell-mode-functions
 
    occur all the functions in a shell mode buffer
   "
-  (interactive)
-  (occur "function.*"))
+    (interactive)
+    (occur "function.*"))
 
 (defun shell-mode-setup ()
-  "shell-mode-setup
+    "shell-mode-setup
 
    setup shell mode with enhanced features
   "
-  (interactive)
-  (programming-mode-generic 'shell 'shell-mode-functions))
+    (interactive)
+    (programming-mode-generic 'shell 'shell-mode-functions))
 
 (add-hook 'shell-mode-hook 'shell-mode-setup)
 
@@ -158,24 +165,24 @@
 ;;
 
 (setq auto-mode-alist (append
-                        (if (use-tree-sitter 'python)
-                          '(("\\.py\\'" . python-ts-mode))
-                          '(("\\.py\\'" . python-mode)))
-                        auto-mode-alist))
+                       (if (use-tree-sitter 'python)
+                               '(("\\.py\\'" . python-ts-mode))
+                           '(("\\.py\\'" . python-mode)))
+                       auto-mode-alist))
 
 (defun python/mode-functions ()
-  "python-mode-functions
+    "python-mode-functions
 
    occur all the functions in a python mode buffer
   "
-  (interactive)
+    (interactive)
 
-  (occur "def.*"))
+    (occur "def.*"))
 
 (setq
-  eldoc-documentation-strategy 'ignore
-  global-eldoc-mode nil
-  eldoc-documentation-functions nil)
+ eldoc-documentation-strategy 'ignore
+ global-eldoc-mode nil
+ eldoc-documentation-functions nil)
 
 ;; (setq eglot-ignored-server-capabilities '(:completionProvider))
 
@@ -184,33 +191,33 @@
 (defconst python/mode-name "python")
 
 (defun python/mode-setup ()
-  "python-mode-setup
+    "python-mode-setup
 
    setup python-mode enhanced features.
   "
-  (interactive)
+    (interactive)
 
-  (eglot-ensure)
-  (company-mode)
+    (eglot-ensure)
+    (company-mode)
 
-  (programming-mode-generic 'python 'python/mode-functions))
+    (programming-mode-generic 'python 'python/mode-functions))
 
 (add-hook
-  (if (treesit-language-available-p 'python)
-    'python-ts-mode-hook
-    'python-mode-hook)
+ (if (treesit-language-available-p 'python)
+         'python-ts-mode-hook
+     'python-mode-hook)
 
-  'python/mode-setup)
+ 'python/mode-setup)
 
 ;;
 ;; java
 ;;
 
 (setq auto-mode-alist (append
-                        (if (use-tree-sitter 'java)
-                          '(("\\.java\\'" . java-ts-mode))
-                          '(("\\.java\\'" . java-mode)))
-                        auto-mode-alist))
+                       (if (use-tree-sitter 'java)
+                               '(("\\.java\\'" . java-ts-mode))
+                           '(("\\.java\\'" . java-mode)))
+                       auto-mode-alist))
 ;;
 ;; scheme
 ;;
@@ -226,14 +233,14 @@
 (defconst html-mode-config/name "html")
 
 (setq auto-mode-alist (append
-                        (if (use-tree-sitter 'html)
-                          '(("\\.html\\'" . html-ts-mode))
-                          '(("\\.html\\'" . html-mode)))
-                        auto-mode-alist))
+                       (if (use-tree-sitter 'html)
+                               '(("\\.html\\'" . html-ts-mode))
+                           '(("\\.html\\'" . html-mode)))
+                       auto-mode-alist))
 
 (defun html-mode/configuration ()
-  (programming-mode-generic 'html nil html-mode-config/name)
+    (programming-mode-generic 'html nil html-mode-config/name)
 
-  (dwim-tab-make-expander 'dwim-tab/after-word 'complete-at-point))
+    (dwim-tab-make-expander 'dwim-tab/after-word 'complete-at-point))
 
 (add-hook 'html-mode-hook 'html-mode/configuration)
