@@ -113,7 +113,7 @@
         (require 'mic-paren)
 
         (paren-activate)
-	
+
         (set-face-background 'paren-face-match grail-micparen-background)
         (set-face-foreground 'paren-face-match "SandyBrown")
 
@@ -219,24 +219,25 @@
     (grail-ignore
         "Load and configure magit"
         "theme magit"
+        (require 'magit)
 
-	(set-face-background 'magit-diff-removed-highlight "black")
-	(set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
+        (set-face-background 'magit-diff-removed-highlight "black")
+        (set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
 
-	(set-face-background 'magit-diff-context-highlight "grey25")
-	(set-face-foreground 'magit-diff-context-highlight "grey75")
+        (set-face-background 'magit-diff-context-highlight "grey25")
+        (set-face-foreground 'magit-diff-context-highlight "grey75")
 
-	(set-face-background 'magit-diff-added-highlight "orange4")
-	(set-face-foreground 'magit-diff-added-highlight "grey75")
+        (set-face-background 'magit-diff-added-highlight "orange4")
+        (set-face-foreground 'magit-diff-added-highlight "grey75")
 
-	(set-face-background 'magit-diff-removed "DarkOrange4")
-	(set-face-foreground 'magit-diff-removed "goldenrod1")
+        (set-face-background 'magit-diff-removed "DarkOrange4")
+        (set-face-foreground 'magit-diff-removed "goldenrod1")
 
-	(set-face-background 'magit-diff-context "grey25")
-	(set-face-foreground 'magit-diff-context "grey80")
+        (set-face-background 'magit-diff-context "grey25")
+        (set-face-foreground 'magit-diff-context "grey80")
 
-	(set-face-background 'magit-diff-added "wheat4")
-	(set-face-foreground 'magit-diff-added "grey90")))
+        (set-face-background 'magit-diff-added "wheat4")
+        (set-face-foreground 'magit-diff-added "grey90")))
 
 (defun display-faces-for-whitespace-mode ()
     (set-face-background 'whitespace-tab "red")
@@ -254,25 +255,25 @@
 (defun display-faces-for-helm ()
     (interactive)
     (grail-ignore
-       "Load and configure helm"
-       "theme helm"
+        "Load and configure helm"
+        "theme helm"
 
-       (require 'helm)
+        (require 'helm)
 
-       (set-face-background 'helm-source-header "black")
-       (set-face-foreground 'helm-source-header "DeepSkyBlue4")
+        (set-face-background 'helm-source-header "black")
+        (set-face-foreground 'helm-source-header "DeepSkyBlue4")
 
-       (set-face-background 'helm-visible-mark "black")
-       (set-face-foreground 'helm-visible-mark "orange1")
+        (set-face-background 'helm-visible-mark "black")
+        (set-face-foreground 'helm-visible-mark "orange1")
 
-       (set-face-background 'helm-header "black")
-       (set-face-foreground 'helm-header "LightSteelBlue")
+        (set-face-background 'helm-header "black")
+        (set-face-foreground 'helm-header "LightSteelBlue")
 
-       (set-face-background 'helm-candidate-number "black")
-       (set-face-foreground 'helm-candidate-number "firebrick1")
+        (set-face-background 'helm-candidate-number "black")
+        (set-face-foreground 'helm-candidate-number "firebrick1")
 
-       (set-face-background 'helm-selection "grey20")
-       (set-face-foreground 'helm-selection "LightSteelBlue")))
+        (set-face-background 'helm-selection "grey20")
+        (set-face-foreground 'helm-selection "LightSteelBlue")))
 
 (defun display-faces-for-paren ()
     (set-face-background 'paren-face-match "grey15"))
@@ -380,17 +381,17 @@
 
 (defun grail-set-transparency (percent)
     (interactive "nEnter Percent: ")
-;;    (if
-;;        (string-equal system-type "darwin")
+    ;;    (if
+    ;;        (string-equal system-type "darwin")
     (set-frame-parameter (selected-frame) 'alpha `(,percent . ,percent)))
 ;;    (set-frame-parameter (selected-frame) 'alpha-background percent))
 
 (defun grail-default-transparency (percent)
-;; modern - (add-to-list 'default-frame-alist `(alpha-background . 'alpha-background ,percent)))
+    ;; modern - (add-to-list 'default-frame-alist `(alpha-background . 'alpha-background ,percent)))
     (add-to-list 'default-frame-alist `(alpha . (,percent . ,percent))))
 
 (defun show-fonts ()
-v    (interactive)
+    v    (interactive)
     (message (concat "available fonts: " (string-join (font-family-list (selected-frame)) "\n"))))
 
 (defun set-completed-font (font)
@@ -421,10 +422,10 @@ v    (interactive)
 
                     (put-text-property start (point) 'face `(:family ,font-name :height ,font-sample-height)))))
 
-             (dolist (font grail-font-family)
-                 (when (member font (font-family-list (selected-frame)))
-                     (message (concat "would write" font))
-                     (write-sample font)))))
+        (dolist (font grail-font-family)
+            (when (member font (font-family-list (selected-frame)))
+                (message (concat "would write" font))
+                (write-sample font)))))
 
 (provide 'graphical-display)
 
