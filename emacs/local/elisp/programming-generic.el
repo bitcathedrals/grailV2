@@ -11,19 +11,11 @@
 
 (require 'eglot)
 
-;; keep this as a reference.
-
-;; (when (not (grail-backtrace
-;; 	    "programming-generic configuration"
-;; 	    "loading syntax-move"
-;; 	    (require 'syntax-move)))
-;;   (defun syntax-mode/bind-for-mode (mode)))
-
 (when (not (grail-ignore
-	    "programming-generic configuration"
-	    "loading syntax-move"
-	    (require 'syntax-move)))
-  (defun syntax-mode/bind-for-mode (mode)))
+               "programming-generic configuration"
+               "loading syntax-move"
+               (require 'syntax-move)))
+    (defun syntax-mode/bind-for-mode (mode)))
 
 ;;
 ;; some generic code editing stuff
@@ -91,13 +83,13 @@
         (set (make-local-variable 'programming-generic/buffer-functions) fn-search))
 
     (custom-key-group "coding" "x" nil
-		      ("c" . toggle-comment-region)
-		      ("f" . xref-find-definitions)
-		  ("a" . xref-find-apropos)
-		  ("w" . xref-find-definitions-other-window)
-		  ("p" . xref-go-back)
-		  ("n" . xref-go-forward)
-		  ("g" . search-buffer-functions))
+        ("c" . toggle-comment-region)
+        ("f" . xref-find-definitions)
+        ("a" . xref-find-apropos)
+        ("w" . xref-find-definitions-other-window)
+        ("p" . xref-go-back)
+        ("n" . xref-go-forward)
+        ("g" . search-buffer-functions))
 
     (syntax-mode/bind-for-mode mode-name)
 
