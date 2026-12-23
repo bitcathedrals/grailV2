@@ -210,9 +210,9 @@
         (set-face-foreground 'ediff-fine-diff-Ancestor diff-merge-fg) ))
 
 (defun display-faces-for-magit ()
-    "display-faces-for-ediff
+    "display-faces-for-magit
 
-   set the ediff graphical colors
+     set the faces colors for magit
   "
     (interactive)
 
@@ -221,23 +221,62 @@
         "theme magit"
         (require 'magit)
 
-        (set-face-background 'magit-diff-removed-highlight "black")
-        (set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
+        (set-face-background 'magit-diff-removed-highlight "DarkOrange4")
+        (set-face-foreground 'magit-diff-removed-highlight "grey60")
 
-        (set-face-background 'magit-diff-context-highlight "grey25")
-        (set-face-foreground 'magit-diff-context-highlight "grey75")
+        (set-face-background 'magit-diff-context-highlight "grey20")
+        (set-face-foreground 'magit-diff-context-highlight "grey60")
 
-        (set-face-background 'magit-diff-added-highlight "orange4")
-        (set-face-foreground 'magit-diff-added-highlight "grey75")
+        (set-face-background 'magit-diff-added-highlight "DarkOliveGreen")
+        (set-face-foreground 'magit-diff-added-highlight "grey60")
 
         (set-face-background 'magit-diff-removed "DarkOrange4")
-        (set-face-foreground 'magit-diff-removed "goldenrod1")
+        (set-face-foreground 'magit-diff-removed "grey60")
 
-        (set-face-background 'magit-diff-context "grey25")
-        (set-face-foreground 'magit-diff-context "grey80")
+        (set-face-background 'magit-diff-context "grey20")
+        (set-face-foreground 'magit-diff-context "grey60")
 
-        (set-face-background 'magit-diff-added "wheat4")
-        (set-face-foreground 'magit-diff-added "grey90")))
+        (set-face-background 'magit-diff-added "DarkOliveGreen")
+        (set-face-foreground 'magit-diff-added "grey60")))
+
+(defun display-faces-for-diff-mode ()
+    "display-faces-for-diff-mode
+
+     set the diff-mode colors
+  "
+    (interactive)
+
+    (set-face-background 'diff-file-header "grey50")
+    (set-face-foreground 'diff-file-header "black")
+
+    (set-face-background 'diff-header "grey50")
+    (set-face-foreground 'diff-header "black")
+
+    (set-face-background 'diff-context "grey20")
+    (set-face-foreground 'diff-context "grey60")
+
+    (set-face-background 'diff-hunk-header "grey50")
+    (set-face-foreground 'diff-hunk-header "black")
+
+    (set-face-background 'diff-removed "DarkOrange4")
+    (set-face-foreground 'diff-removed "grey60")
+
+    (set-face-background 'diff-indicator-removed "DarkOrange4")
+    (set-face-foreground 'diff-indicator-removed "grey60")
+
+    (set-face-background 'diff-refine-removed "DarkOrange4")
+    (set-face-foreground 'diff-refine-removed "grey60")
+    (set-face-attribute 'diff-refine-removed nil :strike-through t)
+
+    (set-face-background 'diff-added "DarkOliveGreen")
+    (set-face-foreground 'diff-added "grey60")
+
+    (set-face-background 'diff-indicator-added "DarkOliveGreen")
+    (set-face-foreground 'diff-indicator-added "grey60")
+
+    (set-face-background 'diff-refine-added "DarkOliveGreen")
+    (set-face-foreground 'diff-refine-added "grey60")
+    (set-face-attribute 'diff-refine-added nil :underline t))
 
 (defun display-faces-for-whitespace-mode ()
     (set-face-background 'whitespace-tab "red")
@@ -306,6 +345,8 @@
 
     (require 'ediff)
     (display-faces-for-ediff)
+
+    (display-faces-for-diff-mode)
 
     (display-faces-for-magit)
 
