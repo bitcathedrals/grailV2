@@ -12,24 +12,19 @@ PNG=yes
 EMACS_BREW_VERSION="emacs-plus@31"
 
 case $1 in
-  "ubuntu")
-    export NATIVE="no"
-
-    TOOLS=$HOME/tools/local/
+  "ubuntu-deps")
+    doas apt update
 
     doas apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev \
                         libreadline-dev libsqlite3-dev wget curl llvm \
                         libncurses5-dev libncursesw5-dev xz-utils \
                         libffi-dev liblzma-dev libtree-sitter-dev \
                         libgnutls28-dev autoconf texinfo \
-                        libgtk-3-dev libtiff-dev libjpeg-dev
-
-    if [[ $NATIVE == "yes" ]]
-    then
-      latest_jit=`doas apt-cache search libgccjit | grep -E '^libgccjit-[0-9][0-9].*dev' | sort -k 2 -r | cut -d ' ' -f 1 | head -n 1`
-
-      doas apt install -y "$latest_jit"
-    fi
+                        libgtk-3-dev libtiff-dev libjpeg-dev gcc
+    doas apt install -y "libgccjit-$(gcc -dumpversion | cut -d. -f1)-dev"
+  ;;
+  "ubuntu-git")
+    TOOLS=$HOME/tools/local/
 
     test -d $GIT || git clone https://git.savannah.gnu.org/git/emacs.git $GIT
 
@@ -81,16 +76,6 @@ case $1 in
       echo "compile ok."
     else
       echo "COMPILE FAILED!"
-      exit 1
-    fi
-
-    read -p "Proceed with emacs install? [y/n]: " proceed
-
-    if [[ $proceed = "y" ]]
-    then
-      echo ">>> proceeding with install!"
-    else
-      echo ">>> ABORT! exiting now!"
       exit 1
     fi
 
