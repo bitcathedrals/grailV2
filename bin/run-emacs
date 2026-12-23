@@ -140,7 +140,7 @@ function emacs_invoke {
 
   if [[ "$LOAD" == 'true' ]]
   then
-    exec $emacsclient -e "(load \"${arguments[0]}\")"
+    exec $emacsclient -e "(load (expand-file-name \"${arguments[0]}\"))"
   fi
 
  if [[ "$CODE" == 'true' ]]
