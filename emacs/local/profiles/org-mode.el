@@ -54,7 +54,7 @@
         (concat (getenv "HOME") "/code/personal/fiction.bib")
         (concat (getenv "HOME") "/code/personal/scifi.bib")
         (concat (getenv "HOME") "/code/personal/biography.bib")
-        (concat (getenv "HOME") "/code/lds/biography.bib"))
+        (concat (getenv "HOME") "/code/lds/bibliography.bib"))
 
     bibtex-completion-bibliography org-cite-global-bibliography
     org-cite-follow-processor 'helm-bibtex-org-cite-follow)
