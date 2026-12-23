@@ -112,7 +112,7 @@ case $1 in
     ;;
   "macos-deps")
     eval "$(/opt/emacs/bin/brew shellenv)" && \
-      arch -arm64 brew install autoconf automake texinfo nettle rust pkg-config libpng tree-sitter little-cms2 ctags libgccjit gnutls
+      arch -arm64 brew install autoconf automake texinfo nettle rust pkg-config libpng tree-sitter little-cms2 ctags libgccjit gnutls gcc libgccjit
     ;;
   "macos-update")
     eval "$(/opt/emacs/bin/brew shellenv)" && arch -arm64 brew update && brew upgrade
@@ -122,7 +122,9 @@ case $1 in
      eval "$(/opt/emacs/bin/brew shellenv)" && eval "arch -arm64 brew $*"
      ;;
    "macos-git")
-    export NATIVE="no"
+#    export NATIVE="no"
+
+     export CC=gcc
 
     TOOLS=$HOME/tools/local/
 
@@ -183,18 +185,6 @@ case $1 in
       echo "COMPILE FAILED!"
       exit 1
     fi
-
-    read -p "Proceed with emacs install? [y/n]: " proceed
-
-    if [[ $proceed = "y" ]]
-    then
-      echo ">>> proceeding with install!"
-    else
-      echo ">>> ABORT! exiting now!"
-      exit 1
-    fi
-
-    test -d $TOOLS || mkdir -p $TOOLS
 
     (cd $GIT && make install)
   ;;

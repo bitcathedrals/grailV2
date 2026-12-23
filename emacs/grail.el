@@ -288,6 +288,25 @@
              (load (expand-file-name full-path))
              (grail-report-info "grail-try-elisp" "loaded path: " full-path) )) ))
 
+;; this has to be early.
+(grail-ignore
+"Grail Core MacOS"
+"configuring LIBRARY_PATH"
+    (when (eq system-type 'darwin)
+    (let ((lib (if (file-directory-p "/opt/emacs")
+                    "/opt/emacs/opt/gcc/lib/gcc/current"
+                    "/usr/emacs/opt/gcc/lib/gcc/current")))
+        (when (file-directory-p lib)
+            (let ((hit (car (directory-files-recursively lib "\\`libemutls_w\\.a\\'"))))
+                (when hit
+                    (setenv "LIBRARY_PATH"
+                        (string-join
+                        (delq nil (list (directory-file-name (file-name-directory hit))
+                                   lib
+                                   (getenv "LIBRARY_PATH")))
+                   ":"))))))))
+
+
 (defun grail-try-user-elisp ( path )
     (grail-try-elisp (grail-user-path path)) )
 
