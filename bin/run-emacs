@@ -8,6 +8,8 @@ ELISP='false'
 DIFF='false'
 MERGE='false'
 NO_INIT='false'
+LOAD='false'
+CODE='false'
 
 system_name=$(uname)
 
@@ -136,6 +138,22 @@ function emacs_invoke {
     done
   fi
 
+  if [[ "$LOAD" == 'true' ]]
+  then
+    exec $emacsclient -e "(load \"${arguments[0]}\")"
+  fi
+
+ if [[ "$CODE" == 'true' ]]
+  then
+      local f
+      f=$(mktemp) || return
+      cat - > "$f"
+
+      exec $emacsclient -e "(load \"$f\")"
+
+      rm -f "$f"
+  fi
+
   if [[ "$NO_INIT" == 'true' ]]
   then
     exec $emacs_launch -q
@@ -209,6 +227,16 @@ do
      MERGE='true'
      continue
     ;;
+    "-l")
+     LOAD='true'
+     shift
+     continue
+    ;;
+    "-c")
+     CODE='true'
+     shift
+     continue
+    ;;
   esac
 
   if [[ "$ELISP" == 'true' ]]
@@ -247,5 +275,3 @@ case $system_name in
 esac
 
 emacs_invoke
-exit 0
-
