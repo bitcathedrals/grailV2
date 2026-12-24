@@ -100,7 +100,6 @@
     (set-face-foreground 'font-lock-constant-face "yellow3")
 
     (set-face-background 'font-lock-warning-face personal-bg-color)
-    ;;(set-face-attribute  'font-lock-warning-face :underline "red")
     (set-face-foreground 'font-lock-warning-face "grey70"))
 
 (defconst grail-micparen-background "grey20")
@@ -127,13 +126,13 @@
     (setq cperl-invalid-face nil)
 
     (set-face-background 'cperl-array-face personal-bg-color)
-    (set-face-foreground 'cperl-array-face "aquamarine3")
+    (set-face-foreground 'cperl-array-face "khaki3")
 
     (set-face-background 'cperl-hash-face personal-bg-color)
     (set-face-foreground 'cperl-hash-face "aquamarine3")
 
     (set-face-background 'cperl-nonoverridable-face personal-bg-color)
-    (set-face-foreground 'cperl-nonoverridable-face "DeepSkyBlue4") )
+    (set-face-foreground 'cperl-nonoverridable-face "goldenrod3") )
 
 (defun display-faces-for-ediff ()
     "display-faces-for-ediff

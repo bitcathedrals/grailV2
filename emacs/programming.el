@@ -244,3 +244,11 @@
     (dwim-tab-make-expander 'dwim-tab/after-word 'complete-at-point))
 
 (add-hook 'html-mode-hook 'html-mode/configuration)
+
+;;
+;; cperl-mode
+;;
+
+(add-to-list 'major-mode-remap-alist '(perl-mode . cperl-mode))
+(add-to-list 'auto-mode-alist '("\\.pl\\'" . cperl-mode))
+
