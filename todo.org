@@ -5,8 +5,8 @@
   into the kill ring, or some such thing. Just need output from commit
   command first
 
-* enhancements
-- fix the colors in diff mode
+* colors
+- fix the perl colors
 
 * bugs
 

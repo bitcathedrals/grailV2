@@ -1,6 +1,6 @@
 ;; -*-no-byte-compile: t; -*-
 
-(defvar grail-font-size 18 "default font size")
+(defvar grail-font-size 20 "default font size")
 (defvar grail-transparency 100 "default transparency is opaque")
 
 ;;
@@ -59,11 +59,17 @@
         '(cursor-color . "yellow") ))
 
 (defconst personal-bg-color "#00375a")
-(defconst personal-fg-color "grey70")
+(defconst personal-fg-color "grey60")
 
 (defun display-faces-general ()
     (set-face-background 'erc-notice-face personal-bg-color)
     (set-face-foreground 'erc-notice-face "grey70")
+
+    (set-face-background 'erc-input-face personal-bg-color)
+    (set-face-foreground 'erc-input-face "khaki3")
+
+    (set-face-background 'erc-my-nick-face personal-bg-color)
+    (set-face-foreground 'erc-my-nick-face "gold3")
 
     (set-face-background 'font-lock-type-face personal-bg-color)
     (set-face-foreground 'font-lock-type-face "orange3")
@@ -105,6 +111,7 @@
         "configure mic-paren which performs background highlighting"
 
         (require 'mic-paren)
+
         (paren-activate)
 
         (set-face-background 'paren-face-match grail-micparen-background)
@@ -172,7 +179,6 @@
 
         (set-face-background 'ediff-even-diff-B diff-even-bg)
         (set-face-foreground 'ediff-even-diff-B diff-even-fg)
-
         (set-face-background 'ediff-even-diff-C diff-even-bg)
         (set-face-foreground 'ediff-even-diff-C diff-even-fg)
 
@@ -204,31 +210,73 @@
         (set-face-foreground 'ediff-fine-diff-Ancestor diff-merge-fg) ))
 
 (defun display-faces-for-magit ()
-    "display-faces-for-ediff
+    "display-faces-for-magit
 
-   set the ediff graphical colors
+     set the faces colors for magit
   "
     (interactive)
 
-    (set-face-background 'magit-diff-removed-highlight "black")
-    (set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
+    (grail-ignore
+        "Load and configure magit"
+        "theme magit"
+        (require 'magit)
 
-    (set-face-background 'magit-diff-context-highlight "grey25")
-    (set-face-foreground 'magit-diff-context-highlight "grey75")
+        (set-face-background 'magit-diff-removed-highlight "DarkOrange4")
+        (set-face-foreground 'magit-diff-removed-highlight "grey60")
 
-    (set-face-background 'magit-diff-added-highlight "orange4")
-    (set-face-foreground 'magit-diff-added-highlight "grey75")
+        (set-face-background 'magit-diff-context-highlight "grey20")
+        (set-face-foreground 'magit-diff-context-highlight "grey60")
 
-    (set-face-background 'magit-diff-removed "wheat4")
-    (set-face-foreground 'magit-diff-removed "goldenrod1")
+        (set-face-background 'magit-diff-added-highlight "DarkOliveGreen")
+        (set-face-foreground 'magit-diff-added-highlight "grey60")
 
-    (set-face-background 'magit-diff-context "grey25")
-    (set-face-foreground 'magit-diff-context "grey80")
+        (set-face-background 'magit-diff-removed "DarkOrange4")
+        (set-face-foreground 'magit-diff-removed "grey60")
 
-    (set-face-background 'magit-diff-added "wheat4")
-    (set-face-foreground 'magit-diff-added "grey90")
+        (set-face-background 'magit-diff-context "grey20")
+        (set-face-foreground 'magit-diff-context "grey60")
 
-    )
+        (set-face-background 'magit-diff-added "DarkOliveGreen")
+        (set-face-foreground 'magit-diff-added "grey60")))
+
+(defun display-faces-for-diff-mode ()
+    "display-faces-for-diff-mode
+
+     set the diff-mode colors
+  "
+    (interactive)
+
+    (set-face-background 'diff-file-header "grey50")
+    (set-face-foreground 'diff-file-header "black")
+
+    (set-face-background 'diff-header "grey50")
+    (set-face-foreground 'diff-header "black")
+
+    (set-face-background 'diff-context "grey20")
+    (set-face-foreground 'diff-context "grey60")
+
+    (set-face-background 'diff-hunk-header "grey50")
+    (set-face-foreground 'diff-hunk-header "black")
+
+    (set-face-background 'diff-removed "DarkOrange4")
+    (set-face-foreground 'diff-removed "grey60")
+
+    (set-face-background 'diff-indicator-removed "DarkOrange4")
+    (set-face-foreground 'diff-indicator-removed "grey60")
+
+    (set-face-background 'diff-refine-removed "DarkOrange4")
+    (set-face-foreground 'diff-refine-removed "grey60")
+    (set-face-attribute 'diff-refine-removed nil :strike-through t)
+
+    (set-face-background 'diff-added "DarkOliveGreen")
+    (set-face-foreground 'diff-added "grey60")
+
+    (set-face-background 'diff-indicator-added "DarkOliveGreen")
+    (set-face-foreground 'diff-indicator-added "grey60")
+
+    (set-face-background 'diff-refine-added "DarkOliveGreen")
+    (set-face-foreground 'diff-refine-added "grey60")
+    (set-face-attribute 'diff-refine-added nil :underline t))
 
 (defun display-faces-for-whitespace-mode ()
     (set-face-background 'whitespace-tab "red")
@@ -244,20 +292,27 @@
     (set-face-attribute 'whitespace-trailing nil :inverse-video nil))
 
 (defun display-faces-for-helm ()
-    (set-face-background 'helm-source-header "black")
-    (set-face-foreground 'helm-source-header "DeepSkyBlue4")
+    (interactive)
+    (grail-ignore
+        "Load and configure helm"
+        "theme helm"
 
-    (set-face-background 'helm-visible-mark "black")
-    (set-face-foreground 'helm-visible-mark "orange1")
+        (require 'helm)
 
-    (set-face-background 'helm-header "black")
-    (set-face-foreground 'helm-header "LightSteelBlue")
+        (set-face-background 'helm-source-header "black")
+        (set-face-foreground 'helm-source-header "DeepSkyBlue4")
 
-    (set-face-background 'helm-candidate-number "black")
-    (set-face-foreground 'helm-candidate-number "firebrick1")
+        (set-face-background 'helm-visible-mark "black")
+        (set-face-foreground 'helm-visible-mark "orange1")
 
-    (set-face-background 'helm-selection "grey20")
-    (set-face-foreground 'helm-selection "LightSteelBlue"))
+        (set-face-background 'helm-header "black")
+        (set-face-foreground 'helm-header "LightSteelBlue")
+
+        (set-face-background 'helm-candidate-number "black")
+        (set-face-foreground 'helm-candidate-number "firebrick1")
+
+        (set-face-background 'helm-selection "grey20")
+        (set-face-foreground 'helm-selection "LightSteelBlue")))
 
 (defun display-faces-for-paren ()
     (set-face-background 'paren-face-match "grey15"))
@@ -275,14 +330,14 @@
     "
     (interactive)
 
-    (set-face-foreground 'smerge-upper "Aquamarine4")
-    (set-face-background 'smerge-upper "black")
+    (set-face-foreground 'smerge-upper "DarkOrange4")
+    (set-face-background 'smerge-upper "grey60")
 
-    (set-face-foreground 'smerge-base "goldenrod")
-    (set-face-background 'smerge-base "black")
+    (set-face-foreground 'smerge-base "grey20")
+    (set-face-background 'smerge-base "grey60")
 
-    (set-face-foreground 'smerge-lower "SteelBlue4")
-    (set-face-background 'smerge-lower "black"))
+    (set-face-foreground 'smerge-lower "DarkOliveGreen")
+    (set-face-background 'smerge-lower "grey60"))
 
 (defun display-faces-graphical ()
     (require 'cperl-mode)
@@ -291,17 +346,17 @@
     (require 'ediff)
     (display-faces-for-ediff)
 
-    (require 'magit)
+    (display-faces-for-diff-mode)
+
     (display-faces-for-magit)
 
     (require 'whitespace)
     (display-faces-for-whitespace-mode)
 
-    (require 'helm)
     (display-faces-for-helm)
 
-    (require 'mic-paren)
-    (display-faces-for-paren)
+    ;; face doesn't exist
+    ;; (display-faces-for-paren)
 
     (require 'flyspell)
     (display-faces-for-flyspell)
@@ -367,25 +422,51 @@
 
 (defun grail-set-transparency (percent)
     (interactive "nEnter Percent: ")
-;;    (if
-;;        (string-equal system-type "darwin")
+    ;;    (if
+    ;;        (string-equal system-type "darwin")
     (set-frame-parameter (selected-frame) 'alpha `(,percent . ,percent)))
 ;;    (set-frame-parameter (selected-frame) 'alpha-background percent))
 
 (defun grail-default-transparency (percent)
-;; modern - (add-to-list 'default-frame-alist `(alpha-background . 'alpha-background ,percent)))
+    ;; modern - (add-to-list 'default-frame-alist `(alpha-background . 'alpha-background ,percent)))
     (add-to-list 'default-frame-alist `(alpha . (,percent . ,percent))))
 
 (defun show-fonts ()
-    (interactive)
-    (message (concat "available fonts: " (string-join (font-family-list (selected-frame))))))
+    v    (interactive)
+    (message (concat "available fonts: " (string-join (font-family-list (selected-frame)) "\n"))))
 
 (defun set-completed-font (font)
     (interactive (list (completing-read "Font: " (font-family-list (selected-frame)))))
     (let
-        ((size (read-number "Size: " 26)))
+        ((size (read-number "Size: " 20)))
 
         (grail-set-font (concat font "-" (number-to-string size)))  ))
+
+(defconst font-sample-text "abcdefghijklmnopqrustuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()")
+(defconst font-sample-size 20)
+(defconst font-sample-height (* 10 font-sample-size))
+(defconst font-sample-buffer "Font Samples")
+
+(defun grail-show-fonts ()
+    (interactive)
+    (let ((sample-buffer  (get-buffer-create font-sample-buffer)))
+
+        (with-current-buffer sample-buffer
+            (erase-buffer))
+
+        (pop-to-buffer sample-buffer)
+
+        (defun write-sample (font-name)
+            (with-current-buffer sample-buffer
+                (let ((start (point)))
+                    (insert (concat font-name " -> " font-sample-text "\n"))
+
+                    (put-text-property start (point) 'face `(:family ,font-name :height ,font-sample-height)))))
+
+        (dolist (font grail-font-family)
+            (when (member font (font-family-list (selected-frame)))
+                (message (concat "would write" font))
+                (write-sample font)))))
 
 (provide 'graphical-display)
 

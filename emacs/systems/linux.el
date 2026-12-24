@@ -1,8 +1,9 @@
 ;; -*-no-byte-compile: t; -*-
 
-;; LGC sans mono is Latin Greek Cryllic only. prefer the full DejaVu Sans Mono
+(require 'exec-path-from-shell)
+
+(exec-path-from-shell-initialize)
 
 (setq
-  grail-font-family '("Cousine" "Oxygen" "Hack" "DejaVu Sans Mono")
-;;  grail-transparency 90
-  )
+    grail-font-family '("Share Tech Mono" "Lyth Mono" "CamingoCode" "Old Timey Code" "Victor Mono" "Hack" "Cousine" "Oxygen Mono" "DejaVu Sans Mono" "Spleen" "Courier New")
+  grail-font-size 22)

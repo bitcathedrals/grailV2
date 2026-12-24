@@ -1,7 +1,7 @@
 ;; -*-no-byte-compile: t; -*-
 
 ;;
-;; FreeBSD configuration file
+;; *BSD configuration file
 ;;
 
 ;; fix the delete key
@@ -12,5 +12,5 @@
   epg-pinentry-mode 'loopback)
 
 (setq
-  grail-font-family '("Hack" "Cousine" "Spleen" "DejaVu Sans Mono" "Courier New")
-  grail-font-size 14)
+    grail-font-family '("Share Tech Mono" "Lyth Mono" "CamingoCode" "Old Timey Code" "Victor Mono" "Hack" "Cousine" "Oxygen Mono" "DejaVu Sans Mono" "Spleen" "Courier New")
+    grail-font-size 22)

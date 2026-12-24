@@ -1,5 +1,7 @@
 ;; -*- lexical-binding: t; no-byte-compile: t; -*-
 
+(setq compilation-scroll-output t)
+
 (setq-default
   lexical-binding t
   deactivate-mark t) ;; turn of mark message and CUA
