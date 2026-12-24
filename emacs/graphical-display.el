@@ -330,14 +330,14 @@
     "
     (interactive)
 
-    (set-face-foreground 'smerge-upper "Aquamarine4")
-    (set-face-background 'smerge-upper "black")
+    (set-face-foreground 'smerge-upper "DarkOrange4")
+    (set-face-background 'smerge-upper "grey60")
 
-    (set-face-foreground 'smerge-base "goldenrod")
-    (set-face-background 'smerge-base "black")
+    (set-face-foreground 'smerge-base "grey20")
+    (set-face-background 'smerge-base "grey60")
 
-    (set-face-foreground 'smerge-lower "SteelBlue4")
-    (set-face-background 'smerge-lower "black"))
+    (set-face-foreground 'smerge-lower "DarkOliveGreen")
+    (set-face-background 'smerge-lower "grey60"))
 
 (defun display-faces-graphical ()
     (require 'cperl-mode)
