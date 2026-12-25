@@ -1,5 +1,15 @@
 ;; -*- lexical-binding: t; no-byte-compile: t; -*-
 
+;; this fixes problem where symlink and actual path point to the same file
+(setq find-file-visit-truename t)
+
+(defun print-auto-mode-alist (extension)
+    (interactive "sextension?")
+    (let ((spec (concat extension "\\'")))
+          (mapc (lambda (x)
+                    (when (string-equal (car x) spec)
+                        (message "pl value is: %s" (cdr x)))) auto-mode-alist)))
+
 (setq compilation-scroll-output t)
 
 (setq-default
