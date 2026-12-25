@@ -71,6 +71,9 @@
     (set-face-background 'erc-my-nick-face personal-bg-color)
     (set-face-foreground 'erc-my-nick-face "gold3")
 
+    (set-face-background 'erc-timestamp-face personal-bg-color)
+    (set-face-foreground 'erc-timestamp-face "DarkOliveGreen4")
+
     (set-face-background 'font-lock-type-face personal-bg-color)
     (set-face-foreground 'font-lock-type-face "orange3")
 
