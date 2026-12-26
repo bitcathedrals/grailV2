@@ -62,6 +62,9 @@
 (defconst personal-fg-color "grey60")
 
 (defun display-faces-general ()
+    (require 'erc)
+    (require 'erc-stamp)
+
     (set-face-background 'erc-notice-face personal-bg-color)
     (set-face-foreground 'erc-notice-face "grey70")
 
@@ -222,6 +225,8 @@
         "Load and configure magit"
         "theme magit"
         (require 'magit)
+
+        (set-face-foreground 'git-commit-summary "grey60")
 
         (set-face-background 'magit-diff-removed-highlight "DarkOrange4")
         (set-face-foreground 'magit-diff-removed-highlight "grey60")
