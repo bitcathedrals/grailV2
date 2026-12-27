@@ -20,7 +20,7 @@
 (setq treesit-font-lock-level 4)
 
 ;; disable treesit entirely until font lock issues are resolved
-(setq use-tree-sitter nil)
+(setq use-tree-sitter t)
 
 (defun use-tree-sitter (lang)
     (and
@@ -131,11 +131,12 @@
 
 (require 'sh-script)
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'bash)
-                              '(("\\.sh\\'" . bash-ts-mode))
-                              '(("\\.sh\\'" . bash-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'bash)
+                                  '("\\.sh\\'" . bash-ts-mode)
+                                  '("\\.sh\\'" . bash-mode)))
+
+(when (use-tree-sitter 'bash)
+    (add-to-list 'major-mode-remap-alist '(sh-mode . bash-ts-mode)))
 
 (defun shell-mode-functions ()
     "shell-mode-functions
@@ -159,11 +160,9 @@
 ;; python
 ;;
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'python)
-                              '(("\\.py\\'" . python-ts-mode))
-                              '(("\\.py\\'" . python-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'python)
+                                  '("\\.py\\'" . python-ts-mode)
+                                  '("\\.py\\'" . python-mode)))
 
 (defun python/mode-functions ()
     "python-mode-functions
@@ -181,8 +180,9 @@
 
 (setq eglot-ignored-server-capabilities '(:completionProvider))
 
-(add-to-list 'eglot-server-programs '(python-mode . ("pylsp")))
-
+(add-to-list 'eglot-server-programs  (if (treesit-language-available-p 'python)
+                                         '(python-ts-mode . ("pylsp"))
+                                         '(python-mode . ("pylsp"))))
 (defconst python/mode-name "python")
 
 (defun python/mode-setup ()
@@ -207,16 +207,14 @@
 ;; java
 ;;
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'java)
-                              '(("\\.java\\'" . java-ts-mode))
-                              '(("\\.java\\'" . java-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'java)
+                                  '("\\.java\\'" . java-ts-mode)
+                                  '("\\.java\\'" . java-mode)))
 ;;
 ;; scheme
 ;;
 
-(setq auto-mode-alist (append '(("\\.scheme\\'"  . scheme-mode)) auto-mode-alist))
+(add-to-list 'auto-mode-alist '("\\.scheme\\'"  . scheme-mode))
 
 ;;
 ;; html
@@ -226,11 +224,9 @@
 
 (defconst html-mode-config/name "html")
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'html)
-                              '(("\\.html\\'" . html-ts-mode))
-                              '(("\\.html\\'" . html-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'html)
+                                  '("\\.html\\'" . html-ts-mode)
+                                  '("\\.html\\'" . html-mode)))
 
 (defun html-mode/configuration ()
     (programming-mode-generic 'html nil html-mode-config/name)
