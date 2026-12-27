@@ -1,8 +1,7 @@
 #! /usr/bin/env bash
 
-TARGET=$HOME/.emacs.d/tree-sitter
-
-test -d $TARGET || mdkir -p $TARGET
+TARGET=$HOME/.emacs.d/tree-sitter/
+test -d $TARGET || mkdir -p $TARGET
 
 system=$(uname)
 
