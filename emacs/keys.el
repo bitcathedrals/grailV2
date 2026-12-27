@@ -29,7 +29,7 @@
 
 (keymap-global-set "M-g"     'goto-line)
 
-(keymap-global-set "M-<tab>" 'other-window-forward)
+(keymap-global-set "M-<tab>" 'mode-line-other-buffer)
 
 (keymap-global-set "C-c u"   'toggle-ucase-word)
 
