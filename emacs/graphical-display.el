@@ -319,7 +319,16 @@
         (set-face-foreground 'helm-candidate-number "firebrick1")
 
         (set-face-background 'helm-selection "grey20")
-        (set-face-foreground 'helm-selection "LightSteelBlue")))
+        (set-face-foreground 'helm-selection "LightSteelBlue")
+
+        (set-face-background 'helm-selection "grey20")
+        (set-face-foreground 'helm-selection "LightSteelBlue")
+
+        (set-face-background 'helm-ff-directory personal-bg-color)
+        (set-face-foreground 'helm-selection "LightSteelBlue4")
+
+        (set-face-background 'helm-ff-directory personal-bg-color)
+        (set-face-foreground 'helm-ff-directory "LightSteelBlue4")))
 
 (defun display-faces-for-paren ()
     (set-face-background 'paren-face-match "grey15"))
