@@ -85,15 +85,12 @@
 (require 'erc)
 (require 'erc-sasl)
 
-(require 'sensitive)
+(add-to-list 'erc-modules 'sasl)
 
 (setq
     erc-default-server "irc.libera.chat"
-    erc-default-port "6667"
-    erc-prompt-for-nickserv-password nil
+    erc-prompt-for-password nil
     erc-network-hide-list '(("Libera.Chat" "JOIN" "PART" "QUIT")) )
-
-(add-to-list 'erc-modules 'sasl)
 
 (defun erc-mode-customization ()
     (buffer-ring/add "erc")
@@ -103,30 +100,22 @@
 
 (add-hook 'erc-mode-hook 'erc-mode-customization t)
 
-(defun erc-sasl-connect ()
-    "ERC-SASL-CONNECT
-   make a SASL erc-tls connection
-  "
+(defun my-irc ()
     (interactive)
 
     (with-temp-buffer
         (let*
-            ((serv-info (auth-source-search
-                            :host "sasl.libera.chat"
-                            :require '(:user :secret)))
-                (auth-info (auth-source-search
-                               :host "irc.libera.chat"
-                               :require '(:user :secret)))
-                (server-id (plist-get (car serv-info) :user))
-
-                (erc-id    (plist-get (car auth-info) :user))
-                (erc-pass  (funcall (plist-get (car auth-info) :secret))) )
+            ((user-info (auth-source-search
+                         :host "irc.libera.chat"
+                         :require '(:user :secret)))
+             (id (plist-get (car user-info) :user))
+             (pass  (funcall (plist-get (car user-info) :secret))))
 
             (erc-tls :server   erc-default-server
-                :user     server-id
-                :nick     erc-id
-                :password erc-pass
-                :full-name "John Galt") )) )
+                     :user     id
+                     :nick     id
+                     :password pass
+                     :full-name "John Galt"))))
 
 (require 'erc-services)
 (erc-services-mode 1)
