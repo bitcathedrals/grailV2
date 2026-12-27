@@ -40,9 +40,6 @@
     (add-hook 'lsp-mode-hook #'lsp-lens-mode)
     (setq lsp-signature-render-documentation nil))
 
-;; Trigger completion immediately.
-(setq company-idle-delay 0)
-
 ;; disable electric stuff to avoid problems with my more sophisticated
 ;; modes
 
@@ -58,11 +55,9 @@
 (use-grail-profiles 0 "code-highlighting")
 
 ;; higher level functionality
-
 (use-grail-profiles 1 "emacs-lisp" "common-lisp" "scheme" "shell-scripting" "python")
 
 ;; advanced functionality
-
 (use-grail-profiles 3 "slime" "git")
 
 (setq vc-follow-symlinks t)
@@ -184,7 +179,7 @@
     global-eldoc-mode nil
     eldoc-documentation-functions nil)
 
-;; (setq eglot-ignored-server-capabilities '(:completionProvider))
+(setq eglot-ignored-server-capabilities '(:completionProvider))
 
 (add-to-list 'eglot-server-programs '(python-mode . ("pylsp")))
 
@@ -198,7 +193,6 @@
     (interactive)
 
     (eglot-ensure)
-    (company-mode)
 
     (programming-mode-generic 'python 'python/mode-functions))
 
