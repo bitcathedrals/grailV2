@@ -21,7 +21,7 @@
                       (equal 'x frame-type)
                       (equal 'w32 frame-type)
                       (equal 'ns frame-type)))
-            t) ))
+            t)))
 
 ;;
 ;; font stuff
@@ -35,7 +35,7 @@
 
         (car (font-family-list frame)) ))
 
-(defun grail-build-font ( frame )
+(defun grail-build-font (frame)
     (concat (grail-select-best-font-family frame) "-" (int-to-string grail-font-size)) )
 
 ;;
@@ -48,7 +48,7 @@
     (with-selected-frame initial-frame
         (set-frame-parameter initial-frame 'fullscreen 'maximized)) )
 
-(defun grail-graphical-frame-configuration ( frame )
+(defun grail-graphical-frame-configuration (frame)
     (list
         '(underline . nil)
         '(inverse-video . nil)
@@ -56,14 +56,19 @@
         '(strike-through . nil)
         '(overline . nil)
         '(mouse-color . "red")
-        '(cursor-color . "yellow") ))
+        '(cursor-color . "yellow")))
 
 (defconst personal-bg-color "#00375a")
 (defconst personal-fg-color "grey60")
 
 (defun display-faces-general ()
+    (interactive)
+
     (require 'erc)
     (require 'erc-stamp)
+    (require 'treesit)
+
+    (setq treesit-font-lock-level 4)
 
     (set-face-background 'erc-notice-face personal-bg-color)
     (set-face-foreground 'erc-notice-face "grey70")
@@ -79,6 +84,9 @@
 
     (set-face-background 'font-lock-type-face personal-bg-color)
     (set-face-foreground 'font-lock-type-face "orange3")
+
+    (set-face-background 'font-lock-function-call-face personal-bg-color)
+    (set-face-foreground 'font-lock-function-call-face "DarkCyan")
 
     (set-face-background 'font-lock-function-name-face personal-bg-color)
     (set-face-foreground 'font-lock-function-name-face "gold3")
@@ -107,6 +115,29 @@
 
     (set-face-background 'font-lock-warning-face personal-bg-color)
     (set-face-foreground 'font-lock-warning-face "grey70"))
+
+(defun grail-elisp-faces ()
+    (interactive)
+
+    (setq elisp-fontify-semantically t)
+
+    (set-face-attribute 'elisp-binding-variable nil
+                        :foreground "grey65"
+                        :weight 'normal
+                        :slant 'italic
+                        :underline nil)
+
+    (set-face-attribute 'elisp-bound-variable nil
+                        :foreground "grey65"
+                        :weight 'normal
+                        :slant 'normal
+                        :underline nil)
+
+    (set-face-attribute 'elisp-free-variable nil
+                        :foreground personal-fg-color
+                        :weight 'bold
+                        :slant 'normal
+                        :underline nil))
 
 (defconst grail-micparen-background "grey20")
 
@@ -331,6 +362,7 @@
         (set-face-foreground 'helm-ff-directory "LightSteelBlue4")))
 
 (defun display-faces-for-paren ()
+    (interactive)
     (set-face-background 'paren-face-match "grey15"))
 
 (defun display-faces-for-flyspell ()
@@ -371,8 +403,8 @@
 
     (display-faces-for-helm)
 
-    ;; face doesn't exist
-    ;; (display-faces-for-paren)
+    ;; seems to collide with mic-paren
+;;     (display-faces-for-paren)
 
     (require 'flyspell)
     (display-faces-for-flyspell)
@@ -384,7 +416,7 @@
     (display-faces-for-smerge)
 
     (set-face-background 'region "RoyalBlue")
-    (set-face-foreground 'region "grey65") )
+    (set-face-foreground 'region "grey65"))
 
 (defun grail-load-graphical (frame)
     "grail-load-display
@@ -415,6 +447,9 @@
 
         (display-faces-graphical)
 
+        (grail-emacs-version 31
+            (grail-elisp-faces))
+
         (add-hook 'after-make-frame-functions
             (lambda (frame)
                 (grail-set-font (grail-build-font frame)) ))
@@ -438,17 +473,13 @@
 
 (defun grail-set-transparency (percent)
     (interactive "nEnter Percent: ")
-    ;;    (if
-    ;;        (string-equal system-type "darwin")
     (set-frame-parameter (selected-frame) 'alpha `(,percent . ,percent)))
-;;    (set-frame-parameter (selected-frame) 'alpha-background percent))
 
 (defun grail-default-transparency (percent)
-    ;; modern - (add-to-list 'default-frame-alist `(alpha-background . 'alpha-background ,percent)))
     (add-to-list 'default-frame-alist `(alpha . (,percent . ,percent))))
 
 (defun show-fonts ()
-    v    (interactive)
+    (interactive)
     (message (concat "available fonts: " (string-join (font-family-list (selected-frame)) "\n"))))
 
 (defun set-completed-font (font)
