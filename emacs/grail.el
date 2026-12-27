@@ -201,6 +201,14 @@
              (progn
                  (grail-report-error ,where ,what (format "grail error+backtrace: %S\nBacktrace:\n%s" err captured-bt))
                  nil)))))
+
+(defmacro grail-emacs-version (version &rest body)
+    `(if (>= ,version emacs-major-version)
+         (progn
+            ,@body
+            t)
+        nil))
+
 ;;
 ;; path handling
 ;;
