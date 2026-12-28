@@ -76,18 +76,21 @@
 
 (require 'cc-mode)
 
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'c)
+                                  '("\\.c\\'" . c-ts-mode)
+                                  '("\\.c\\'" . c-mode)))
 
-(setq auto-mode-alist (if (use-tree-sitter 'c)
-                          (append '(("\\.c\\'" . c-ts-mode)) auto-mode-alist)
-                          (append '(("\\.c\\'" . c-mode)) auto-mode-alist)))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'cpp)
+                                  '("\\.cc\\'"      . c++-ts-mode)
+                                  '("\\.cc\\'"      . c++-mode)))
 
-(setq auto-mode-alist (if (use-tree-sitter 'cpp)
-                          (append '(("\\.cc\\'"      . c++-ts-mode)
-                                       ("\\.cpp\\'"     . c++-ts-mode)
-                                       ("\\.h\\'"       . c++-ts-mode)) auto-mode-alist)
-                          (append '(("\\.cc\\'"      . c++-mode)
-                                       ("\\.cpp\\'"     . c++-mode)
-                                       ("\\.h\\'"       . c++-mode)) auto-mode-alist)))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'cpp)
+                                  '("\\.cpp\\'"      . c++-ts-mode)
+                                  '("\\.cpp\\'"      . c++-mode)))
+
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'cpp)
+                                  '("\\.h\\'"      . c++-ts-mode)
+                                  '("\\.h\\'"      . c++-mode)))
 
 (defun cc-syntax-offset ()
     (interactive)
