@@ -11,11 +11,7 @@
   (occur shell-function-regex))
 
 (defun profile/shell-mode-setup ()
-  (programming-mode-generic 'shell 'shell-list-fn-signatures)
-
-  (setq
-    sh-indentation 2
-    sh-basic-offset 2))
+  (programming-mode-generic 'shell 'shell-list-fn-signatures))
 
 (add-hook
   (if (treesit-language-available-p 'bash)

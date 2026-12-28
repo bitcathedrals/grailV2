@@ -9,7 +9,7 @@
 
         (with-current-buffer py-buffer
             (erase-buffer)
-            py-buffer) ))
+            py-buffer)))
 
 (defun get-cvsh-buffer ()
     (get-buffer-create "*vc output*"))
@@ -93,7 +93,7 @@
                         (if (equal major-mode 'dired-mode)
                             (dired-current-directory)
                             buffer-file-name))
-                    (message "cvsh: could not find a VC directory. exiting.")) )) ))
+                    (message "cvsh: could not find a VC directory. exiting."))))))
 
 (defun cvsh-args (command)
     (cons command (split-string(read-from-minibuffer "vcsh parameters: " "-no-color"))))
@@ -104,7 +104,7 @@
     (other-window 1)
     (delete-other-windows)
 
-    (kill-buffer (get-cvsh-buffer)) )
+    (kill-buffer (get-cvsh-buffer)))
 
 (defun vcsh ()
     (interactive)
@@ -124,14 +124,14 @@
                             nil                                 ;; infile
                             (get-clean-cvsh-buffer)             ;; output buffer
                             nil                                 ;; don't display
-                            (cvsh-args command)) ))             ;; cvsh command and sometimes args
+                            (cvsh-args command))))             ;; cvsh command and sometimes args
 
             (if (equal status 0)
                 (progn
                     (with-current-buffer (get-cvsh-buffer)
                         (keymap-local-set "q" 'cvsh-quit))
 
-                    (pop-to-buffer (get-cvsh-buffer)) )
-                (message "vc failed with: %d" status)) ) ))
+                    (pop-to-buffer (get-cvsh-buffer)))
+                (message "vc failed with: %d" status)))))
 
 (provide 'vcsh)

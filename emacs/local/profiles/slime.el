@@ -36,7 +36,7 @@
   (dwim-complete/setup-for-buffer slime/mode-name
     (dwim-complete/make-source "slime: "
       (lambda ()
-        (slime/slime-candidates)) )) )
+        (slime/slime-candidates)))))
 
 (add-hook 'slime-connected-hook 'slime/slime-repl-setup t)
 
@@ -50,7 +50,7 @@
   (dwim-complete/setup-for-buffer slime/mode-name
     (dwim-complete/make-source "slime: "
       (lambda ()
-        (slime/slime-candidates))) )
+        (slime/slime-candidates))))
 
   (if (not (slime-connected-p))
     (slime))

@@ -9,7 +9,7 @@
 ;;      hard.
 ;;----------------------------------------------------------------------
 
-(defun bounds-scan ( position level )
+(defun bounds-scan (position level)
   "scan for the delimitation of a region. This is the core algorithm
    that counts opening and closing delimiters to track the nesting
    of delimiters. The algorithm terminates when a closing delimiter
@@ -30,11 +30,11 @@
 
           ;; return point as we are done
           (point)
-          ))
+))
       ;; error ?
-      )))
+)))
 
-(defmacro match-char-property ( name &rest p )
+(defmacro match-char-property (name &rest p)
   "Match against char properties with the form: \(property regex...\).
    If any of the regex's match against the property value non-nil is
    returned, nil otherwise."
@@ -43,18 +43,18 @@
        (if property
          (or
            ,@(mapcar (lambda (m) `(string-match ,m (symbol-name property))) p)
-           ))
-       ))
+))
+))
 
 (eval-and-compile
-  (defun symbol-for-direction ( direction forward backward )
+  (defun symbol-for-direction (direction forward backward)
     "little helper function to choose a symbol based on direction
    given. I can bury some error handling later"
     (cond
       ((string-equal "next" direction) forward)
-      ((string-equal "prev" direction) backward))) )
+      ((string-equal "prev" direction) backward))))
 
-(defmacro skip-over-properties ( iterator &rest predicates )
+(defmacro skip-over-properties (iterator &rest predicates)
   "skip-over-properties starts from the point, searching for a position before
    the given delimiters. To ignore text at a syntantic level such as comments
    and literals where the delimiters may be embedded, properties of text to
@@ -73,15 +73,15 @@
                    ;; construct the regex given to skip-chars-, all we need to add is
                    ;; the inversion since skip-chars wraps given regex  in a []
                    `(concat "^" ,delimiters))
-                ))
+))
 
          ;; we need to bound the iterator which a special predicate. The iterator always stops
          ;; before the delimiter it seeks, so we need a predicate that uses char-{before,after}
          (iter-stop-p (lambda ()
                         (string-match
                           (concat "[" ,delimiters "]")
-                          (char-to-string ( ,(symbol-for-direction direction 'char-after 'char-before) ))
-                            )))
+                          (char-to-string (,(symbol-for-direction direction 'char-after 'char-before)))
+)))
 
          ;; determine if where we have stopped is blacklisted by virtue of it's
          ;; text properties.
@@ -92,24 +92,24 @@
 
                           ;; the predicate for a specific property are built with mach-char-property.
                           ,@(mapcar (lambda (p) `(match-char-property ,@p)) predicates)
-                          )))
-         )
+)))
+)
 
      (while (cond
        ;; first check if the character properties at the point are blacklisted
        ;; with the prop-p predicate, scan past those properties.
        ((while (funcall prop-skip-p)
-          (goto-char ( ,(symbol-for-direction direction '+ '-) (point) 1))) t)
+          (goto-char (,(symbol-for-direction direction '+ '-) (point) 1))) t)
        ;; first bound the iterator with iter-stop-p, otherwise search as necessary.
        ((and (not (funcall iter-stop-p)) (funcall iter)) t)
-     )))
-    ))
+)))
+))
 
 ;;----------------------------------------------------------------------
 ;; bounds-scan
 ;;----------------------------------------------------------------------
 
-(defun bounds-scan-forward ( delimiters position )
+(defun bounds-scan-forward (delimiters position)
   "entry point for bounds-scan forward. given delimiters: a
    string containing a pair of delimiting characters, which must
    be in \"open close\" order, scan forward for the bounding
@@ -139,9 +139,9 @@
       (if (> close-at position)
         close-at
         position)
-      )))
+)))
 
-(defun bounds-scan-backward ( delimiters position )
+(defun bounds-scan-backward (delimiters position)
   "entry point for bounds-scan backward. given delimiters: a
    string containing a pair of delimiting characters, which must
    be in \"open close\" order, scan backward for the bounding
@@ -174,7 +174,7 @@
       (if (< open-at position)
         open-at
         position)
-      )))
+)))
 
 (defun scan-lisp-list-close ()
   "wrapper for bounds-scan that searches for the closing delimiter of a lisp list"
@@ -184,17 +184,17 @@
   "wrapper for bounds-scan that searches for the opening delimiter of a lisp list"
   (bounds-scan-backward "()" (point)))
 
-(defun do-lisp-list ( func )
+(defun do-lisp-list (func)
   "apply the function to the bounds of the lisp list under the point"
   (interactive "cCommand? ")
   (lexical-let
     ((from (point)))
     (funcall func (- (bounds-scan-backward "()" from) 1) (+ 1 (bounds-scan-forward "()" from)))
-    ))
+))
 
 (defun copy-lisp-list ()
   "copy the list at the point to the kill ring"
   (interactive)
   (save-excursion
-    (do-lisp-list 'copy-region-as-kill) ))
+    (do-lisp-list 'copy-region-as-kill)))
 

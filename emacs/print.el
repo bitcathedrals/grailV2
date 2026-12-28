@@ -13,4 +13,4 @@
   (delete-file filename)
 
   (message "Deleted %s" filename)
-  (message "Wrote %s" (concat (file-name-sans-extension filename) ".pdf")) )
+  (message "Wrote %s" (concat (file-name-sans-extension filename) ".pdf")))

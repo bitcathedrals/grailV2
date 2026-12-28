@@ -24,7 +24,7 @@
       ((percentage (extract-string-with-regex "[0-9]+")))
 
       (when percentage
-        (setq mega-modeline-battery-level (concat percentage "%"))) )) )
+        (setq mega-modeline-battery-level (concat percentage "%"))))))
 
 (defun mega-modeline-battery-pmset ()
   (let
@@ -36,7 +36,7 @@
       ((percentage (extract-string-with-regex "[0-9]+%")))
 
       (when percentage
-        (setq mega-modeline-battery-level percentage)) )) )
+        (setq mega-modeline-battery-level percentage)))))
 
 (defun mega-modeline-battery-acpi ()
   (let
@@ -48,7 +48,7 @@
       ((percentage (extract-string-with-regex "[0-9]+%")))
 
       (when percentage
-        (setq mega-modeline-battery-level percentage)) )) )
+        (setq mega-modeline-battery-level percentage)))))
 
 (defun mega-modeline-battery-upower ()
   (let
@@ -60,7 +60,7 @@
       ((percentage (extract-string-with-regex "[0-9]+%")))
 
       (when percentage
-        (setq mega-modeline-battery-level percentage)) )) )
+        (setq mega-modeline-battery-level percentage)))))
 
 (defun mega-modeline-battery-dummy ()
   nil)
@@ -73,12 +73,12 @@
   (mapcar
     (lambda (prog)
       (when (executable-find (car prog))
-        (setq mega-modeline-battery-command (cdr prog))) )
+        (setq mega-modeline-battery-command (cdr prog))))
 
       '(("apm" . mega-modeline-battery-apm)
            ("pmset" . mega-modeline-battery-pmset)
            ("acpi" . mega-modeline-battery-acpi)
-           ("upower" . mega-modeline-battery-upower) )) )
+           ("upower" . mega-modeline-battery-upower))))
 
 (defun mega-modeline-update-battery-level ()
   (funcall mega-modeline-battery-command))
@@ -155,12 +155,12 @@
 
        " :"
 
-       (:eval (which-function)) ))
+       (:eval (which-function))))
 
   (mega-modeline-find-battery-command)
   (mega-modeline-battery-set-timer)
 
   (mega-modeline-update-battery-level)
-  (force-mode-line-update) )
+  (force-mode-line-update))
 
 (provide 'mega-modeline)

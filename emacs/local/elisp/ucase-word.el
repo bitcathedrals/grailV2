@@ -17,7 +17,7 @@
       (message "text will be capitalized until a space ends the insert")
       (add-hook 'after-change-functions 'ucase-word-hook t t))))
 
-(defun ucase-word-hook ( begin end before-len )
+(defun ucase-word-hook (begin end before-len)
   (upcase-region begin end)
   (if (looking-back "[ \n]" 1)
     (remove-hook 'after-change-functions 'ucase-word-hook t)))

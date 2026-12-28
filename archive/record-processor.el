@@ -11,7 +11,7 @@
 ;; extractor
 ;;
 
-(defun record-processor-make-extractor ( field extractor-fn &rest sub-extractors )
+(defun record-processor-make-extractor (field extractor-fn &rest sub-extractors)
   "record-processor-make-extractor FIELD FN EXTRACTORS
 
    Create an extractor. Field is a string identifying the data extracted.
@@ -25,7 +25,7 @@
   "
   (list field extractor-fn sub-extractors))
 
-(defmacro record-processor-lookup ( pointer-list )
+(defmacro record-processor-lookup (pointer-list)
   (let
     ((keys   (split-string pointer-list "->" t))
      (lookup nil))
@@ -36,27 +36,27 @@
 
     (when keys
       (mapc
-        (lambda ( lookup-key )
+        (lambda (lookup-key)
           (setq lookup
             `(cdr-safe (assoc ,lookup-key ,lookup))))
         keys))
 
-    `(lambda ( table )
-       ,lookup) ))
+    `(lambda (table)
+       ,lookup)))
 
-(defun record-processor-output ( start end &optional data )
+(defun record-processor-output (start end &optional data)
   (list start end data))
 
-(defun recp-extractor-field ( extractor )
+(defun recp-extractor-field (extractor)
   (car extractor))
 
-(defun recp-extractor-fn ( extractor )
+(defun recp-extractor-fn (extractor)
   (cadr extractor))
 
-(defun recp-nested-extractors ( extractor )
+(defun recp-nested-extractors (extractor)
   (caddr extractor))
 
-(defun recp-ex-output-table ( ex-output )
+(defun recp-ex-output-table (ex-output)
   "recp-ex-output-table
 
   "
@@ -64,13 +64,13 @@
     ((table nil)
      (values ex-output))
 
-    (mapc (lambda ( key )
+    (mapc (lambda (key)
             (when (car values)
               (push (cons key (car values)) table))
-            (setq values (cdr values)) ) '("start" "end" "data"))
+            (setq values (cdr values))) '("start" "end" "data"))
     table))
 
-(defun recp-run-extractor ( start end extractor )
+(defun recp-run-extractor (start end extractor)
   (goto-char start)
   (catch 'exit
     (let
@@ -88,7 +88,7 @@
           ;; execute any sub-extractors. Add non-nil output as keys
           ;; in the table.
           (when (recp-nested-extractors extractor)
-            (mapc (lambda ( nested )
+            (mapc (lambda (nested)
                     (let
                       ((ex-output (recp-run-extractor
                                     (cdr (assoc "start" table))
@@ -100,9 +100,9 @@
               (recp-nested-extractors extractor)))
 
           ;; return the extractor output as an assoc table entry.
-          (cons (recp-extractor-field extractor) table) )) )))
+          (cons (recp-extractor-field extractor) table))))))
 
-(defun record-processor ( begin end &rest record-extractors )
+(defun record-processor (begin end &rest record-extractors)
   "record-processor
 
   "
@@ -116,7 +116,7 @@
         ;; search through the extractors for the first to return non-nil.
         (catch 'record-found
           (mapc
-            (lambda ( extractor )
+            (lambda (extractor)
               (when (setq extracted (recp-run-extractor pos end extractor)))
               (throw 'record-found t))
             record-extractors))
@@ -133,6 +133,6 @@
               (cdr (assoc "end" (cdr extracted))))
             extracted))
 
-        (unless (< pos (buffer-end 1)) (throw 'done records)) )) ))
+        (unless (< pos (buffer-end 1)) (throw 'done records))))))
 
 (provide 'record-processor)

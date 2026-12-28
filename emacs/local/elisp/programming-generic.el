@@ -27,7 +27,7 @@
    comment or uncomment the region
   "
     (interactive)
-    (comment-or-uncomment-region (mark) (point)) )
+    (comment-or-uncomment-region (mark) (point)))
 
 (defun toggle-comment-buffer ()
     "toggle-comment-buffer
@@ -37,7 +37,7 @@
     (interactive)
 
     (mark-whole-buffer)
-    (call-interactively 'toggle-comment-region) )
+    (call-interactively 'toggle-comment-region))
 
 (defun programming-search-missing ()
     (interactive)
@@ -57,7 +57,7 @@
         (if (commandp 'programming-generic/buffer-functions)
             (call-interactively 'programming-generic/buffer-functions)
             (funcall programming-generic/buffer-functions))
-        (message "no programming-generic/buffer-functions defined in buffer.")) )
+        (message "no programming-generic/buffer-functions defined in buffer.")))
 
 (defun programming-mode-generic (lang &optional fn-search mode-name)
     "Enable my programming customizations for the buffer"
@@ -111,7 +111,7 @@
 
         (with-current-buffer report-buffer
             (erase-buffer)
-            report-buffer) ))
+            report-buffer)))
 
 (defun get-report-buffer ()
     (get-buffer-create "*report output*"))
@@ -137,9 +137,9 @@
         ((file-list (mapcar
                         (lambda (staged-file)
                             (file-name-nondirectory staged-file))
-                        (magit-staged-files)) ))
+                        (magit-staged-files))))
 
-        (string-join file-list ",") ))
+        (string-join file-list ",")))
 
 (defun delta-repo-dir ()
     (let
@@ -157,7 +157,7 @@
                     (concat (string-join (reverse (cdr split)) "/") "/")
                     (progn
                         (message "delta-repo-dir WARNING! could not find vc-root-dir, assuming \".\"")
-                        ".")) ) ) ))
+                        "."))))))
 
 (defun delta-status ()
     (interactive)
@@ -176,7 +176,7 @@
                 (pop-to-buffer (get-report-buffer))
                 "")
             (with-current-buffer (get-report-buffer)
-                (buffer-substring (point-min) (point-max))) )))
+                (buffer-substring (point-min) (point-max))))))
 
 (defun delta-insert (type)
     "delta-insert
@@ -203,12 +203,12 @@
                                         nil         ;; read - dont eval as lisp
                                         nil         ;; history
                                         "update"    ;; default value
-                                        nil)) )    ;; inherit input method ? nope Don't care.
+                                        nil)))    ;; inherit input method ? nope Don't care.
 
                           (if (string-equal type "release")
                               (concat "(release): " message "\n" (delta-status))
-                              (concat "(" type "): " message "\n[" (delta-staged-files) "]") ) ))))
-        (insert content)) )
+                              (concat "(" type "): " message "\n[" (delta-staged-files) "]"))))))
+        (insert content)))
 
 (defun setup-magit-for-delta ()
     "setup-magit-for-delta

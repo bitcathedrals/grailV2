@@ -12,7 +12,7 @@
           "recompile-elisp-all"
           (format "re-compiling directory: %s" dir)
 
-          (byte-recompile-directory dir nil)) ))
+          (byte-recompile-directory dir nil))))
     load-path))
 
 (defun compile-elisp-all ()
@@ -29,12 +29,12 @@
               "compile-elisp-all"
               (format "compiling a elisp file: %s @ %s" file dir)
 
-              (byte-compile-file file)) )
-          (file-expand-wildcards (concat dir "/*.el")) )))
+              (byte-compile-file file)))
+          (file-expand-wildcards (concat dir "/*.el")))))
     load-path))
 
 (defun compile-dist ()
   (interactive)
 
   (byte-recompile-directory grail-dist-git 0)
-  (byte-recompile-directory grail-dist-elisp 0) )
+  (byte-recompile-directory grail-dist-elisp 0))

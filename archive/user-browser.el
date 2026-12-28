@@ -30,7 +30,7 @@
 
     (with-current-buffer browser-profile-buffer-name
       (buffer-ring/add browser-profile-ring-name)
-      (buffer-ring/local-keybindings) )
+      (buffer-ring/local-keybindings))
 
     (browser-profile-clear-unique))
 
@@ -46,7 +46,7 @@
 
 (browser-profile-unique-enable)
 
-(defun browser-profile-set-as-default ( &optional wrapper-fn )
+(defun browser-profile-set-as-default (&optional wrapper-fn)
   (make-variable-buffer-local 'browse-url-browser-function)
   (setq browse-url-browser-function (or wrapper-fn browser-profile-url-command)))
 

@@ -18,12 +18,12 @@
 (defun python/virtualenv-output ()
     (with-current-buffer (get-buffer-create python/virtualenv-name)
         (erase-buffer)
-        (current-buffer)) )
+        (current-buffer)))
 
 (defun python/virtualenv-list ()
     (with-current-buffer (python/virtualenv-output)
         (call-process "python-venv-list.sh" nil t nil)
-        (split-string (buffer-substring-no-properties (point-min) (point-max)) nil t)) )
+        (split-string (buffer-substring-no-properties (point-min) (point-max)) nil t)))
 
 (python/virtualenv-list)
 
@@ -40,13 +40,13 @@
                      :candidates (python/virtualenv-list)
                      :fuzzy-match t)
         :preselect "tools"
-        :buffer (python/virtualenv-select-buffer)) )
+        :buffer (python/virtualenv-select-buffer)))
 
 (defun python/environment-name (venv)
     (concat "*python:" venv "*"))
 
 (defun python/environment-buffer (venv)
-    (get-buffer-create (python/environment-name venv)) )
+    (get-buffer-create (python/environment-name venv)))
 
 (defun python/environment-close (interpreter-buffer)
     (if (and interpreter-buffer (buffer-live-p interpreter-buffer))
@@ -57,17 +57,17 @@
 
             (with-current-buffer interpreter-buffer
                 (delete-process python-interpreter)
-                (message "closed interpreter and buffer: %s" python-interpreter-venv) )
+                (message "closed interpreter and buffer: %s" python-interpreter-venv))
 
-            (kill-buffer interpreter-buffer) )
-        (message "python interpreter buffer already dead: %s" (buffer-name interpreter-buffer)) ))
+            (kill-buffer interpreter-buffer))
+        (message "python interpreter buffer already dead: %s" (buffer-name interpreter-buffer))))
 
 (defun python/environment-active ()
     (and
         (local-variable-p 'python/environment)
         (buffer-live-p python/environment)
         (with-current-buffer python/environment
-            (process-live-p python-interpreter)) ) )
+            (process-live-p python-interpreter))))
 
 (defconst python/environment-select-name "*python: select environment*")
 
@@ -84,7 +84,7 @@
                     ((name (buffer-name buffer)))
 
                     (when (string-match "^*python:" name)
-                        (add-to-list 'environments name)) ))
+                        (add-to-list 'environments name))))
 
             (buffer-list))
         environments))
@@ -99,11 +99,11 @@
                          "environments"
                          :candidates environments
                          :fuzzy-match t)
-            :buffer (python/environment-select-buffer)) ))
+            :buffer (python/environment-select-buffer))))
 
 (defun python/interpreter-sentinel (interpreter status)
     (when (string-match "finished|deleted|exited|failed|broken" status)
-        (python/interpreter-close (process-buffer interpreter)) ) )
+        (python/interpreter-close (process-buffer interpreter))))
 
 (defun python/interpreter-create (venv buffer)
     (with-current-buffer buffer
@@ -119,7 +119,7 @@
                                        :buffer buffer
                                        :command (list "python-interpreter" venv)
                                        :stderr nil
-                                       :sentinel 'python/interpreter-sentinel)) )
+                                       :sentinel 'python/interpreter-sentinel)))
         t))
 
 (defconst python/mode-name "python-mode")
@@ -151,24 +151,24 @@
                     (if (yes-or-no-p "existing environment? yes = select|no = create")
                         (get-buffer (call-interactively 'python/environment-select))
                         (python/new-environment))
-                    (python/new-environment)) ) )))
+                    (python/new-environment))))))
 
 (defun python/repl-name ()
     (interactive)
     (if (local-or-nil 'python/environment (current-buffer))
         (buffer-name python/environment)
-        (message "python/repl-name: no python repl defined")) )
+        (message "python/repl-name: no python repl defined")))
 
 (defun python/repl-get ()
     (with-current-buffer (python/environment-default)
-        python-interpreter) )
+        python-interpreter))
 
 (defun python/repl-string (code)
-    (process-send-string (python/repl-get) (concat code "\n")) )
+    (process-send-string (python/repl-get) (concat code "\n")))
 
 (defun python/repl-test ()
     (interactive)
-    (python/repl-string "1 + 1") )
+    (python/repl-string "1 + 1"))
 
 (defun python/repl-sexp ()
     (interactive)
@@ -179,11 +179,11 @@
                        (call-interactively 'puni-backwards-sexp)
                        (point))))
 
-        (python/repl-string (buffer-substring-no-properties start stop)) ))
+        (python/repl-string (buffer-substring-no-properties start stop))))
 
 (defun python/repl-pop ()
     (interactive)
-    (pop-to-buffer (python/environment-default)) )
+    (pop-to-buffer (python/environment-default)))
 
 (defun python/repl-region ()
     (interactive)
@@ -191,11 +191,11 @@
         ((start (if (< (mark) (point)) (mark) (point)))
             (end (if (> (point) (mark)) (point) (mark))))
 
-        (python/repl-string (buffer-substring-no-properties start end)) ))
+        (python/repl-string (buffer-substring-no-properties start end))))
 
 (defun python/repl-buffer (code)
     (interactive)
-    (python/repl-string (buffer-substring-no-properties (point-min) (point-max))) )
+    (python/repl-string (buffer-substring-no-properties (point-min) (point-max))))
 
 (defconst python/repl-ring-name "python:repl")
 

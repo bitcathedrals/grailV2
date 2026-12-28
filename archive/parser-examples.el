@@ -93,10 +93,10 @@ start stop go less more
         /or
         (/token pkg-slot       "{:\\([[:digit:]]+\\)}" 1 parser-token-string)
         (/token pkg-ver-masked "(\\([^[:blank:]]+\\))[^[:blank:]]+" 1 parser-token-string)
-        (/token pkg-ver-stable "[^[:blank:]]+" parser-token-string) ))
+        (/token pkg-ver-stable "[^[:blank:]]+" parser-token-string)))
 
     (/production package (/token package-record "\\\*" null) whitespace pkg-name)
     (/production repository whitespace repo-name whitespace
-      (/greedy record-delim /not-skip pkg-version whitespace)) ))
+      (/greedy record-delim /not-skip pkg-version whitespace))))
 
 

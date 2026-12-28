@@ -49,6 +49,9 @@
 (setq-default indent-tabs-mode nil)
 (setq-default lisp-body-indent my-tab-width)
 
+(setq-default sh-basic-offset my-tab-width)
+(setq-default sh-indentation my-tab-width)
+
 ;; programming packages not dependent on third party support
 
 ;; "code-formatting" - filladapt is orphaned

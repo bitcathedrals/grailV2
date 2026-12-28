@@ -12,7 +12,7 @@
 
 ;; this can go in when it doesn't rely on a auto-overlay function.
 
-;; (defun show-overlay-binding ( symbol )
+;; (defun show-overlay-binding (symbol)
 ;;   "show the overlay binding value of the symbol at the point"
 ;;   (interactive "Ssymbol? ")
 ;;   (pp (auto-overlay-local-binding symbol)))
@@ -28,12 +28,12 @@
   (interactive "F")
   (find-file-read-only (locate-library (concat library-name ".el"))))
 
-(defun find-child-directory-in-ancestor ( child parent )
+(defun find-child-directory-in-ancestor (child parent)
   (catch 'done
     (unless (file-accessible-directory-p parent) (throw 'done nil))
 
     (mapc
-      (lambda ( dir )
+      (lambda (dir)
         (if (string-equal child dir)
           (throw 'done (concat parent "/" child))))
       (filter-ls parent nil
@@ -47,7 +47,7 @@
 
         (unless traverse (throw 'done nil))
 
-        (prefix-strings "/" (strip-list-last traverse)))) ))
+        (prefix-strings "/" (strip-list-last traverse))))))
 
 (defun line-at-point ()
   "return the entire line under the point as a string"
@@ -63,7 +63,7 @@
       nil
       t)))
 
-(defun elisp-in-path ( path path-type )
+(defun elisp-in-path (path path-type)
   "return a list of elisp files in the path"
 
   (filter-ls path path-type

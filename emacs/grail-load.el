@@ -1,14 +1,14 @@
 ;; -*-no-byte-compile: t; -*-
 
-(defun grail-elisp-files-only ( path-arg )
+(defun grail-elisp-files-only (path-arg)
   (directory-files path-arg t ".*\.elc?$"))
 
-(defun grail-subdirs-only ( path-arg &optional test )
+(defun grail-subdirs-only (path-arg &optional test)
   (let
     ((dirs '()))
 
     (mapc
-      (lambda ( path )
+      (lambda (path)
         (let
           ((name (file-name-base path)))
 
@@ -16,38 +16,38 @@
                      (not (string-equal ".." name))
                      (file-directory-p path)
                   (if test (funcall test path) t))
-            (setq dirs (cons path dirs))) ))
+            (setq dirs (cons path dirs)))))
 
       (directory-files path-arg t))
 
     dirs))
 
-(defun grail-dirs-recurse ( dir &optional test )
+(defun grail-dirs-recurse (dir &optional test)
   (if (and dir (file-directory-p dir))
       (apply 'append (list dir) (mapcar 'grail-dirs-recurse (grail-subdirs-only dir test)))
-    '() ))
+    '()))
 
-(defun grail-new-load-path ( &rest libraries )
+(defun grail-new-load-path (&rest libraries)
   (let
       ((elisp-dirs '())
        (lib-list  nil)
        (verified '()))
 
     (mapc
-       (lambda ( lib-arg )
+       (lambda (lib-arg)
          (if (listp lib-arg)
            (setq lib-list (append lib-arg lib-list))
-           (setq lib-list (cons lib-arg lib-list)) ))
+           (setq lib-list (cons lib-arg lib-list))))
       libraries)
 
     (mapc
-      (lambda ( lib-arg )
+      (lambda (lib-arg)
        (when (file-directory-p lib-arg)
-         (setq verified (cons lib-arg verified))) )
+         (setq verified (cons lib-arg verified))))
       lib-list)
 
     (mapc
-     (lambda ( lib-dir )
+     (lambda (lib-dir)
        (progn
          (when (grail-elisp-files-only lib-dir)
            (setq elisp-dirs (cons lib-dir elisp-dirs)))
@@ -55,10 +55,10 @@
          (let
            ((sub-dirs (apply 'append
                         (mapcar
-                          (lambda ( nested-dir )
+                          (lambda (nested-dir)
                             (grail-dirs-recurse nested-dir 'grail-elisp-files-only))
-                          (grail-subdirs-only lib-dir)) )))
-           (setq elisp-dirs (append sub-dirs elisp-dirs)) )))
+                          (grail-subdirs-only lib-dir)))))
+           (setq elisp-dirs (append sub-dirs elisp-dirs)))))
       verified)
 
     (let
@@ -79,20 +79,20 @@
 
 (defvar grail-library-table (make-hash-table :test 'equal))
 
-(defun grail-update-library-dirs ( library-list )
+(defun grail-update-library-dirs (library-list)
   (mapc
-    (lambda ( lib-dir )
+    (lambda (lib-dir)
       (unless (gethash (file-name-base lib-dir) grail-library-table)
-        (puthash (file-name-base lib-dir) lib-dir grail-library-table)) )
+        (puthash (file-name-base lib-dir) lib-dir grail-library-table)))
     library-list))
 
-(defun grail-update-library-files ( library-dir )
+(defun grail-update-library-files (library-dir)
   (when (file-directory-p library-dir)
     (mapc
-     (lambda ( elisp-file )
+     (lambda (elisp-file)
        (unless (gethash (file-name-sans-extension elisp-file) grail-library-table)
          (puthash (file-name-sans-extension elisp-file) elisp-file grail-library-table)))
-     (grail-elisp-files-only library-dir)) ))
+     (grail-elisp-files-only library-dir))))
 
 (defun grail-update-load-path ()
   (interactive)
@@ -128,9 +128,9 @@
     (grail-update-library-dirs libraries)
 
     (grail-update-library-files grail-local-elisp)
-    (grail-update-library-files grail-dist-elisp) ))
+    (grail-update-library-files grail-dist-elisp)))
 
-(defun grail-install-sentinel ( package )
+(defun grail-install-sentinel (package)
   (gethash package grail-library-table))
 
 ;;
@@ -146,7 +146,7 @@
     (when snooped
       (message "grail: snooped load-path update %s from package.el" snooped)
       (setq grail-elpa-load-path (cons snooped grail-elpa-load-path))
-      (grail-update-load-path)) ))
+      (grail-update-load-path))))
 
 (defun load-elpa-when-installed ()
   "load-elpa-when-installed
@@ -165,11 +165,11 @@
       ;; ELPA is loaded so do the ugly parts and hook into package.el's guts
       ;; to pick up it's modifications to load-path
 
-      (advice-add 'package-activate-1 :after #'grail-elpa-snoop/advise) )))
+      (advice-add 'package-activate-1 :after #'grail-elpa-snoop/advise))))
 
 (grail-fail
  "grail-load ELPA"
  "running package initialize to trigger a ELPA package load"
-  (load-elpa-when-installed) )
+  (load-elpa-when-installed))
 
 (provide 'grail-load)

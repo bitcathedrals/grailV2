@@ -1,6 +1,6 @@
 (require 'macro-extensions)
 
-(defun async-build-basic ( prefix command callback &optional use-buffer chained )
+(defun async-build-basic (prefix command callback &optional use-buffer chained)
   (let
     ((grail-async-runner
        (let
@@ -19,7 +19,7 @@
               (,bind-callback t)
               nil)
 
-            (lambda ( exit-status )
+            (lambda (exit-status)
               (message "%s command %s returned error! %s" ,bind-prefix ,bind-command exit-status)
               (,bind-callback exit-status)
               nil)
@@ -28,17 +28,17 @@
               (message "%s command %s completed." ,bind-prefix ,bind-command)
               (,bind-callback nil)
               t)
-            ,bind-next)) ))
+            ,bind-next))))
     grail-async-runner))
 
-(defun async-build-exp ( body )
+(defun async-build-exp (body)
   `(async-build-basic ,@(car body)
      ,(if (eq nil (cdr body))
         'nil
         `(lambda ()
-           (apply 'grail-process-async-chain ,(async-build-exp (cdr body))) )) ))
+           (apply 'grail-process-async-chain ,(async-build-exp (cdr body)))))))
 
-(defmacro async-build-chained ( &rest body )
+(defmacro async-build-chained (&rest body)
   (macros-symbol-value-recursive
     (async-build-exp body)))
 

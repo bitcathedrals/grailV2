@@ -29,7 +29,7 @@
 
 (keymap-global-set "M-g"     'goto-line)
 
-(keymap-global-set "M-<tab>" 'other-window-forward)
+(keymap-global-set "M-<tab>" 'mode-line-other-buffer)
 
 (keymap-global-set "C-c u"   'toggle-ucase-word)
 
@@ -45,11 +45,11 @@
 
   (if user-keys/tree-browser
     (let
-      (( current-prefix-arg nil ))
+      ((current-prefix-arg nil))
 
       (call-interactively user-keys/tree-browser)
-      (funcall user-keys/tree-browser) )
-    (message "user-config: no tree browser loaded") ))
+      (funcall user-keys/tree-browser))
+    (message "user-config: no tree browser loaded")))
 
 (defun pop-dired-in-file ()
   "pop-dired-in-file
@@ -57,7 +57,7 @@
    pop a dired buffer in the directory of the current file.
   "
   (interactive)
-  (dired-other-window (file-name-directory buffer-file-name)) )
+  (dired-other-window (file-name-directory buffer-file-name)))
 
 (custom-key-group "mark" "m" t
   ("x" . exchange-point-and-mark)

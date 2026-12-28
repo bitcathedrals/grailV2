@@ -10,9 +10,9 @@
     (progn
       (scrub-dos-eol)
       (scrub-tabs))
-    (message "cannot scrub in a read-only buffer!") ))
+    (message "cannot scrub in a read-only buffer!")))
 
-(defun print-hex ( number )
+(defun print-hex (number)
   "print the hex of a number, faster than firing up calc mode"
   (message "the hex is %x" number))
 
@@ -28,7 +28,7 @@
   (insert (format-kbd-macro (read-key-sequence "Key? " nil t)))
   (insert "\")"))
 
-(defun visit-url ( url )
+(defun visit-url (url)
   "visit a url in a new buffer"
 
   ;; it would be cooler if the default was the last item from the clipboard.
@@ -43,7 +43,7 @@
   (mark-whole-buffer)
   (copy-region-to-clipboard))
 
-(defun show-call ( fn )
+(defun show-call (fn)
   "show-call
 
    Call a function printing the return value of the function as a message.
@@ -51,7 +51,7 @@
    buffer.
   "
   (interactive "afunction? ")
-  (message "returned: %s" (princ (funcall fn))) )
+  (message "returned: %s" (princ (funcall fn))))
 
 (defun what-face (pos)
   (interactive "d")
@@ -59,7 +59,7 @@
                   (get-char-property (point) 'face))))
     (if face (message "Face: %s" face) (message "No face at %d" pos))))
 
-(defun copy-buffer ( &rest args )
+(defun copy-buffer (&rest args)
   (interactive)
 
   (save-excursion
@@ -71,11 +71,11 @@
                 (beginning-of-buffer)
                 (point))))
 
-      (copy-region-as-kill start end) )))
+      (copy-region-as-kill start end))))
 
 (defun copy-region-to-clipboard ()
   "copy the region to the clipboard"
   (interactive)
-  (gui-select-text (filter-buffer-substring (region-beginning) (region-end))) )
+  (gui-select-text (filter-buffer-substring (region-beginning) (region-end))))
 
 (provide 'user-commands)

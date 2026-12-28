@@ -7,7 +7,7 @@
 
 (setq
   gnus-select-method '(nntp "news.eweka.nl")
-  gnus-parameters '((".*" (display . all))) )
+  gnus-parameters '((".*" (display . all))))
 
 (add-to-list
   'gnus-secondary-select-methods

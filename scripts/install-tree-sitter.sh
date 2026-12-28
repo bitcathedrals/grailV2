@@ -10,19 +10,23 @@ GRAIL_TREE_SITTER=$(readlink -f "$GRAIL_ROOT/emacs/dist/tree-sitter/")
 
 echo "tree-sitter repos in: $GRAIL_TREE_SITTER"
 
+MAKE=make
 SHARED_OBJECTS="so"
 
 case $system in
-  "Darwin")
-     eval "$(/opt/emacs/bin/brew shellenv)"
+    "Darwin")
+        eval "$(/opt/emacs/bin/brew shellenv)"
 
-     SHARED_OBJECTS="dylib"
-   ;;
+        SHARED_OBJECTS="dylib"
+        ;;
+    "OpenBSD")
+        MAKE="gmake"
+        ;;
 esac
 
 for lang in $(find $GRAIL_TREE_SITTER -maxdepth 1 -type d -print)
 do
-  echo "installing language: $lang"
+    echo "installing language: $lang"
 
-  (cd $lang && make clean && make && cp *.${SHARED_OBJECTS} $TARGET)
+    (cd $lang && ${MAKE} clean && ${MAKE} && cp *.${SHARED_OBJECTS} $TARGET)
 done

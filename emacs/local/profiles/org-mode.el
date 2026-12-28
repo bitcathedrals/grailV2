@@ -33,13 +33,13 @@
          (shell . t)
          (scheme . t)
          (lisp . t)
-         (java . t)) )
+         (java . t)))
 
 (defconst org-latex-compiler "xelatex")
 
 (setq org-latex-pdf-process (list "latexmk -pdfxe -bibtex-cond -g -gg -recorder %f"))
 
-(setq org-cite-export-processors '((latex biblatex) ))
+(setq org-cite-export-processors '((latex biblatex)))
 
 (setq
     org-latex-listings t
@@ -115,7 +115,7 @@
             (latex-core "article" "Gauge Security LLC"
                 '("\\section{%s}" . "\\section*{%s}")
                 '("\\subsection{%s}" . "\\subsection*{%s}")
-                '("\\subsubsection{%s}" . "\\subsubsection*{%s}")) )) )
+                '("\\subsubsection{%s}" . "\\subsubsection*{%s}")))))
 
 (defun latex-for-personal ()
     (interactive)
@@ -135,7 +135,7 @@
             (latex-core "article" "Mr. Mattie"
                 '("\\section{%s}" . "\\section*{%s}")
                 '("\\subsection{%s}" . "\\subsection*{%s}")
-                '("\\subsubsection{%s}" . "\\subsubsection*{%s}")) )) )
+                '("\\subsubsection{%s}" . "\\subsubsection*{%s}")))))
 
 (defun org/cite ()
     "org/cite
@@ -185,7 +185,7 @@
 
     (cond
         ((string-equal use "work") (latex-for-work))
-        ((string-equal use "personal") (latex-for-personal)) )
+        ((string-equal use "personal") (latex-for-personal)))
 
     (message "compiling document for: %s" use)
     ;;  (org/mk-clean)
@@ -199,7 +199,7 @@
 
     (let
         ((default-directory (file-name-directory buffer-file-name)))
-        (shell-command "latexmk -c && rm *.tex *.bbl *.log")) )
+        (shell-command "latexmk -c && rm *.tex *.bbl *.log")))
 
 (defun org/mk-pristine ()
     "org/pristine
@@ -211,7 +211,7 @@
 
     (shell-command "latexmk -C"
         (get-buffer-create latex-output t)
-        (get-buffer-create latex-errors t)) )
+        (get-buffer-create latex-errors t)))
 
 (defun tangle-non-interactive (file)
     "tangle-non-interactive
@@ -220,7 +220,7 @@
     (with-current-buffer (find-file file)
         (org-babel-tangle)
 
-        (message "compiled: %s -> %s" file (get-inspiration)) ))
+        (message "compiled: %s -> %s" file (get-inspiration))))
 
 (defun org-mode-customize ()
     (interactive)
@@ -233,7 +233,7 @@
         ("C" . org/mk-pristine)
         ("m" . org-ref-bibtex-hydra/body) ;; main menu
         ("H" . org/mk-html)
-        ("b" . helm-bibtex)) )
+        ("b" . helm-bibtex)))
 
 (add-hook 'org-mode-hook 'org-mode-customize)
 (add-hook 'org-mode-hook 'flyspell-mode-on)

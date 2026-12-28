@@ -31,7 +31,7 @@
   (interactive)
   (pop-to-buffer (grail-profile-buffer)))
 
-(defun grail-info ( &rest info )
+(defun grail-info (&rest info)
   (with-current-buffer (grail-profile-buffer)
     (insert (string-join (mapcar
                           (lambda (elt)
@@ -44,9 +44,9 @@
 
 (defvar grail-profile/loaded (make-hash-table :test 'equal))
 
-(defun grail-load-profile ( profile )
+(defun grail-load-profile (profile)
   (let
-    ((path (expand-file-name (concat grail-local-profiles "/"  profile ".el")) )
+    ((path (expand-file-name (concat grail-local-profiles "/"  profile ".el")))
      (info nil))
 
     (if (gethash path grail-profile/loaded)
@@ -67,9 +67,9 @@
                     (pp-to-string (car trap))
                     (pp-to-string (cdr trap)))
               info)
-            (push profile grail-failed))) ) )
+            (push profile grail-failed)))))
 
-    (grail-info (reverse info)) ))
+    (grail-info (reverse info))))
 
 (defun grail-load-all-profiles ()
   "grail-load-requested-profiles
@@ -79,56 +79,56 @@
   (interactive)
   (when grail-loading
     (let
-      ((sorted (sort grail-loading (lambda ( a b )
-                                     (if (< (car a) (car b)) t) )) ))
+      ((sorted (sort grail-loading (lambda (a b)
+                                     (if (< (car a) (car b)) t)))))
       (mapc
-        (lambda ( level )
+        (lambda (level)
           (grail-info (format "grail-load-all-profiles: [%s] -> %s"
                         (car level)
                         (string-join (cdr level) ",")))
 
           (mapc
-            (lambda ( profile )
+            (lambda (profile)
               (let
                 ((filtered '()))
 
                 (mapc
-                  (lambda ( profile )
+                  (lambda (profile)
                     (when (not (member profile grail-masked))
-                      (setq filtered (cons profile filtered)) ))
+                      (setq filtered (cons profile filtered))))
                   (cdr level))
 
-                (mapc 'grail-load-profile filtered) ))
-            (cdr level)) )
-        sorted) )))
+                (mapc 'grail-load-profile filtered)))
+            (cdr level)))
+        sorted))))
 
-(defun use-grail-profiles ( order &rest requested )
+(defun use-grail-profiles (order &rest requested)
   "use-grail-groups: ORDER LIST
 
    request a list of string quoted groups to be loaded after the configuration
    files have been loaded.
   "
-  (grail-info (format "grail: adding [%d]: %s " order (string-join requested ",") ) )
+  (grail-info (format "grail: adding [%d]: %s " order (string-join requested ",")))
 
   (let
     ((combined '()))
 
     (mapc
-     (lambda ( level )
+     (lambda (level)
        (when (equal (car level) order)
-         (setq combined (append requested (cdr level))) ))
+         (setq combined (append requested (cdr level)))))
          grail-loading)
 
     (if combined
       (setq grail-loading (mapcar
-                            (lambda ( level )
+                            (lambda (level)
                               (if (equal (car level) order)
                                 (cons order combined)
                                 level))
                             grail-loading))
-      (setq grail-loading (cons (cons order requested) grail-loading)) ) ))
+      (setq grail-loading (cons (cons order requested) grail-loading)))))
 
-(defun mask-grail-profiles ( &rest mask )
+(defun mask-grail-profiles (&rest mask)
   "mask-grail-profiles: LIST
 
    mask profiles to not be loaded.

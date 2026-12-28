@@ -6,7 +6,7 @@
 (make-variable-buffer-local 'borg-repl/eval-defun)
 (make-variable-buffer-local 'borg-repl/get-buffer)
 
-(defun borg-repl/error-msg ( msg &rest info )
+(defun borg-repl/error-msg (msg &rest info)
   (message "borg-repl Error: %s %s" msg
     (if info
       (concat "[ " (string-join (mapcar
@@ -17,14 +17,14 @@
                                  info) ", ") " ]")
       "")))
 
-(defun borg-repl/invoke-binding ( binding )
+(defun borg-repl/invoke-binding (binding)
   (if (symbol-function binding)
     (if (commandp binding)
       (let
         ((current-prefix-arg nil))
         (call-interactively binding))
-      (funcall binding) )
-    (borg-repl/error-msg  "borg-repl: no binding for - " (symbol-name binding)) ))
+      (funcall binding))
+    (borg-repl/error-msg  "borg-repl: no binding for - " (symbol-name binding))))
 
 (defun borg-repl/create ()
   "borg-repl/create
@@ -90,10 +90,10 @@
   (interactive)
 
   (let
-    ((repl-buffer (borg-repl/invoke-binding 'borg-repl/get-buffer) ))
+    ((repl-buffer (borg-repl/invoke-binding 'borg-repl/get-buffer)))
 
     (when repl-buffer
-      (pop-to-buffer repl-buffer)) ))
+      (pop-to-buffer repl-buffer))))
 
 (defun borg-repl/switch ()
   "borg-repl/switch
@@ -103,11 +103,11 @@
   (interactive)
 
   (let
-    ((repl-buffer (borg-repl/get-buffer) ))
+    ((repl-buffer (borg-repl/get-buffer)))
 
     (when repl-buffer
       (pop-to-buffer repl-buffer)
-      (switch-to-buffer repl-buffer) ) ))
+      (switch-to-buffer repl-buffer))))
 
 (defun borg-repl/no-defun ()
   (interactive)
@@ -151,12 +151,12 @@
     ("d" . borg-repl/definition)
     ("v" . borg-repl/view)
     ("s" . borg-repl/switch)
-    ("m" . borg-repl/macro-expand)) )
+    ("m" . borg-repl/macro-expand)))
 
-(defun borg-repl/bind-macro-expand ( expand-fn )
+(defun borg-repl/bind-macro-expand (expand-fn)
   (set (make-local-variable 'borg-repl/macro-expand) expand-fn))
 
-(defun borg-repl/bind-connect ( connect-fn )
-  (set (make-local-variable 'borg-repl/connect-to) connect-fn) )
+(defun borg-repl/bind-connect (connect-fn)
+  (set (make-local-variable 'borg-repl/connect-to) connect-fn))
 
 (provide 'borg-repl)
