@@ -24,7 +24,7 @@
     'run-perl
     'inf-perl-send
     'inf-perl-send-region
-    'inf-perl-send-region) )
+    'inf-perl-send-region))
 
 (add-hook 'cperl-mode-hook 'profile/perl5-repl-setup t)
 

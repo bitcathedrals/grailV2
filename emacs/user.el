@@ -38,7 +38,7 @@
     set-language-environment "UTF-8"
     set-locale-environment "en_US.UTF-8")
 
-(setq file-coding-system-alist '( (".*" . utf-8-unix) ))
+(setq file-coding-system-alist '((".*" . utf-8-unix)))
 
 (prefer-coding-system 'utf-8-unix)
 
@@ -90,7 +90,7 @@
 (setq
     erc-default-server "irc.libera.chat"
     erc-prompt-for-password nil
-    erc-network-hide-list '(("Libera.Chat" "JOIN" "PART" "QUIT")) )
+    erc-network-hide-list '(("Libera.Chat" "JOIN" "PART" "QUIT")))
 
 (defun erc-mode-customization ()
     (buffer-ring/add "erc")
@@ -170,12 +170,12 @@
     (interactive (list
                      (completing-read
                          "insert buffer: "
-                         (mapcar 'buffer-name (buffer-list)) )))
+                         (mapcar 'buffer-name (buffer-list)))))
 
     (let
         ((extracted ""))
 
         (with-current-buffer (get-buffer buffer-name)
-            (setq extracted (buffer-substring-no-properties (point-min) (point-max))) )
+            (setq extracted (buffer-substring-no-properties (point-min) (point-max))))
 
-        (eat-term-send-string eat-terminal extracted) ))
+        (eat-term-send-string eat-terminal extracted)))

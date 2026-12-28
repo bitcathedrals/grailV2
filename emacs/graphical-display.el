@@ -7,7 +7,7 @@
 ;; GUI detection
 ;;
 
-(defun is-frame-gui ( &optional this-frame )
+(defun is-frame-gui (&optional this-frame)
     "is-current-frame-x FRAME
 
    Return t if FRAME or (selected-frame) is a GUI frame, nil
@@ -27,26 +27,26 @@
 ;; font stuff
 ;;
 
-(defun grail-select-best-font-family ( frame )
+(defun grail-select-best-font-family (frame)
     (catch 'best-font
         (dolist (canidate grail-font-family)
             (when (member canidate (font-family-list frame))
-                (throw 'best-font canidate)) )
+                (throw 'best-font canidate)))
 
-        (car (font-family-list frame)) ))
+        (car (font-family-list frame))))
 
 (defun grail-build-font (frame)
-    (concat (grail-select-best-font-family frame) "-" (int-to-string grail-font-size)) )
+    (concat (grail-select-best-font-family frame) "-" (int-to-string grail-font-size)))
 
 ;;
 ;; frame parameters
 ;;
 (defun grail-graphical-frame-defaults ()
-    (add-to-list 'default-frame-alist '(fullscreen . maximized)) )
+    (add-to-list 'default-frame-alist '(fullscreen . maximized)))
 
 (defun grail-graphical-frame-initial-settings (initial-frame)
     (with-selected-frame initial-frame
-        (set-frame-parameter initial-frame 'fullscreen 'maximized)) )
+        (set-frame-parameter initial-frame 'fullscreen 'maximized)))
 
 (defun grail-graphical-frame-configuration (frame)
     (list
@@ -157,7 +157,7 @@
         (set-face-foreground 'paren-face-mismatch "IndianRed")
 
         (set-face-background 'paren-face-no-match grail-micparen-background)
-        (set-face-foreground 'paren-face-no-match "IndianRed") ))
+        (set-face-foreground 'paren-face-no-match "IndianRed")))
 
 (defun display-faces-for-cperl ()
     (setq cperl-invalid-face nil)
@@ -169,7 +169,7 @@
     (set-face-foreground 'cperl-hash-face "aquamarine3")
 
     (set-face-background 'cperl-nonoverridable-face personal-bg-color)
-    (set-face-foreground 'cperl-nonoverridable-face "goldenrod3") )
+    (set-face-foreground 'cperl-nonoverridable-face "goldenrod3"))
 
 (defun display-faces-for-ediff ()
     "display-faces-for-ediff
@@ -243,7 +243,7 @@
         (set-face-foreground 'ediff-fine-diff-C diff-merge-fg)
 
         (set-face-background 'ediff-fine-diff-Ancestor diff-merge-bg)
-        (set-face-foreground 'ediff-fine-diff-Ancestor diff-merge-fg) ))
+        (set-face-foreground 'ediff-fine-diff-Ancestor diff-merge-fg)))
 
 (defun display-faces-for-magit ()
     "display-faces-for-magit
@@ -369,7 +369,7 @@
     (set-face-attribute  'flyspell-incorrect nil :underline t))
 
 (defun display-faces-for-term ()
-    (set-face-foreground 'term "DarkOrange2") )
+    (set-face-foreground 'term "DarkOrange2"))
 
 (defun display-faces-for-smerge ()
     "display-faces-for-smerge
@@ -452,19 +452,19 @@
 
         (add-hook 'after-make-frame-functions
             (lambda (frame)
-                (grail-set-font (grail-build-font frame)) ))
+                (grail-set-font (grail-build-font frame))))
 
         (set-face-background 'default personal-bg-color)
         (set-face-foreground 'default personal-fg-color)
         (set-face-attribute 'default nil :extend t)
 
         (display-faces-general)
-        (display-mic-paren) ))
+        (display-mic-paren)))
 
 (defun grail-reload-graphical ()
     "command to reload the graphical configuration"
     (interactive)
-    (grail-load-graphical (selected-frame)) )
+    (grail-load-graphical (selected-frame)))
 
 (defun grail-set-font (font-spec)
     (interactive "sFont Spec \"<family> <size>\": ")
@@ -487,7 +487,7 @@
     (let
         ((size (read-number "Size: " 20)))
 
-        (grail-set-font (concat font "-" (number-to-string size)))  ))
+        (grail-set-font (concat font "-" (number-to-string size)))))
 
 (defconst font-sample-text "abcdefghijklmnopqrustuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()")
 (defconst font-sample-size 20)

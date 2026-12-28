@@ -49,10 +49,10 @@
 
    I\'m the funny man! so fucking funny!"
   (interactive)
-  (message (get-inspiration)) )
+  (message (get-inspiration)))
 
 (defun add-inspire-to-status ()
-  (buffer-status-add (get-inspiration)) )
+  (buffer-status-add (get-inspiration)))
 
 (add-hook 'find-file-hook 'add-inspire-to-status)
 

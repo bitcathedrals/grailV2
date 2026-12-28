@@ -14,19 +14,19 @@
 
 (define-error 'buffer-ring/error "buffer-ring error")
 
-(defun buffer-ring/signal-error ( &rest error-info)
+(defun buffer-ring/signal-error (&rest error-info)
   (signal 'buffer-ring/error error-info))
 
-(defmacro buffer-ring/catch-errors ( &rest body )
+(defmacro buffer-ring/catch-errors (&rest body)
   `(condition-case trap-error
      (progn ,@body)
 
      ('buffer-ring/error
        (message "buffer-ring encountered error: %s") (pp-to-string trap-error))
      ('error
-       (message "buffer-ring unknown error: %s" (pp-to-string trap-error)) ) ))
+       (message "buffer-ring unknown error: %s" (pp-to-string trap-error)))))
 
-(defun buffer-ring/info ( msg &rest info)
+(defun buffer-ring/info (msg &rest info)
   (message "buffer-ring: %s %s" msg
     (if info
       (concat "[ " (string-join (mapcar
@@ -41,16 +41,16 @@
 ;; buffer tools
 ;;
 
-(defun buffer-ring/buffer-name ( &optional buffer )
+(defun buffer-ring/buffer-name (&optional buffer)
   ;; a mode reload kills or alters somehow the
   ;; buffer object so use names always
   (if (stringp buffer)
     buffer
-    (buffer-name buffer)) )
+    (buffer-name buffer)))
 
-(defmacro buffer-ring/with-buffer ( buffer-name &rest body )
+(defmacro buffer-ring/with-buffer (buffer-name &rest body)
   `(let
-     (( buffer-object (get-buffer ,buffer-name) ))
+     ((buffer-object (get-buffer ,buffer-name)))
 
      (unless (stringp ,buffer-name)
        (buffer-ring/signal-error "non-string buffer reference" ,buffer-name))
@@ -59,26 +59,26 @@
        (buffer-ring/signal-error "buffer reference not found" ,buffer-name))
 
      (with-current-buffer buffer-object
-       ,@body) ))
+       ,@body)))
 
 ;;
 ;;  buffer ring structure
 ;;
 
-(defun buffer-ring/ring-name ( buffer-ring )
+(defun buffer-ring/ring-name (buffer-ring)
   (car (dyn-ring-element-value buffer-ring)))
 
-(defun buffer-ring/buffer-ring ( buffer-ring )
+(defun buffer-ring/buffer-ring (buffer-ring)
   (cdr (dyn-ring-element-value buffer-ring)))
 
-(defun buffer-ring/make-ring ( name )
+(defun buffer-ring/make-ring (name)
   (cons name (make-dyn-ring)))
 
 ;;
 ;;  buffer torus functions.
 ;;
 
-(defun buffer-torus/find-ring ( name )
+(defun buffer-torus/find-ring (name)
   "buffer-torus/find-ring NAME
 
    Search the buffer torus for a ring NAME and return it if found
@@ -87,14 +87,14 @@
   (let*
     ((search-name name)
      (found (dyn-ring-find buffer-ring-torus
-              (lambda ( found-name )
+              (lambda (found-name)
                 (if (string= search-name (car (dyn-ring-element-value found-name)))
                   t
-                  nil))) ))
+                  nil)))))
     (when found
-      (buffer-ring/buffer-ring (car found))) ))
+      (buffer-ring/buffer-ring (car found)))))
 
-(defun buffer-torus/get-ring ( name )
+(defun buffer-torus/get-ring (name)
   "buffer-torus/get-ring NAME
 
    Find a existing buffer ring, or create a new buffer ring with name.
@@ -117,7 +117,7 @@
           ((new-ring (dyn-ring-make-element (buffer-ring/make-ring name))))
 
           (dyn-ring-insert buffer-ring-torus new-ring)
-          (buffer-ring/buffer-ring new-ring))) ) ))
+          (buffer-ring/buffer-ring new-ring))))))
 
 ;;
 ;; buffer ring variable functions
@@ -132,7 +132,7 @@
 
 (defvar buffer-ring-modeline nil)
 
-(defun buffer-ring/mk-id ( ring )
+(defun buffer-ring/mk-id (ring)
   (let
     ((tentative-id nil))
 
@@ -141,31 +141,31 @@
         (setq tentative-id (number-to-string (random 100000)))
 
         (unless (buffer-ring/search-ring ring tentative-id)
-          (throw 'free-id tentative-id)) )
-      (buffer-ring/signal-error "could not find a free id after several attempts") )) )
+          (throw 'free-id tentative-id)))
+      (buffer-ring/signal-error "could not find a free id after several attempts"))))
 
-(defun buffer-ring/buffer-id ( &optional buffer )
+(defun buffer-ring/buffer-id (&optional buffer)
   (buffer-ring/with-buffer (buffer-ring/buffer-name buffer)
     (if (local-or-nil 'buffer-ring-id (current-buffer))
       buffer-ring-id
-      nil) ))
+      nil)))
 
-(defun buffer-ring/local-ring-name ( buffer )
+(defun buffer-ring/local-ring-name (buffer)
   (buffer-ring/with-buffer (buffer-ring/buffer-name)
     buffer-ring-name))
 
-(defun buffer-ring/search-buffer-list ( id )
+(defun buffer-ring/search-buffer-list (id)
   (catch 'found-buffer
     (dolist (search-buffer (buffer-list))
       (let*
         ((search-name (buffer-ring/buffer-name search-buffer))
-         (discover-id (buffer-ring/buffer-id search-name)) )
+         (discover-id (buffer-ring/buffer-id search-name)))
 
         (when (equal id discover-id)
-          (throw 'found-buffer search-name)) ))
+          (throw 'found-buffer search-name))))
     nil))
 
-(defun buffer-ring/search-ring ( buffer-ring id )
+(defun buffer-ring/search-ring (buffer-ring id)
   "buffer-ring/search-ring RING ID
 
    Search buffer RING for ID. return the buffer ring element
@@ -173,13 +173,13 @@
   "
   (let
     ((found (dyn-ring-find buffer-ring
-              (lambda ( ring-element )
-                (when (string-equal (dyn-ring-element-value ring-element) id) t)) )))
+              (lambda (ring-element)
+                (when (string-equal (dyn-ring-element-value ring-element) id) t)))))
     (if found
       (car found)
-      nil) ))
+      nil)))
 
-(defun buffer-ring/insert-buffer ( ring-name insert-buffer )
+(defun buffer-ring/insert-buffer (ring-name insert-buffer)
   "buffer-ring/insert-buffer RING BUFFER
 
    Add BUFFER to buffer RING. If the buffer is already in the ring return
@@ -189,7 +189,7 @@
     (buffer-ring/with-buffer insert-buffer
       (buffer-ring/signal-error "buffer-ring/insert-buffer buffer is already in a ring"
         insert-buffer
-        (buffer-ring/local-ring-name)) ))
+        (buffer-ring/local-ring-name))))
 
   (buffer-ring/with-buffer insert-buffer
 
@@ -203,9 +203,9 @@
     (set (make-local-variable 'buffer-ring-modeline) (concat "(" ring-name ")"))
 
     (set (make-local-variable 'buffer-ring-element)
-      (dyn-ring-insert buffer-ring (dyn-ring-make-element buffer-ring-id))) ) )
+      (dyn-ring-insert buffer-ring (dyn-ring-make-element buffer-ring-id)))))
 
-(defun buffer-ring/ring-size ( &optional buffer-name )
+(defun buffer-ring/ring-size (&optional buffer-name)
   "buffer-ring/ring-size &optional BUFFER
 
    Returns the number of buffers in the ring for BUFFER.
@@ -215,13 +215,13 @@
   (buffer-ring/with-buffer (or buffer-name (buffer-ring/buffer-name))
     (if buffer-ring
       (dyn-ring-size buffer-ring)
-      -1) ))
+      -1)))
 
 ;;
 ;; buffer ring interface
 ;;
 
-(defun buffer-ring/add ( ring-name )
+(defun buffer-ring/add (ring-name)
   "buffer-ring/add
 
    Add the current buffer to a ring. It will prompt for the ring
@@ -238,9 +238,9 @@
       (buffer-ring/insert-buffer ring-name (buffer-ring/buffer-name))
       (setq-local buffer-ring-name ring-name)
       (add-hook 'kill-buffer-hook 'buffer-ring/delete t t)
-      t) ))
+      t)))
 
-(defun buffer-ring/delete ( &optional buffer-name )
+(defun buffer-ring/delete (&optional buffer-name)
   "buffer-ring/delete
 
    Delete the buffer from the ring. This modifies the ring, it does not
@@ -261,26 +261,26 @@
       (kill-local-variable 'buffer-ring-modeline)
 
       (remove-hook 'kill-buffer-hook 'buffer-ring-delete t))
-    (buffer-ring/info "This buffer is not in a ring") ))
+    (buffer-ring/info "This buffer is not in a ring")))
 
-(defun buffer-ring/fix ( &optional other-ring )
+(defun buffer-ring/fix (&optional other-ring)
   "buffer-ring/fix
 
   fix a buffer ring by pruning any references to buffers that do not exist."
   (interactive)
 
   (let*
-    (( with-ring (or other-ring buffer-ring))
+    ((with-ring (or other-ring buffer-ring))
      (count 0))
 
     (dyn-ring-traverse with-ring
-      (lambda ( ring-element )
+      (lambda (ring-element)
         (let
-          (( search (buffer-ring/search-buffer-list (dyn-ring-element-value ring-element)) ))
+          ((search (buffer-ring/search-buffer-list (dyn-ring-element-value ring-element))))
 
           (unless search
             (setq count (+ count 1))
-            (dyn-ring-delete with-ring ring-element) ) )) )
+            (dyn-ring-delete with-ring ring-element)))))
 
     (when (> count 0)
       (message "buffer-ring: fixed %s dead buffer references" count))
@@ -300,39 +300,39 @@
        (buffer-found nil))
 
       (dyn-ring-map (buffer-ring/fix)
-        (lambda ( buffer-id )
+        (lambda (buffer-id)
           (setq buffer-found (buffer-name (buffer-ring/search-buffer-list buffer-id)))
 
           (if buffer-list
             (setq buffer-list (concat buffer-found "," buffer-list))
-            (setq buffer-list buffer-found)) ))
+            (setq buffer-list buffer-found))))
 
       (message "buffer-ring [%s] has buffers: %s" buffer-ring-name buffer-list))
-    (message "This buffer is not in a ring.") ))
+    (message "This buffer is not in a ring.")))
 
-(defun buffer-ring/switch-to-buffer ( id )
+(defun buffer-ring/switch-to-buffer (id)
   (let
-    ((target-buffer (buffer-ring/search-buffer-list id) ))
+    ((target-buffer (buffer-ring/search-buffer-list id)))
 
     (if target-buffer
       (switch-to-buffer target-buffer)
-      (buffer-ring/info "buffer to switch to not found .. very bad")) ))
+      (buffer-ring/info "buffer to switch to not found .. very bad"))))
 
-(defun buffer-ring/rotate ( direction &optional other-ring )
+(defun buffer-ring/rotate (direction &optional other-ring)
   "buffer-ring/rotate
 
    rotate rings.
   "
   (let
-    (( with-ring (or other-ring buffer-ring) ))
+    ((with-ring (or other-ring buffer-ring)))
 
     (if (< (dyn-ring-size (buffer-ring/fix with-ring)) 2)
       (buffer-ring/info "There is only one buffer in the ring.")
       (progn
         (funcall direction with-ring)
-        (buffer-ring/switch-to-buffer (dyn-ring-value with-ring)) )) ))
+        (buffer-ring/switch-to-buffer (dyn-ring-value with-ring))))))
 
-(defun buffer-ring/prev ( &optional other-ring )
+(defun buffer-ring/prev (&optional other-ring)
   "buffer-ring/prev
 
    Switch to the previous buffer in the buffer ring.
@@ -340,7 +340,7 @@
   (interactive)
   (buffer-ring/rotate 'dyn-ring-rotate-left other-ring))
 
-(defun buffer-ring/next ( &optional other-ring )
+(defun buffer-ring/next (&optional other-ring)
   "buffer-ring/next
 
    Switch to the previous buffer in the buffer ring.
@@ -358,22 +358,22 @@
 (defun buffer-torus/current-ring ()
   (cdr (dyn-ring-value buffer-ring-torus)))
 
-(defun buffer-torus/rotate ( direction )
+(defun buffer-torus/rotate (direction)
   (if (< (dyn-ring-size buffer-ring-torus) 2)
     (buffer-ring/info "There is only one buffer ring; ignoring the rotate global ring command")
     ;; rotate past any empties
     (if (dyn-ring-rotate-until
           buffer-ring-torus
           direction
-          (lambda ( buffer-ring )
+          (lambda (buffer-ring)
             (not (dyn-ring-empty-p (cdr buffer-ring)))))
       (progn
         (buffer-ring/info "switching to ring" (buffer-torus/current-name))
         (let
           ((current-head (dyn-ring-value (cdr (dyn-ring-value buffer-ring-torus)))))
 
-          (buffer-ring/switch-to-buffer current-head) ))
-      (buffer-ring/info "All of the buffer rings are empty. Keeping the current ring position")) ))
+          (buffer-ring/switch-to-buffer current-head)))
+      (buffer-ring/info "All of the buffer rings are empty. Keeping the current ring position"))))
 
 (defun buffer-torus/next ()
   "buffer-torus/next
@@ -402,16 +402,16 @@
     ((ring-list nil))
 
     (mapc
-      (lambda ( name )
+      (lambda (name)
         (setq ring-list
           (if ring-list
             (concat name "," ring-list)
             name)))
       (dyn-ring-map buffer-ring-torus 'car))
 
-    (buffer-ring/info "buffer rings: %s" ring-list) ))
+    (buffer-ring/info "buffer rings: %s" ring-list)))
 
-(defun buffer-torus/search-rings ( ring-name )
+(defun buffer-torus/search-rings (ring-name)
   "buffer-torus/search-rings RING-NAME
 
    search the torus for a ring matching RING-NAME
@@ -420,21 +420,21 @@
 
   (catch 'found
     (dyn-ring-map buffer-ring-torus
-      (lambda ( ring )
+      (lambda (ring)
         (when (string-equal (car ring) ring-name)
-          (throw 'found (cdr ring))) ) )
-    nil) )
+          (throw 'found (cdr ring)))))
+    nil))
 
-(defun buffer-torus/get-ring-buffer ( ring-name )
+(defun buffer-torus/get-ring-buffer (ring-name)
   "buffer-torus/get-ring RING-NAME
 
    return the buffer ring for RING-NAME
   "
   (let
-    (( found-ring (buffer-torus/search-rings ring-name) ))
+    ((found-ring (buffer-torus/search-rings ring-name)))
 
     (when found-ring
-      (buffer-ring/search-buffer-list (dyn-ring-value found-ring)) ) ))
+      (buffer-ring/search-buffer-list (dyn-ring-value found-ring)))))
 
 (defun buffer-torus/delete ()
   "buffer-torus/delete
@@ -445,13 +445,13 @@
 
   (save-excursion
     (mapc
-      (lambda ( buffer-name )
+      (lambda (buffer-name)
         (with-current-buffer buffer-name
           (buffer-ring/delete)))
 
-      (dyn-ring-map (buffer-torus/current-ring) (lambda ( buffer-name )
-                                         buffer-name)) )
-    (dyn-ring-delete buffer-ring-torus (car buffer-ring-torus)) ))
+      (dyn-ring-map (buffer-torus/current-ring) (lambda (buffer-name)
+                                         buffer-name)))
+    (dyn-ring-delete buffer-ring-torus (car buffer-ring-torus))))
 
 ;;
 ;; default keymap
@@ -468,7 +468,7 @@
     ("a" . buffer-ring/add)
     ("d" . buffer-ring/delete)
     ("f" . buffer-ring/fix)
-    ("k" . buffer-torus/delete) ))
+    ("k" . buffer-torus/delete)))
 
 (defun buffer-ring/local-keybindings ()
   (keymap-local-set "M-<right>" #'buffer-ring/prev)

@@ -43,7 +43,7 @@
         (run-scheme scheme-program-name)
         (pop-to-buffer (profile/scheme-buffer) 'display-buffer-pop-up-window)
         (other window 1)
-        (switch-to-other-buffer restore)) )
+        (switch-to-other-buffer restore)))
 
 (defun scheme-list-functions ()
     (interactive)

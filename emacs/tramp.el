@@ -17,12 +17,12 @@
 (defun doas (dir)
     (interactive "Ddoas directory? ")
     (message "attempting to connect to doas: %s" dir)
-    (find-file (concat "/doas::" dir)) )
+    (find-file (concat "/doas::" dir)))
 
 (defun sudo (dir)
     (interactive "Dsudo directory? ")
     (message "attempting to connect to sudo: %s" dir)
-    (find-file (concat "/sudo::" dir)) )
+    (find-file (concat "/sudo::" dir)))
 
 (defconst ssh-host-list '("fortress"
                           "excalibur"

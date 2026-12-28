@@ -4,7 +4,7 @@
 
 (setq auto-mode-alist (append '(("\\.xhtml\\'"   . nxml-mode)
                                 ("\\.xml\\'"     . nxml-mode)
-                                 ) auto-mode-alist))
+) auto-mode-alist))
 
 (defun nxml-configure-for-mode ()
   (buffer-ring/add "nxml-mode")

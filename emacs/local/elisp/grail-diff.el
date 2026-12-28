@@ -13,7 +13,7 @@
     (if (and (stringp argument)
              (not (string-equal argument "")))
       t
-      nil)) )
+      nil)))
 
 (defun grail-diff-check-diff-args (local-file upstream-file &optional ancestor-file)
   (if (and (grail-diff-is-arg-ok local-file)
@@ -41,7 +41,7 @@
   delete the frame"
   (interactive)
   (when (> (length (visible-frame-list)) 1)
-    (delete-frame (selected-frame)) ))
+    (delete-frame (selected-frame))))
 
 (defun grail-diff-quit-message ()
   (message "grail-diff-quit-message run"))
@@ -55,7 +55,7 @@
            (rest-elm  (cdr mode-line-format)))
 
           (setq mode-line-format (append first-elm (list label) rest-elm))
-          (set (make-local-variable 'grail-diff-done) t)) ))))
+          (set (make-local-variable 'grail-diff-done) t))))))
 
 (defun grail-diff-visual-changes ()
   "grail-configure-ediff-change-window-names
@@ -81,12 +81,12 @@
 
 (defun grail-diff-3way-teardown ()
   (remove-hook 'ediff-before-setup-hook 'grail-diff-3way-frame-before)
-  (remove-hook 'ediff-quit-hook 'grail-diff-3way-frame-after) )
+  (remove-hook 'ediff-quit-hook 'grail-diff-3way-frame-after))
 
 (defun grail-diff-3way-setup ()
   (add-hook 'ediff-before-setup-hook 'grail-diff-3way-frame-before)
   (add-hook 'ediff-after-quit-hook-internal 'grail-diff-3way-frame-after)
-  (add-hook 'ediff-after-quit-hook-internal 'grail-diff-3way-teardown) )
+  (add-hook 'ediff-after-quit-hook-internal 'grail-diff-3way-teardown))
 
 ;;
 ;; NOTE: the files are swapped around for ediff because for some bizarre
@@ -114,7 +114,7 @@
         (find-file-noselect file-local)
         (find-file-noselect file-upstream)))
     (message "grail-diff-elisp: arguments 2way %s %s not valid"
-             file-local file-upstream)) )
+             file-local file-upstream)))
 
 (defun grail-diff-revision (file)
     (interactive "fFile to diff")
@@ -132,7 +132,7 @@
         (find-file-noselect file-upstream)
         (find-file-noselect file-ancestor)))
     (message "grail-diff-elisp: arguments 3way %s %s %s not valid"
-             file-local file-upstream file-ancestor)) )
+             file-local file-upstream file-ancestor)))
 
 ;;
 ;; merging
@@ -143,7 +143,7 @@
 
   (ediff-merge-files
     (find-file-noselect file-upstream)
-    (find-file-noselect file-local) ))
+    (find-file-noselect file-local)))
 
 (defun grail-diff-merge-ancestor-elisp (file-local file-upstream file-ancestor)
   (grail-diff-open-session)
@@ -151,7 +151,7 @@
   (ediff-merge-buffers-with-ancestor
     (find-file-noselect file-local)
     (find-file-noselect file-upstream)
-    (find-file-noselect file-ancestor) ))
+    (find-file-noselect file-ancestor)))
 
 ;;
 ;; nifty post that showed me a lot of things like save/restore

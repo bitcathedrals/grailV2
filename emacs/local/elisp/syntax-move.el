@@ -19,7 +19,7 @@
         ("e"       . puni-end-of-sexp)))
 
 
-(defun syntax-move/error-msg ( msg &rest info )
+(defun syntax-move/error-msg (msg &rest info)
     (message "syntax-move Error: %s %s" msg
         (if info
             (concat "[ " (string-join (mapcar
@@ -30,14 +30,14 @@
                                           info) ", ") " ]")
             "")))
 
-(defun syntax-move/invoke-binding ( binding )
+(defun syntax-move/invoke-binding (binding)
     (if (symbol-function binding)
         (if (commandp binding)
             (let
                 ((current-prefix-arg nil))
                 (call-interactively binding))
-            (funcall binding) )
-        (syntax-move/error-msg  "syntax-move: no binding for - " (symbol-name binding)) ))
+            (funcall binding))
+        (syntax-move/error-msg  "syntax-move: no binding for - " (symbol-name binding))))
 
 
 (defun syntax-move/enabled ()
@@ -105,12 +105,12 @@
             (fset 'syntax-move/backward 'puni-backward-sexp)
             (fset 'syntax-move/up       'puni-backward-sexp-or-up-list)
             (fset 'syntax-move/down     'down-list)
-            (fset 'syntax-move/mark     'puni-expand-region)) )
+            (fset 'syntax-move/mark     'puni-expand-region)))
 
     (keymap-local-set "C-c <right>" 'syntax-move/forward)
     (keymap-local-set "C-c <left>"  'syntax-move/backward)
     (keymap-local-set "C-c <up>"    'syntax-move/up)
     (keymap-local-set "C-c <down>"  'syntax-move/down)
-    (keymap-local-set "C-c m"       'syntax-move/mark) )
+    (keymap-local-set "C-c m"       'syntax-move/mark))
 
 (provide 'syntax-move)

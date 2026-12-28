@@ -2,7 +2,7 @@
 ;; async-exec
 ;;
 
-(defun async-exec-chain ( start-process-fn doesnt-start-fn proc-fail-fn
+(defun async-exec-chain (start-process-fn doesnt-start-fn proc-fail-fn
                                    do-after-fn next-fn)
   "grail-process-async-chain START-PROCESS-FN DOESNT-START-FN PROC-FAIL-FN
                              DO-AFTER-FN NEXT-FN
@@ -39,7 +39,7 @@
         ;; setup a lambda process sentinal that does the chaining.
         (set-process-sentinel async-proc
           ;; a sentinal that accepts status-change signals
-          (lambda ( bound-proc status-change )
+          (lambda (bound-proc status-change)
             (when (memq (process-status bound-proc) '(signal exit))
               ;; do something when the process exits
               (if (equal 0 (process-exit-status bound-proc))
@@ -52,9 +52,9 @@
                 (and (funcall after-fn) (and chain-fn (funcall chain-fn)))
 
                 ;; if the process exits non-zero call (proc-fail-fn)
-                (funcall fail-fn (process-exit-status bound-proc)) ))) )) )))
+                (funcall fail-fn (process-exit-status bound-proc))))))))))
 
-(defun async-exec-sentinel ( proc-buffer on-exit )
+(defun async-exec-sentinel (proc-buffer on-exit)
   "async-exec-sentinal PROC-BUFFER ON-EXIT
 
    run ON-EXIT after process in PROC-BUFFER
@@ -63,14 +63,14 @@
     ((p-buffer   (current-buffer))
      (p-proc     (get-buffer-process proc-buffer))
      (p-sentinel (make-symbol "async-exec-sentinal"))
-     (p-handler  on-exit) )
+     (p-handler  on-exit))
 
     (fset
       p-sentinel
-      (lambda ( process event )
+      (lambda (process event)
         (when (equal process p-proc)
-          (funcall p-handler p-buffer) ) ))
+          (funcall p-handler p-buffer))))
 
-    (set-process-sentinel p-proc p-sentinel) ))
+    (set-process-sentinel p-proc p-sentinel)))
 
 (provide 'async-exec)

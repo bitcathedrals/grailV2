@@ -13,21 +13,21 @@
   "
   (cons nil 0))
 
-(defun dyn-ring-empty-p ( ring-struct )
+(defun dyn-ring-empty-p (ring-struct)
   "dyn-ring-empty-p RING
 
    return t if RING has no elements.
   "
   (not (car ring-struct)))
 
-(defun dyn-ring-size ( ring-struct )
+(defun dyn-ring-size (ring-struct)
   "dyn-ring-size RING
 
    Return the number of elements in RING.
   "
   (cdr ring-struct))
 
-(defun dyn-ring-value ( ring-struct )
+(defun dyn-ring-value (ring-struct)
   "dyn-ring-value RING
 
    Return the value of RING's head element.
@@ -35,13 +35,13 @@
   (when (car ring-struct)
     (aref (car ring-struct) dyn-ring-value)))
 
-(defun dyn-ring-element ( ring-struct )
+(defun dyn-ring-element (ring-struct)
   "dyn-ring-element RING
 
    Return the RING's head element.
   "
   (when (car ring-struct)
-    (car ring-struct)) )
+    (car ring-struct)))
 
 ;;
 ;; ring elements
@@ -50,7 +50,7 @@
 (defconst dyn-ring-linkage 0)
 (defconst dyn-ring-value   1)
 
-(defun dyn-ring-make-element ( value )
+(defun dyn-ring-make-element (value)
   "dyn-ring-make-element VALUE
 
    Create a new dynamic ring element with VALUE.
@@ -69,14 +69,14 @@
     (aset new-elm dyn-ring-linkage (cons nil nil))
     new-elm))
 
-(defun dyn-ring-element-value ( element  )
+(defun dyn-ring-element-value (element)
   "dyn-ring-element-value ELEMENT
 
    Return the value of ELEMENT.
    "
   (aref element dyn-ring-value))
 
-(defun dyn-ring-set-element-value ( element value )
+(defun dyn-ring-set-element-value (element value)
   "dyn-ring-set-element-value ELEMENT VALUE
 
    Set the value of ELEMENT to VALUE.
@@ -87,7 +87,7 @@
 ;; ring traversal.
 ;;
 
-(defun dyn-ring-traverse ( ring-struct fn )
+(defun dyn-ring-traverse (ring-struct fn)
   "dyn-ring-traverse RING FN
 
    walk all of the elements in RING passing each
@@ -108,7 +108,7 @@
           (setq current (cdr (aref current dyn-ring-linkage))))
         t))))
 
-(defun dyn-ring-map ( ring-struct map-fn )
+(defun dyn-ring-map (ring-struct map-fn)
   "dyn-ring-map RING FN
 
    Walk the elements of RING passing each element to FN.  The
@@ -119,12 +119,12 @@
     ((output nil))
 
     (dyn-ring-traverse ring-struct
-      (lambda ( element )
+      (lambda (element)
         (push (funcall map-fn (dyn-ring-element-value element)) output)))
 
     output))
 
-(defun dyn-ring-rotate-until ( ring-struct direction fn )
+(defun dyn-ring-rotate-until (ring-struct direction fn)
   "dyn-ring-rotate-until RING DIRECTION FN
 
    Rotate the head of RING in DIRECTION which is one of two
@@ -153,9 +153,9 @@
 
         ;; if nothing is found reset the head back to the original value
         (setcar ring-struct start)
-        nil)) ))
+        nil))))
 
-(defun dyn-ring-find ( ring-struct predicate )
+(defun dyn-ring-find (ring-struct predicate)
   "dyn-ring-find RING PREDICATE
 
    Search RING for elements matching PREDICATE, a function that
@@ -168,7 +168,7 @@
      (p     predicate))
 
     (dyn-ring-traverse ring-struct
-      (lambda ( element )
+      (lambda (element)
         (when (funcall p element)
           (push element found))))
 
@@ -178,7 +178,7 @@
 ;; ring modification functions.
 ;;
 
-(defun dyn-ring-head-linkage ( ring-struct )
+(defun dyn-ring-head-linkage (ring-struct)
   "dyn-ring-head-linkage RING
 
    Return the linkage of the head element.
@@ -188,7 +188,7 @@
     ((head (car ring-struct)))
     (when head (aref head dyn-ring-linkage))))
 
-(defun dyn-ring-destroy ( ring-struct )
+(defun dyn-ring-destroy (ring-struct)
   "dyn-ring-destroy  RING
 
    - INTERNAL -
@@ -217,11 +217,11 @@
             (setcar linkage nil)
 
             ;; move to the right
-            (setq linkage (aref right dyn-ring-linkage)) )))
+            (setq linkage (aref right dyn-ring-linkage)))))
         ;; only one link, so delete the head pointer.
-        (setcar ring-struct nil)) )))
+        (setcar ring-struct nil)))))
 
-(defun dyn-ring-link ( target insert )
+(defun dyn-ring-link (target insert)
   "dyn-ring-link LEFT ELEMENT RIGHT
   "
   (let*
@@ -237,9 +237,9 @@
 
     ;; double link the right of insert
     (setcdr insert-linkage target)
-    (setcar target-linkage insert) ))
+    (setcar target-linkage insert)))
 
-(defun dyn-ring-insert ( ring-struct insert )
+(defun dyn-ring-insert (ring-struct insert)
   "dyn-ring-insert RING ELEMENT
 
    Insert ELEMENT into RING. The head of the ring
@@ -265,7 +265,7 @@
           (setcdr insert-linkage ring-head)))
 
       ((> ring-size 1)
-        (dyn-ring-link ring-head insert)) )
+        (dyn-ring-link ring-head insert)))
 
   ;; point the head at the new element
   (setcar ring-struct insert)
@@ -275,7 +275,7 @@
   ;; return the newly inserted element.
   insert))
 
-(defun dyn-ring-link-left-to-right ( left right )
+(defun dyn-ring-link-left-to-right (left right)
   "dyn-ring-link-left-to-right.
 
    - INTERNAL -
@@ -286,7 +286,7 @@
   (setcdr (aref left  dyn-ring-linkage) right)
   (setcar (aref right dyn-ring-linkage) left))
 
-(defun dyn-ring-unlink-element ( element )
+(defun dyn-ring-unlink-element (element)
   "dyn-ring-unlink-element
 
    - INTENRAL -
@@ -298,9 +298,9 @@
     ((linkage (aref element dyn-ring-linkage)))
 
     (dyn-ring-link-left-to-right (car linkage) (cdr linkage))
-    (cdr linkage) ))
+    (cdr linkage)))
 
-(defun dyn-ring-delete ( ring-struct element )
+(defun dyn-ring-delete (ring-struct element)
   "dyn-ring-delete RING ELEMENT
 
    Delete ELEMENT from RING.
@@ -329,7 +329,7 @@
             (setcdr linkage nil)
 
             (setcar ring-struct other)
-            (setcdr ring-struct 1) )
+            (setcdr ring-struct 1))
           t))
 
       ;; for three or more elements perform a unlink.
@@ -343,9 +343,9 @@
             (setcar ring-struct right))
 
           (setcdr ring-struct (- (cdr ring-struct) 1))
-          t)) )))
+          t)))))
 
-(defun dyn-ring-rotate ( ring-struct direction )
+(defun dyn-ring-rotate (ring-struct direction)
   "dyn-ring-rotate RING DIRECTION
 
    - INTERNAL -
@@ -368,9 +368,9 @@
         ((link-to (funcall direction linkage)))
 
         (if link-to
-          (setcar ring-struct link-to)) )) ))
+          (setcar ring-struct link-to))))))
 
-(defun dyn-ring-rotate-left ( ring-struct )
+(defun dyn-ring-rotate-left (ring-struct)
   "dyn-ring-rotate-left RING
 
    Rotate the head of ring to the element left of the current
@@ -378,7 +378,7 @@
   "
   (dyn-ring-rotate ring-struct 'car))
 
-(defun dyn-ring-rotate-right ( ring-struct )
+(defun dyn-ring-rotate-right (ring-struct)
   "dyn-ring-rotate-right RING
 
    Rotate the head of ring to the element right of the current

@@ -47,7 +47,7 @@
 
   (term explicit-shell-file-name))
 
-(defun shell-term ( prefix &optional command )
+(defun shell-term (prefix &optional command)
   "run a local shell in full window C-u or (default) split window"
   (interactive "P")
 
@@ -58,7 +58,7 @@
   (ansi-term
     (if command
       command
-      terminal-profile-local-shell)) )
+      terminal-profile-local-shell)))
 
 ;; setup shell-mode in case I use it
 (add-hook 'shell-mode-hook 'ansi-color-for-comint-mode-on)

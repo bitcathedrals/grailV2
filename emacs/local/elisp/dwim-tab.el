@@ -15,7 +15,7 @@
 
 (defvar-local dwim-tab-indent 'indent-according-to-mode)
 
-(defun dwim-tab-set-register-expand ( expander )
+(defun dwim-tab-set-register-expand (expander)
   (setq dwim-tab-register-expand expander))
 
 (defun dwim-tab/at-whitespace()
@@ -30,7 +30,7 @@
       t
       (if (equal nil (string-match "[\r\n\t\v\f ]" (char-to-string after)))
         nil
-        t)) ))
+        t))))
 
 (defun dwim-tab/in-word ()
   (interactive)
@@ -42,7 +42,7 @@
 
   (and
     (thing-at-point 'symbol t)
-    (dwim-tab/at-whitespace)) )
+    (dwim-tab/at-whitespace)))
 
 (defun dwim-tab/prefix ()
   (interactive)
@@ -55,7 +55,7 @@
       (let*
         ((start (if (looking-at "\s+\\|[(\\[;\"]")
                   (+ (point) 1)
-                  (point) ))
+                  (point)))
          (length (if (< start end)
                    (- end start)
                    0)))
@@ -64,7 +64,7 @@
 
         (if (> length 0)
           (list (buffer-substring-no-properties start end) start end length)
-          nil) )) ))
+          nil)))))
 
 (defun dwim-tab/stem (prefix)
   (if prefix
@@ -86,25 +86,25 @@
     (nth 3 prefix)
     nil))
 
-(defun dwim-tab-make-expander ( context expander )
+(defun dwim-tab-make-expander (context expander)
   (cons context expander))
 
 (defun dwim-tab-expanders-by-context ()
   (let
     ((all-expanders (append dwim-tab-local-context dwim-tab-global-context))
-     (relevant-expanders nil) )
+     (relevant-expanders nil))
 
     (mapcar
-      (lambda ( expander )
+      (lambda (expander)
         (when (funcall (car expander))
-          (setq relevant-expanders (cons (cdr expander) relevant-expanders))) )
+          (setq relevant-expanders (cons (cdr expander) relevant-expanders))))
       all-expanders)
 
     (if dwim-tab-register-expand
       (cons dwim-tab-register-expand relevant-expanders)
-      relevant-expanders) ))
+      relevant-expanders)))
 
-(defun dwim-tab-localize-context ( &rest locals )
+(defun dwim-tab-localize-context (&rest locals)
   "dwim-tab-local-context context-list
 
    Add a context to the local Tab hook. If the context function detects
@@ -114,7 +114,7 @@
   "
   (apply 'add-to-list 'dwim-tab-local-context locals))
 
-(defun dwim-tab-globalize-context ( &rest globals )
+(defun dwim-tab-globalize-context (&rest globals)
   "dwim-tab-globalize-context function
 
    Add a context to the global Tab hook. If the function detects that
@@ -125,7 +125,7 @@
 
 (defvar dwim-buffer-change-status nil)
 
-(defun dwim-buffer-change-hook ( start end )
+(defun dwim-buffer-change-hook (start end)
   (setq dwim-buffer-change-status t))
 
  (defun dwim-install-change-hook ()
@@ -160,7 +160,7 @@
             (progn
               (setq success t)
               nil)
-            (cdr complete))) )
+            (cdr complete))))
 
       (dwim-remove-change-hook))
 
@@ -179,7 +179,7 @@
 
       (if (not (equal before (point)))
         t
-        nil) ) ))
+        nil))))
 
 (defun dwim-tab-do-magic ()
   "dwim-tab-do-magic FUNCTIONS
@@ -197,10 +197,10 @@
 
   (unless (try-complete-dwim)
     (unless (dwim-tab-hop)
-      (funcall dwim-tab-indent))) )
+      (funcall dwim-tab-indent))))
 
 
-(defun turn-on-dwim-tab ( &optional indent-function )
+(defun turn-on-dwim-tab (&optional indent-function)
   (interactive)
 
   (when indent-function

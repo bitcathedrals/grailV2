@@ -11,7 +11,7 @@
 (when (display-graphic-p)
   (tool-bar-mode -1)
   (scroll-bar-mode -1)
-  (menu-bar-mode -1) )
+  (menu-bar-mode -1))
 
 (require 'uniquify)
 
@@ -47,7 +47,7 @@
 (defun reg-insert-buffer ()
   "insert the current buffer into a register"
   (interactive)
-  `(buffer .  ,(current-buffer)) )
+  `(buffer .  ,(current-buffer)))
 
 (custom-key-group "registers" "r" t
   ("v" . view-register)
@@ -56,7 +56,7 @@
   ("i" . insert-register)
   ("s" . point-to-register)
   ("j" . jump-to-register)
-  ("b" . reg-insert-buffer) )
+  ("b" . reg-insert-buffer))
 
 (defun neofetch ()
   "neofetch
@@ -74,7 +74,7 @@
   (let
     ((extension (file-name-extension path)))
 
-    (and (stringp extension) (string-equal "log" extension)) ))
+    (and (stringp extension) (string-equal "log" extension))))
 
 (defun log-mode-auto ()
   "log-mode-auto
@@ -84,7 +84,7 @@
   (interactive)
   (when (log-mode-enable-p buffer-file-name)
     (call-interactively 'log-mode-on)
-    (buffer-status-add "log-mode-on for log file") ))
+    (buffer-status-add "log-mode-on for log file")))
 
 (defun log-mode-on ()
   "log-mode-on
@@ -95,7 +95,7 @@
   (view-mode-enter)
   (auto-revert-tail-mode)
 
-  (keymap-local-set "j" 'pop-to-json) )
+  (keymap-local-set "j" 'pop-to-json))
 
 (defun log-mode-off ()
   "log-mode-off
@@ -126,7 +126,7 @@
 
       (keymap-local-set "q" 'keybindings-help-quit)
 
-      (pop-to-buffer (current-buffer)) )) )
+      (pop-to-buffer (current-buffer)))))
 
 (defun put-window-layout ()
   "put-window-layout

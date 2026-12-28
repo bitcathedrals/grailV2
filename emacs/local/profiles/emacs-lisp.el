@@ -32,11 +32,11 @@
                 (lambda (entry)
                     (if (functionp entry)
                         (setq functions (cons (symbol-name entry) functions))
-                        (setq variables (cons (symbol-name entry) variables))) ))
+                        (setq variables (cons (symbol-name entry) variables)))))
 
             (list
                 (dwim-complete-build-helm-from-generator "functions" functions)
-                (dwim-complete-build-helm-from-generator "variables" variables)) )) )
+                (dwim-complete-build-helm-from-generator "variables" variables)))))
 
 (defun emacs-lisp/profile ()
     (programming-mode-generic 'elisp 'emacs-lisp/buffer-functions elisp/mode-name)
