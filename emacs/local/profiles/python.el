@@ -15,6 +15,15 @@
 
 (defconst python/virtualenv-name "*virtualenv*")
 
+(add-to-list 'eglot-server-programs
+             `((python-mode python-ts-mode) . (,(or (executable-find "pysh-pylsp")
+                                                    "pylsp"))))
+
+(let ((wrapper-path (executable-find "pysh-pylsp")))
+
+    (add-to-list 'eglot-server-programs
+                 `((python-mode python-ts-mode) . ,wrapper-path)))
+
 (defun python/virtualenv-output ()
     (with-current-buffer (get-buffer-create python/virtualenv-name)
         (erase-buffer)
