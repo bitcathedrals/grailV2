@@ -18,7 +18,7 @@
   (if (mode-overlay-at-point-p 'flyspell-overlay)
     (progn
       (flyspell-correct-word-before-point)
-      t)) )
+      t)))
 
 ;; create a tab context where tab will invoke flyspell-auto-correct-word
 ;; at the point.

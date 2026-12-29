@@ -25,7 +25,7 @@
 (defun dwim-complete-buffer ()
   (get-buffer-create "*complete*"))
 
-(defun dwim-complete/helm ( prompt input source-list )
+(defun dwim-complete/helm (prompt input source-list)
   (let
     ((complete (helm
                  :sources source-list
@@ -35,7 +35,7 @@
 
     (if (stringp complete)
       (dwim-complete-replace-stem complete)
-      (message "no completion.")) ))
+      (message "no completion."))))
 
 ;;
 ;; dwim input construction
@@ -44,11 +44,11 @@
 (defvar dwim-complete-stem-start nil)
 (defvar dwim-complete-stem-stop nil)
 
-(defun dwim-complete-set-stem ( start end )
+(defun dwim-complete-set-stem (start end)
   (setq dwim-complete-stem-start start)
   (setq dwim-complete-stem-stop end))
 
-(defun dwim-complete-replace-stem ( completion )
+(defun dwim-complete-replace-stem (completion)
   (when (and
           (and dwim-complete-stem-start dwim-complete-stem-stop)
           (> (- dwim-complete-stem-stop dwim-complete-stem-start) 0))
@@ -69,7 +69,7 @@
       (progn
         (dwim-complete-set-stem (dwim-tab/start prefix) (dwim-tab/end prefix))
         (dwim-tab/stem prefix))
-      nil)) )
+      nil)))
 
 ;;
 ;; dwim-complete source data type
@@ -78,13 +78,13 @@
 (defun dwim-complete/make-name (name)
   `("name" . ,name))
 
-(defun dwim-complete/make-completions ( completions-fn )
-  `("candidates" . (sort ,completions-fn 'string-lessp)) )
+(defun dwim-complete/make-completions (completions-fn)
+  `("candidates" . (sort ,completions-fn 'string-lessp)))
 
 (defun dwim-complete/make-source (name completions-fn)
   (list
     (dwim-complete/make-name name)
-    (dwim-complete/make-completions completions-fn) ))
+    (dwim-complete/make-completions completions-fn)))
 
 ;;
 ;; accessor functions
@@ -132,30 +132,30 @@
     (lambda ()
       (append
         (dwim-complete-build-helm-from-mode dwim-complete-buffer-mode)
-        (funcall dwim-complete-build-generator)) )) )
+        (funcall dwim-complete-build-generator)))))
 
 ;;
 ;; helm builders
 ;;
 
-(defun dwim-complete-build-helm-from-source ( source )
+(defun dwim-complete-build-helm-from-source (source)
   (helm-build-sync-source (dwim-complete-get-name source)
     :candidates (funcall (dwim-complete-get-completions source))
     :fuzzy-match dwim-complete-fuzzy-match))
 
 
-(defun dwim-complete-build-helm-from-generator ( name completions )
+(defun dwim-complete-build-helm-from-generator (name completions)
   (helm-build-sync-source name
     :candidates completions
     :fuzzy-match dwim-complete-fuzzy-match))
 
-(defun dwim-complete-build-helm-from-mode ( mode )
+(defun dwim-complete-build-helm-from-mode (mode)
   (mapcar
     (lambda (table-entry)
       (dwim-complete-build-helm-from-source table-entry))
-      (dwim-complete-get-sources mode)) )
+      (dwim-complete-get-sources mode)))
 
-(defun dwim-complete/mode-add ( mode source &optional local )
+(defun dwim-complete/mode-add (mode source &optional local)
   (if local
     (setq dwim-complete-local-sources (cons source dwim-complete-local-sources))
     (let
@@ -163,7 +163,7 @@
 
       (if global
         (setcdr global (cons source (cdr global)))
-        (setq dwim-complete-mode-sources (list `(,mode . ,(list source)))) ) )) )
+        (setq dwim-complete-mode-sources (list `(,mode . ,(list source))))))))
 
 ;;
 ;; completion command
@@ -175,7 +175,7 @@
   (dwim-complete/helm
     "complete: "                            ;; prompt
     (dwim-complete-behind-point)            ;; input
-    (funcall dwim-complete-local-fetch)) )  ;; sources
+    (funcall dwim-complete-local-fetch)))  ;; sources
 
 ;;
 ;; dwim-tab integration
@@ -186,7 +186,7 @@
    'dwim-tab/after-word
    'dwim-complete/complete))
 
-(defun dwim-complete/setup-for-buffer ( mode &optional generator )
+(defun dwim-complete/setup-for-buffer (mode &optional generator)
   (setq dwim-complete-buffer-mode mode)
 
   (when generator
@@ -195,6 +195,6 @@
   (make-local-variable 'dwim-complete-stem-start)
   (make-local-variable 'dwim-complete-stem-stop)
 
-  (dwim-tab-localize-context (dwim-complete-make-context)) )
+  (dwim-tab-localize-context (dwim-complete-make-context)))
 
 (provide 'profile/dwim-complete)

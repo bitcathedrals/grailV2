@@ -21,7 +21,7 @@
 ;; definition and creation
 ;;----------------------------------------------------------------------
 
-(defmacro closure-define ( symbol &rest definitions )
+(defmacro closure-define (symbol &rest definitions)
   "closure-define SYMBOL &DEF
 
    This macro form binds the definition list DEF to SYMBOL. The definition
@@ -36,7 +36,7 @@
 
   (set symbol
     (mapcar
-      (lambda ( def )
+      (lambda (def)
         (cons (car def) (cadr def)))
       definitions))
   symbol)
@@ -44,19 +44,19 @@
 (defvar closure-objarray-bucket-tuning 13
   "objarray creation requires a tuning value.")
 
-(defun closure-copy ( closure )
+(defun closure-copy (closure)
   "copy CLOSURE an objarray so that the values are not shared unlike copy-sequence."
   (lexical-let
     ((copy (make-vector closure-objarray-bucket-tuning 0)))
 
     (mapatoms
-      (lambda ( s )
+      (lambda (s)
         (lexical-let
           ((name (symbol-name s)))
           (set (intern name copy) (symbol-value (intern name closure))))) closure)
     copy))
 
-(defun closure-create ( definition )
+(defun closure-create (definition)
   "closure-create DEF
 
    Create a closure which is an objarray initialized by the definition DEF
@@ -67,7 +67,7 @@
   (lexical-let
     ((table (make-vector closure-objarray-bucket-tuning 0)))
 
-    (mapc (lambda ( pair )
+    (mapc (lambda (pair)
             (set (intern (symbol-name (car pair)) table) (eval (cdr pair)))) definition)
     table))
 
@@ -75,7 +75,7 @@
 ;; binding
 ;;----------------------------------------------------------------------
 
-(defun closure-bind-scope ( closure body )
+(defun closure-bind-scope (closure body)
   "closure-bind-scope CLOSURE BODY
 
    Traverse the sexp tree depth first pre-binding any symbol found in closure.
@@ -105,7 +105,7 @@
         (closure-bind-scope closure (cdr body))))
     body))
 
-(defmacro save-lexical-closure ( closure &rest body )
+(defmacro save-lexical-closure (closure &rest body)
   "a persistent lexical binding. The objarray CLOSURE appears lexically
    scoped in that a recursive traversal binds symbols of equal name
    in CLOSURE. altering these pre-bound symbols with setq changes the
@@ -127,7 +127,7 @@
                                           body
                                           (cons 'progn body)))))
 
-(defun closure-let-binding ( s closure )
+(defun closure-let-binding (s closure)
   "closure-let-binding s closure
 
    create a let pair (sym value). a un-intern'd symbol must
@@ -138,7 +138,7 @@
   "
   `(,(read (symbol-name s)) ,(closure-symbol s closure)))
 
-(defmacro use-dynamic-closure ( with-def &rest body )
+(defmacro use-dynamic-closure (with-def &rest body)
   "use-dynamic-closure (DEF CLOSURE) BODY
 
    create a dynamic scope from the closure specified as
@@ -157,13 +157,13 @@
     `(let
        ,(progn
           (mapc
-            (lambda ( def )
+            (lambda (def)
               (push (closure-let-binding (car def) closure) bindings))
             definition)
           bindings)
        ,@body)))
 
-(defmacro use-dynamic-closure-with ( with-def let-spec &rest body )
+(defmacro use-dynamic-closure-with (with-def let-spec &rest body)
   "use-dynamic-closure-with (DEF CLOSURE) (LET) BODY
 
    This form is the same as use-dynamic-closure adding let pairs
@@ -186,7 +186,7 @@
     `(let
        ,(progn
           (mapc
-            (lambda ( def )
+            (lambda (def)
               (push (closure-let-binding (car def) closure) bindings))
             definition)
           (append
@@ -198,14 +198,14 @@
 ;; direct access
 ;;----------------------------------------------------------------------
 
-(defun closure-value ( symbol closure )
+(defun closure-value (symbol closure)
   "closure-value SYMBOL CLOSURE
 
    return the value of SYMBOL in CLOSURE.
   "
   (symbol-value (intern (symbol-name symbol) closure)))
 
-(defun closure-symbol ( symbol closure )
+(defun closure-symbol (symbol closure)
   "closure-symbol SYBMOL CLOSURE
 
    return SYMBOL from closure.
@@ -216,25 +216,25 @@
 ;; utilities
 ;;----------------------------------------------------------------------
 
-(defun pp-closure ( closure )
+(defun pp-closure (closure)
   "pretty print a closure returning a string."
   (lexical-let
     ((strings nil))
 
     (mapatoms
-      (lambda ( s )
+      (lambda (s)
         (push (format "symbol: %s = %s\n"
                 (symbol-name s)
                 (pp-to-string (symbol-value (intern (symbol-name s) closure)))) strings)) closure)
     (apply 'concat strings)))
 
-(defun pp-closure-filtered ( filter closure )
+(defun pp-closure-filtered (filter closure)
   "pretty print a closure returning a string with filtering."
   (lexical-let
     ((strings nil))
 
     (mapatoms
-      (lambda ( s )
+      (lambda (s)
         (lexical-let*
           ((name (symbol-name s))
            (value (symbol-value s)))
@@ -242,7 +242,7 @@
           (unless (funcall filter value)
             (push (format "symbol: %s = %s\n"
                     name
-                    (pp-to-string value)) strings)) )) closure)
+                    (pp-to-string value)) strings)))) closure)
     (apply 'concat strings)))
 
 (provide 'closure)

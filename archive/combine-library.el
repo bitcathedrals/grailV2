@@ -2,7 +2,7 @@
 ;; local function library.
 ;;----------------------------------------------------------------------
 
-(defun mapc-read-buffer ( fn buffer )
+(defun mapc-read-buffer (fn buffer)
   "mapc-read-buffer FN BUFFER
 
    read through BUFFER returning a sequence reads as sexp's passed to FN
@@ -29,21 +29,21 @@
                (end   (point)))
                (and sexp (funcall fn sexp begin end))))
           nil)
-        (error nil)) )))
+        (error nil)))))
 
-(defun file-appender ( buffer )
+(defun file-appender (buffer)
   (lexical-let
     ((target-buffer buffer))
 
-    (lambda ( source-file )
+    (lambda (source-file)
       (with-current-buffer target-buffer
         (goto-char (point-max))
         (insert-file-contents-literally (locate-library source-file))
         (goto-char (point-max))
-        (insert (format "\n")) )
-      t) ))
+        (insert (format "\n")))
+      t)))
 
-(defun combine-library ( source-file )
+(defun combine-library (source-file)
   "combine-library source-file
 
    An interactive command to merge the dependencies for a module. This assumes that
@@ -76,7 +76,7 @@
           ;; for eshell buffers etc it explodes. Need to simply go to the
           ;; cwd when all else fails.
           (file-name-nondirectory buffer-file-name))
-        'locate-file-completion load-path nil nil nil buffer-file-name) ))
+        'locate-file-completion load-path nil nil nil buffer-file-name)))
 
   (lexical-let*
     ((input-buffer    (generate-new-buffer "*combine*"))
@@ -94,10 +94,10 @@
 
               (message "combine-library: adding library %s\n" library-name)
               (funcall appender library-name))
-            (append-to-buffer export-buffer begin end) ))
+            (append-to-buffer export-buffer begin end)))
         input-buffer)
 
     (kill-buffer input-buffer)
-    (pop-to-buffer export-buffer) ))
+    (pop-to-buffer export-buffer)))
 
 (provide 'combine-library)

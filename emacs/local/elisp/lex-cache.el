@@ -7,31 +7,31 @@
 (defun lex-cache-timestamp ()
   (truncate (time-to-seconds (current-time))))
 
-(defun lex-cache-expired ( timestamp interval )
+(defun lex-cache-expired (timestamp interval)
   (if (> (lex-cache-timestamp) (+ timestamp interval))
     t
     nil))
 
-(defun lex-cache-refresh ( timestamp interval )
+(defun lex-cache-refresh (timestamp interval)
   (or
     (not timestamp)
-    (lex-cache-expired timestamp interval)) )
+    (lex-cache-expired timestamp interval)))
 
-(defun lex-cache-minutes ( min )
+(defun lex-cache-minutes (min)
   (* 60 min))
 
-(defun lex-cache-bind ( symbol cache-fn )
+(defun lex-cache-bind (symbol cache-fn)
    (fset symbol cache-fn)
    symbol)
 
-(defun lex-cache-build ( builder interval )
+(defun lex-cache-build (builder interval)
   (let
     ((builder-fn builder)
      (data nil)
      (interval interval)
      (timestamp nil))
 
-    (lambda ( &optional update-flag )
+    (lambda (&optional update-flag)
       (if (or
             update-flag
             (not data)
@@ -41,15 +41,15 @@
             data (funcall builder-fn)
             timestamp (lex-cache-timestamp))
           data)
-        data)) ))
+        data))))
 
-(defmacro lex-cache ( binding interval fn )
+(defmacro lex-cache (binding interval fn)
   `(lex-cache-bind ',binding
      ,(lex-cache-build
        fn
-       interval)) )
+       interval)))
 
-(defmacro lex-cache-lambda ( interval fn )
+(defmacro lex-cache-lambda (interval fn)
   `(lex-cache-build
      ,fn
      ,interval))

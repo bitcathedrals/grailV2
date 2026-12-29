@@ -1,5 +1,15 @@
 ;; -*- lexical-binding: t; no-byte-compile: t; -*-
 
+;; this fixes problem where symlink and actual path point to the same file
+(setq find-file-visit-truename t)
+
+(defun print-auto-mode-alist (extension)
+    (interactive "sextension?")
+    (let ((spec (concat extension "\\'")))
+          (mapc (lambda (x)
+                    (when (string-equal (car x) spec)
+                        (message "pl value is: %s" (cdr x)))) auto-mode-alist)))
+
 (setq compilation-scroll-output t)
 
 (setq-default
@@ -23,9 +33,9 @@
 
     (when (and (not (string-empty-p candidate-path))
                (file-directory-p candidate-path))
-      (add-to-list path-list candidate-path t)) ))
+      (add-to-list path-list candidate-path t))))
 
-(defun map-paths ( dir sub-dirs path-list)
+(defun map-paths (dir sub-dirs path-list)
   "from a stem directory DIR look in SUB-DIR and add missing paths to PATH-LIST"
   (mapc
     (lambda (sub)
@@ -40,7 +50,7 @@
     (format-time-string "%Y-%m-%dT%T")
     ((lambda (x)
        (concat (substring x 0 3) ":" (substring x 3 5)))
-      (format-time-string "%z"))) )
+      (format-time-string "%z"))))
 
 (defun minor-mode-active-list ()
   "minor-mode-active-list
@@ -55,10 +65,10 @@
         (condition-case nil
           (when (and (symbolp minor-mode) (symbol-value minor-mode))
             (setq active (cons minor-mode active)))
-          (error nil)) )
+          (error nil)))
       minor-mode-list)
 
-    (sort active 'string<) ))
+    (sort active 'string<)))
 
 (defun make-unique (list)
   (let
@@ -69,7 +79,7 @@
       (lambda (element)
         (when (not (gethash element seen-table))
           (add-to-list 'output element t)
-          (puthash element t seen-table)) )
+          (puthash element t seen-table)))
       list)
 
     output))
@@ -78,13 +88,13 @@
   (interactive)
   (mapc
     (lambda (path)
-      (princ (concat "exec: " path "\n")) )
+      (princ (concat "exec: " path "\n")))
     exec-path)
 
   (mapc
     (lambda (path)
-      (princ (concat "woman: " path "\n")) )
-    woman-path) )
+      (princ (concat "woman: " path "\n")))
+    woman-path))
 
 (defun local-or-nil (variable buffer)
   "local-or-nil VARIABLE BUFFER

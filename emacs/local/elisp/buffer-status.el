@@ -11,9 +11,9 @@
   (interactive)
 
   (when buffer-status-list
-    (message "%s" (string-join buffer-status-list ", ")) ))
+    (message "%s" (string-join buffer-status-list ", "))))
 
-(defun buffer-status-add ( message )
+(defun buffer-status-add (message)
   (add-to-list 'buffer-status-list message))
 
 (provide 'buffer-status)

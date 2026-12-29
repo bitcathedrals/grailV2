@@ -8,7 +8,7 @@
 (defun buffer-modifiable-p (buffer)
   (with-current-buffer buffer
     (not (or (and (local-variable-p 'view-read-only) view-read-only)
-             (and (local-variable-p 'buffer-read-only) buffer-read-only))) ))
+             (and (local-variable-p 'buffer-read-only) buffer-read-only)))))
 
 (defun warn-if-tabs-in-buffer ()
   (interactive)
@@ -35,25 +35,25 @@
       (setq result (replace-regexp "	" " " nil begin-point end-point))
 
       (when (and result (> result 0))
-        (message "WARNING: %s tab characters found!" result)) )) )
+        (message "WARNING: %s tab characters found!" result)))))
 
 ;;----------------------------------------------------------------------
 ;;                   whitespace detection and correction
 ;;----------------------------------------------------------------------
 
-(defun update-whitespace-mappings ( type char map-to )
+(defun update-whitespace-mappings (type char map-to)
   (let
     ((new-mapping  nil)
      (replaced nil))
 
-    (mapc (lambda ( mapping )
+    (mapc (lambda (mapping)
             (unless (eq (car mapping) type)
-              (setq new-mapping (cons mapping new-mapping)) ))
+              (setq new-mapping (cons mapping new-mapping))))
       whitespace-display-mappings)
 
     (setq whitespace-display-mappings
       (cons (list type char (make-vector 1 map-to))
-            (reverse new-mapping))) ))
+            (reverse new-mapping)))))
 
 ;; empty does not work
 (setq whitespace-style '(face trailing tabs tab-mark))

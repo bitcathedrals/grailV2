@@ -46,18 +46,18 @@
 ;; grail error handling
 ;;
 
-(defun grail-format-error ( information )
+(defun grail-format-error (information)
     (string-join
      (mapcar
-      (lambda ( info )
+      (lambda (info)
           (cond
            ((not info)     "no information")
            ((stringp info) info)
-           (t              (pp-to-string info)) ) )
+           (t              (pp-to-string info))))
       information)
-     " -> ") )
+     " -> "))
 
-(defun grail-report ( type component message &optional info )
+(defun grail-report (type component message &optional info)
     (with-current-buffer "*scratch*"
         (let
                 ((report-start (point))
@@ -69,30 +69,30 @@
                                   ((not info)      "no information")
                                   ((stringp info)  info)
                                   ((listp info)    (grail-format-error info))
-                                  (t               (pp-to-string info)) )) ))
+                                  (t               (pp-to-string info))))))
 
             ;; put in both messages and the scratch buffer
             (message "%s" report)
-            (insert (concat "; " report)) )
+            (insert (concat "; " report)))
 
-        (insert "\n\n") ))
+        (insert "\n\n")))
 
-(defun grail-report-fail ( component message &optional info )
+(defun grail-report-fail (component message &optional info)
     (grail-report "Failure" component message info))
 
-(defun grail-report-error ( component message &optional info )
+(defun grail-report-error (component message &optional info)
     (grail-report "Error/ignored" component message info))
 
-(defun grail-report-info ( component &rest info )
+(defun grail-report-info (component &rest info)
     (message "Grail Info (%s) %s" component (string-join (mapcar
                                                           (lambda (data)
                                                               (if (stringp data)
                                                                       data
                                                                   (pp-to-string data)))
                                                           info)
-                                                         " > ") ))
+                                                         " > ")))
 
-(defun grail-report-quiet ( type component message &optional info )
+(defun grail-report-quiet (type component message &optional info)
     (message "Grail %s! (%s) while \"%s\": %s"
              type
              component
@@ -101,32 +101,32 @@
               ((not info)      "no information")
               ((stringp info)  info)
               ((listp info)    (grail-format-error info))
-              (t               (pp-to-string info)) )) )
+              (t               (pp-to-string info)))))
 
 (define-error 'grail-fail "grail failure")
 (defconst grail-abort nil)
 
-(defun grail-mk-signal ( &rest other )
+(defun grail-mk-signal (&rest other)
     (let
-            (( signal-data '() ))
+            ((signal-data '()))
 
         (mapc
          (lambda (x)
              (when x
-                 (setq signal-data (cons x signal-data)) ))
+                 (setq signal-data (cons x signal-data))))
          other)
 
         signal-data))
 
-(defun grail-signal-fail ( fail-where fail-what &optional info )
+(defun grail-signal-fail (fail-where fail-what &optional info)
     (grail-report-fail fail-where fail-what info)
-    (signal 'grail-fail (grail-mk-signal (concat fail-where " failed")) ))
+    (signal 'grail-fail (grail-mk-signal (concat fail-where " failed"))))
 
-(defun grail-signal-error ( fail-where fail-what &optional info )
+(defun grail-signal-error (fail-where fail-what &optional info)
     (grail-report-error fail-where fail-what info)
-    (signal 'grail-fail (grail-mk-signal (concat fail-where " failed")) ))
+    (signal 'grail-fail (grail-mk-signal (concat fail-where " failed"))))
 
-(defun grail-signal-abort ( fail-where fail-what &optional info)
+(defun grail-signal-abort (fail-where fail-what &optional info)
     "dual use. reports the error given and throws abort."
     (condition-case trap-error
             (progn
@@ -134,9 +134,9 @@
                 (throw 'grail-abort 'grail-abort))
 
         ('error
-         (grail-signal-fail fail-where "could not throw a grail-fail abort" trap-error) ) ))
+         (grail-signal-fail fail-where "could not throw a grail-fail abort" trap-error))))
 
-(defmacro grail-fail ( where what &rest body )
+(defmacro grail-fail (where what &rest body)
     `(condition-case trap-error
              (let
                      ((trap-abort (catch 'grail-abort ,@body)))
@@ -147,20 +147,20 @@
                  trap-abort)
 
          ('grail-fail
-          (grail-signal-fail ,where ,what trap-error) )
+          (grail-signal-fail ,where ,what trap-error))
          ('error
-          (grail-signal-fail ,where ,what trap-error) ) ))
+          (grail-signal-fail ,where ,what trap-error))))
 
-(defmacro grail-abort ( where what &rest body )
+(defmacro grail-abort (where what &rest body)
     `(condition-case trap-error
              (progn ,@body)
 
          ('grail-fail
-          (grail-signal-abort ,where ,what trap-error) )
+          (grail-signal-abort ,where ,what trap-error))
          ('error
-          (grail-signal-abort ,where ,what trap-error) ) ))
+          (grail-signal-abort ,where ,what trap-error))))
 
-(defmacro grail-recover ( where what recover &rest body )
+(defmacro grail-recover (where what recover &rest body)
     `(condition-case trap-error
              (progn ,@body)
 
@@ -169,15 +169,15 @@
               (grail-report-fail ,where ,what (list "attempting to recover" trap-error))
 
               (unless ,recover
-                  (grail-signal-abort ,where ,what trap-error)) ) )
+                  (grail-signal-abort ,where ,what trap-error))))
          ('error
           (progn
               (grail-report-fail ,where ,what (list "attempting to recover" trap-error))
 
               (unless ,recover
-                  (grail-signal-abort ,where ,what trap-error)) ) ) ))
+                  (grail-signal-abort ,where ,what trap-error))))))
 
-(defmacro grail-ignore ( where what &rest body )
+(defmacro grail-ignore (where what &rest body)
     `(condition-case trap-error
              (progn ,@body
                     t)
@@ -201,22 +201,30 @@
              (progn
                  (grail-report-error ,where ,what (format "grail error+backtrace: %S\nBacktrace:\n%s" err captured-bt))
                  nil)))))
+
+(defmacro grail-emacs-version (version &rest body)
+    `(if (>= ,version emacs-major-version)
+         (progn
+            ,@body
+            t)
+        nil))
+
 ;;
 ;; path handling
 ;;
 
-(defun grail-file-if-ok ( path )
+(defun grail-file-if-ok (path)
     "return the path if the file is readable, otherwise nil"
     (if (and path (file-readable-p path))
-            (expand-file-name path)) )
+            (expand-file-name path)))
 
-(defun grail-dir-if-ok ( path )
+(defun grail-dir-if-ok (path)
     "return the path if the directory is readable, otherwise nil"
 
     (if (and path (file-accessible-directory-p path))
-            (expand-file-name path)) )
+            (expand-file-name path)))
 
-(defun grail-dir-always ( path )
+(defun grail-dir-always (path)
     "grail-dir-always
 
    If the directory PATH does not already exist then create it.
@@ -226,29 +234,29 @@
             (expand-file-name path)
         (progn
             (make-directory path t)
-            (expand-file-name path)) ))
+            (expand-file-name path))))
 
-(defun grail-elisp-path ( path )
+(defun grail-elisp-path (path)
     (when path
         (catch 'found-path
             (mapc
              (lambda (p)
                  (let
-                         (( full-path (concat path p) ))
+                         ((full-path (concat path p)))
 
                      (if (file-readable-p full-path)
-                             (throw 'found-path full-path)) ))
-             '("" ".elc" ".el") )
+                             (throw 'found-path full-path))))
+             '("" ".elc" ".el"))
             nil)))
 
-(defun grail-user-path ( path )
-    (grail-elisp-path (concat grail-elisp-root "/" path)) )
+(defun grail-user-path (path)
+    (grail-elisp-path (concat grail-elisp-root "/" path)))
 
 ;;
 ;; elisp loading
 ;;
 
-(defun grail-load-elisp ( path )
+(defun grail-load-elisp (path)
     "grail-load-elisp PATH
 
    load a required file. If the file is not found or a loading error occurs
@@ -256,7 +264,7 @@
   "
 
     (let
-            (( full-path (grail-elisp-path path) ))
+            ((full-path (grail-elisp-path path)))
 
         (unless full-path
             (grail-signal-fail "grail-load-elisp" (format "file \"%s\" not found" path)))
@@ -267,18 +275,18 @@
 
          (load (expand-file-name full-path))
 
-         (grail-report-info "grail-load-elisp" "loaded path: " full-path) ) ))
+         (grail-report-info "grail-load-elisp" "loaded path: " full-path))))
 
-(defun grail-load-user-elisp ( path )
-    (grail-load-elisp (grail-user-path path)) )
+(defun grail-load-user-elisp (path)
+    (grail-load-elisp (grail-user-path path)))
 
-(defun grail-try-elisp ( path )
+(defun grail-try-elisp (path)
     "grail-try-elisp PATH
 
    load a elisp file PATH if it exists otherwise ignore a non-existent file.
   "
     (let
-            (( full-path (grail-elisp-path path) ))
+            ((full-path (grail-elisp-path path)))
 
         (when full-path
             (grail-ignore
@@ -286,7 +294,7 @@
              (format "loading an optional elisp file: %s @ %s" path full-path)
 
              (load (expand-file-name full-path))
-             (grail-report-info "grail-try-elisp" "loaded path: " full-path) )) ))
+             (grail-report-info "grail-try-elisp" "loaded path: " full-path)))))
 
 ;; this has to be early.
 (grail-ignore
@@ -307,8 +315,8 @@
                    ":"))))))))
 
 
-(defun grail-try-user-elisp ( path )
-    (grail-try-elisp (grail-user-path path)) )
+(defun grail-try-user-elisp (path)
+    (grail-try-elisp (grail-user-path path)))
 
 ;;
 ;; Loading Entry Point
@@ -333,7 +341,7 @@
 
   ;; abort the rest of grail if the USER_ELISP tree cannot be found.
   (unless (grail-dir-if-ok grail-elisp-root)
-      (grail-signal-fail "grail" "checking directory accessibility" "cannot read directory")) )
+      (grail-signal-fail "grail" "checking directory accessibility" "cannot read directory")))
 
  (defconst grail-local-dir
      (concat grail-elisp-root "local/")
@@ -352,12 +360,12 @@
      distributed with Emacs.")
 
  (defconst grail-local-elisp
-     (concat grail-local-dir "/elisp/" )
+     (concat grail-local-dir "/elisp/")
      "The directory containing Emacs libraries created and maintained by the
      user.")
 
  (defconst grail-local-templates
-     (concat grail-local-dir "/templates/" )
+     (concat grail-local-dir "/templates/")
      "local templates maintained by the user.")
 
  (defconst grail-dist-dir
@@ -499,7 +507,7 @@
     ((string-equal "gnu/linux"      system-type)  "systems/linux")
     ((string-equal "darwin"         system-type)  "systems/macos")
     ((string-equal "berkeley-unix"  system-type)  "systems/BSD")
-    ((string-equal "gnu/windows-nt" system-type)  "systems/windows")) )
+    ((string-equal "gnu/windows-nt" system-type)  "systems/windows")))
 
   (let*
           ((full-hostname (system-name))
@@ -509,7 +517,7 @@
        (concat "hosts/" host)))
 
   (grail-try-user-elisp
-   (concat "users/" (user-login-name))) )
+   (concat "users/" (user-login-name))))
 
  (defconst grail-config-load-masked '("grail.el"
                                       "grail-load.el"
@@ -522,9 +530,9 @@
   "user-elisp loading"
 
   (mapc
-   (lambda ( ordered-config )
-       (grail-try-user-elisp ordered-config) )
-   grail-config-load-ordered) )
+   (lambda (ordered-config)
+       (grail-try-user-elisp ordered-config))
+   grail-config-load-ordered))
 
  (grail-ignore
   "user-elisp loading"
@@ -532,18 +540,18 @@
 
   (let
           ((config-files (grail-elisp-files-only grail-elisp-root))
-           (no-load (append grail-config-load-ordered grail-config-load-masked)) )
+           (no-load (append grail-config-load-ordered grail-config-load-masked)))
 
       (mapc
-       (lambda ( config-file )
+       (lambda (config-file)
            (unless (member (file-name-nondirectory config-file) no-load)
                (grail-ignore
                 "User Configuration"
                 (format "loading user configuration %s" config-file)
 
-                (grail-try-elisp config-file)) ))
+                (grail-try-elisp config-file))))
 
-       config-files) ))
+       config-files)))
 
  (grail-ignore
   "Load Terminal Display"
@@ -557,7 +565,7 @@
 
   (grail-try-user-elisp "graphical-display")
 
-  (grail-load-graphical (selected-frame)) )
+  (grail-load-graphical (selected-frame)))
 
  (grail-ignore
   "Grail Profiles"
@@ -570,5 +578,5 @@
   "Staring Emacs server"
 
   (unless server-process
-      (server-start) ))
- )
+      (server-start)))
+)

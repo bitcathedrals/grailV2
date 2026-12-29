@@ -17,7 +17,7 @@
     (idle-queue-reset)
 
     (setq idle-queue-handle
-      (run-with-idle-timer idle-queue-delay t 'idle-queue-processor)) ))
+      (run-with-idle-timer idle-queue-delay t 'idle-queue-processor))))
 
 (defun idle-queue-stop ()
   (interactive)
@@ -26,7 +26,7 @@
   (cancel-timer idle-queue-handle)
 
   (idle-queue-reset)
-  (setq idle-queue-handle nil) )
+  (setq idle-queue-handle nil))
 
 (defun idle-queue-reset ()
   (interactive)
@@ -38,16 +38,16 @@
   (if (and idle-queue-list
            (not idle-queue-active))
     (let
-      (( to-run (car idle-queue-list) ))
+      ((to-run (car idle-queue-list)))
 
       (setq idle-queue-list (cdr idle-queue-list))
 
       (funcall to-run)
 
-      (setq to-run nil)) ))
+      (setq to-run nil))))
 
-(defun idle-queue-add ( hook )
+(defun idle-queue-add (hook)
   (idle-queue-start)
-  (setq idle-queue-list (cons hook idle-queue-list)) )
+  (setq idle-queue-list (cons hook idle-queue-list)))
 
 (provide 'idle-queue)

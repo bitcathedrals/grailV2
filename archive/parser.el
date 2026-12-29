@@ -157,7 +157,7 @@
    has been eliminated by matching."
   (let
     ((current (pop parser-position)))
-    (setcar parser-position current) ))
+    (setcar parser-position current)))
 
 (defun parser-backtrack ()
   "Restore the previous parser position by discarding the top of the parser-position stack.
@@ -166,11 +166,11 @@
   (goto-char (parser-pos))
   nil)
 
-(defun parser-advance ( consumed )
+(defun parser-advance (consumed)
   "Advance the input position of the parser to the next un-matched character."
 
   (when (> consumed 0)
-    (goto-char (setcar parser-position (+ consumed (parser-pos)))) ))
+    (goto-char (setcar parser-position (+ consumed (parser-pos))))))
 
 (defun parser-consumed ()
   "The number of input characters consumed by the token's match in the input."
@@ -183,11 +183,11 @@
 ;; construct meaningful compiler error messages in the
 ;; "expected: foo got: bar" form.
 
-(defun parser-expr-diagnostic ( form )
+(defun parser-expr-diagnostic (form)
   (format "type(%s) %s" (symbol-name (type-of form)) (pp (eval form))))
 
 ;; TODO: can this be a defun ? if it can it should.
-(defmacro parser-diagnostic ( form from expected )
+(defmacro parser-diagnostic (form from expected)
   "syntax: (parser-diagnostic form from expected)
 
    Where form is the expr received, from is the component issuing the diagnostic,
@@ -205,13 +205,13 @@
 ;; A report of how the compiled parser matched the input stream is
 ;; vital to developing a working grammar.
 
-(defun parser-trace-message ( format &rest args )
+(defun parser-trace-message (format &rest args)
   "Prints to a trace buffer instead of the Message buffer."
   (with-current-buffer parser-trace-buffer
     (goto-char (point-max))
     (insert (apply 'format format args))))
 
-(defun parser-trace-match ( match-func match-result )
+(defun parser-trace-match (match-func match-result)
   "Trace the current match if the parser-trace-flag is bound to t"
   (if (and (boundp 'parser-trace-flag) (eq t parser-trace-flag))
     (funcall
@@ -226,9 +226,9 @@
         "anonymous")
 
       (parser-pos)
-      (pp-to-string match-result)) ))
+      (pp-to-string match-result))))
 
-(defun parser-trace-p ( production )
+(defun parser-trace-p (production)
   "Given a Match Function determine if parser-trace-flag should
    be set. The parser-trace list is scanned for a symbol match.
    The return value is a cons of a boolean indicating whether to
@@ -243,17 +243,17 @@
     ;; FIXME: replace this junk with assoc.
     (lexical-let
       ((toggle (eval (cons 'or (mapcar
-                                 (lambda ( trace-on )
+                                 (lambda (trace-on)
                                    (if (eqn production (car trace-on))
                                      (cdr trace-on)))
-                                 parser-trace) ))))
+                                 parser-trace)))))
       ;; a cons cell is returned so that a false value for the trace flag can be returned
       ;; without negating the truth value of the predicate itself.
       (if toggle
         (cons t toggle)
-        (cons nil nil) )) ))
+        (cons nil nil)))))
 
-(defmacro parser-trace-on ( production &rest body )
+(defmacro parser-trace-on (production &rest body)
   "parser-trace-on takes production and a code block code. If the production
    is on the parser-trace list a parser-trace-flag dynamically scoped is
    bound to the boolean toggle for tracing that production."
@@ -268,7 +268,7 @@
   `(lexical-let*
     ((code-func (lambda () ,@body))
       (trace-p (parser-trace-p ,production))
-      (trace-toggle (cdr trace-p)) )
+      (trace-toggle (cdr trace-p)))
 
      (if (and
            (car trace-p)
@@ -284,7 +284,7 @@
          ((parser-trace-flag trace-toggle))
          (funcall code-func))
 
-       (funcall code-func)) ))
+       (funcall code-func))))
 
 ;;----------------------------------------------------------------------
 ;; Match Result Type
@@ -293,7 +293,7 @@
 ;; The parser functions have a standard structure for returning the
 ;; result of a Match Function.
 
-;; nil | (parser . AST ).
+;; nil | (parser . AST).
 
 ;; nil indicates failure to match.
 
@@ -306,22 +306,22 @@
 ;; The AST part is created by a token action handler or a combination
 ;; operator like and.
 
-;; terminal     ( match-symbol . ( start . end ) | "user value")
-;; non-terminal ( match-symbol . "a list/tree of AST" )
+;; terminal     (match-symbol . (start . end) | "user value")
+;; non-terminal (match-symbol . "a list/tree of AST")
 
-(defun parser-result-logic ( result )
+(defun parser-result-logic (result)
   "The logical part of a Match Result cons cell is returned."
   (car result))
 
-(defun parser-result-ast ( result )
+(defun parser-result-ast (result)
   "The AST part of a Match Result cons cell is returned."
   (cdr result))
 
-(defun parser-match-p ( result )
+(defun parser-match-p (result)
   "return true if the logic is a match result"
   (and (consp result) (parser-result-logic result)))
 
-(defun parser-negate-match ( result )
+(defun parser-negate-match (result)
   "negate the Match Result RESULT toggling the logical sense of the Match Result while
    preserving the AST value."
   (cons
@@ -330,13 +330,13 @@
       t)
     (parser-result-ast result)))
 
-(defun parser-result-match ( &optional ignore )
+(defun parser-result-match (&optional ignore)
   "return a data-less positive Match Result. Can be used as the
    logical optional operator with an optional argument that is
    ignored."
   (cons t nil))
 
-(defun parser-result-token ( ast )
+(defun parser-result-token (ast)
   "Return a token Match Result."
   (cons (parser-consumed) ast))
 
@@ -357,10 +357,10 @@
     (put (car ast) 'parser-ast 'production)
     ast))
 
-(defun parser-ast-p ( node )
+(defun parser-ast-p (node)
   (eq 'production (get (car node) 'parser-ast)))
 
-(defun parser-ast-merge-node ( node )
+(defun parser-ast-merge-node (node)
   "parser-ast-merge-node NODE
 
 Merging AST nodes A and B is a union of A and B implemented as
@@ -378,9 +378,9 @@ supplied as the single argument NODE."
     (setcdr parse-tree children)
     (setq parse-tree (do ((x children))
                        ((null (cdr x)) x)
-                       (setq x (cdr x))) )))
+                       (setq x (cdr x))))))
 
-(defun parser-ast-add-node ( node )
+(defun parser-ast-add-node (node)
   "parser-ast-add-node NODE
 
 Adding a node X to ast Y simply makes X an element of Y. The
@@ -391,7 +391,7 @@ the A node is dynamically scoped as the tail while the X node is
 supplied as the single argument NODE."
   (setq parse-tree (setcdr parse-tree (cons node nil))))
 
-(defun parser-consume-match ( match-result )
+(defun parser-consume-match (match-result)
   "Consume any unconsumed AST in Match Result. The AST
    is cleared from the Match Result so that the AST is
    only modified once. The logical value of the Match
@@ -495,19 +495,19 @@ supplied as the single argument NODE."
     (pf-rvalue-logic    nil)
     ;; apply an operator to the evaluation or match to alter the
     ;; logical value returned.
-  )
+)
 
-(defun parser-any-changed-except ( closure definition exceptions )
+(defun parser-any-changed-except (closure definition exceptions)
   (catch 'terminate
     (mapc
-      (lambda ( def )
+      (lambda (def)
         (lexical-let
           ((symbol     (car def))
            (init-value (eval (cdr def))))
 
           (unless (memq symbol exceptions)
             (unless (eq init-value (closure-value (car def) closure))
-              (throw 'terminate t))) ))
+              (throw 'terminate t)))))
       definition)
     nil))
 
@@ -527,7 +527,7 @@ supplied as the single argument NODE."
 
     closure))
 
-(defun parser-pf-closed-p ( pf-closure )
+(defun parser-pf-closed-p (pf-closure)
   "parser-pf-closed-p CLOSURE
 
    Return t if CLOSURE has the pf-call-phase flag set, nil
@@ -537,10 +537,10 @@ supplied as the single argument NODE."
   (if (closure-value 'pf-call-phase pf-closure)
     t))
 
-(defun parser-pf-terms ( pf-closure )
+(defun parser-pf-terms (pf-closure)
   (closure-value 'pf-terms pf-closure))
 
-(defun parser-pf-single-call-p ( pf-closure )
+(defun parser-pf-single-call-p (pf-closure)
   (lexical-let
     ((terms (parser-pf-terms pf-closure)))
 
@@ -549,9 +549,9 @@ supplied as the single argument NODE."
           (< (length terms) 2)
           (symbolp (car terms))
           (not (parser-any-changed-except pf-closure parser-function-semantics '(pf-terms pf-call-phase))))
-      (car terms)) ))
+      (car terms))))
 
-(defun parser-pf-call ( pf-closure call )
+(defun parser-pf-call (pf-closure call)
   "match-function is pushed onto the current sequence, returns t
    if there was a semantic collision, nil otherwise."
   (if (parser-pf-closed-p pf-closure)
@@ -566,7 +566,7 @@ supplied as the single argument NODE."
 ;; Parser Primitive Type
 ;;----------------------------------------------------------------------
 
-(defun parser-strong-primitive ( p &optional v )
+(defun parser-strong-primitive (p &optional v)
   (lexical-let
     ((primitive (make-symbol (symbol-name p))))
 
@@ -575,7 +575,7 @@ supplied as the single argument NODE."
                      t))
     primitive))
 
-(defun parser-weak-primitive ( p &optional v )
+(defun parser-weak-primitive (p &optional v)
   (lexical-let
     ((primitive (parser-strong-primitive p v)))
 
@@ -583,26 +583,26 @@ supplied as the single argument NODE."
 
     primitive))
 
-(defun parser-weak-p ( p )
+(defun parser-weak-p (p)
   (eq (get p 'parser-primitive) 'weak))
 
 ;;----------------------------------------------------------------------
 ;; Compile Instruction Type
 ;;----------------------------------------------------------------------
 
-(defun parser-instruction ( instr &optional data )
+(defun parser-instruction (instr &optional data)
   (if data
     (cons instr data)
     instr))
 
-(defun parser-pp-instruction ( x )
+(defun parser-pp-instruction (x)
   (if (consp x)
     (concat
       "i> " (symbol-name (car x)) " data= " (pp-to-string (cdr x)))
     (concat
       "p> " (symbol-name x) " v= " (if (boundp x) (pp-to-string (symbol-value x)) "void"))))
 
-(defun parser-pp-tape ( tape )
+(defun parser-pp-tape (tape)
   (apply 'concat
     (mapcar
       (lambda (i)
@@ -617,27 +617,27 @@ supplied as the single argument NODE."
   "return non-nil if a compile trace is available"
   (and (boundp 'parser-compile-trace) (bufferp parser-compile-trace)))
 
-(defun parser-compile-trace-append ( trace )
+(defun parser-compile-trace-append (trace)
   (with-current-buffer parser-compile-trace
     (goto-char (point-max))
       (insert trace)))
 
-(defmacro parser-compile-trace ( name conv &rest args )
+(defmacro parser-compile-trace (name conv &rest args)
   `(when (parser-compile-trace-p)
      (parser-compile-trace-append (format "%s\n\n" ,name))
 
      ,@(if args
          (mapcar
-           (lambda ( data )
+           (lambda (data)
              `(parser-compile-trace-append
                 (format "%s\n" (,(if (> (length conv) 1)
                                    (pop conv)
                                    (car conv))
                                  ,data))))
            args)
-         'nil) ))
+         'nil)))
 
-(defun parser-compile-message ( from message )
+(defun parser-compile-message (from message)
   (when (parser-compile-trace-p)
      (parser-compile-trace-append (format "%s: %s\n" from message))))
 
@@ -651,10 +651,10 @@ supplied as the single argument NODE."
 
 ;; these helpers construct r-values interpreted by parser-feedback.
 
-(defun parser-retry-after ( &rest before )
+(defun parser-retry-after (&rest before)
   (cons 'retry (list-filter-nil before)))
 
-(defun parser-continue-after ( &rest before )
+(defun parser-continue-after (&rest before)
   (cons 'continue (list-filter-nil before)))
 
 ;;----------------------------------------------------------------------
@@ -668,7 +668,7 @@ supplied as the single argument NODE."
 ;; These functions either return nil, or a feedback signal used
 ;; to select a recovery method.
 
-(defun parser-pf-set-primitive ( pf-symbol primitive )
+(defun parser-pf-set-primitive (pf-symbol primitive)
   "parser-pf-set-primitive PF-SYMBOL PRIMITIVE
 
    Merge PRIMITIVE into PF-SYMBOL.
@@ -703,7 +703,7 @@ supplied as the single argument NODE."
       (set pf-symbol (symbol-value primitive))
       nil)))
 
-(defun parser-pf-fold-primitive ( pf-symbol primitive )
+(defun parser-pf-fold-primitive (pf-symbol primitive)
   "parser-pf-fold-primitive PF-SYMBOL PRIMITIVE
 
   If PF-SYMBOL was previously set subsequent primitives are silently
@@ -717,7 +717,7 @@ supplied as the single argument NODE."
   (unless (symbol-value pf-symbol)
     (parser-pf-set-primitive pf-symbol primitive)))
 
-(defun parser-merge-domain ( domain )
+(defun parser-merge-domain (domain)
   "parser-merge-domain DOMAIN
 
    When primitives are exclusive within DOMAIN enforce one domain per function.
@@ -731,7 +731,7 @@ supplied as the single argument NODE."
       (set domain t)
       nil)))
 
-(defun parser-merge-domain-exclusive ( domain pf-symbol primitive )
+(defun parser-merge-domain-exclusive (domain pf-symbol primitive)
   "parser-merge-domain-exclusive DOMAIN PF-SYMBOL PRIMITIVE
 
    Merge PF-SYMBOL exclusive within DOMAIN with PRIMITIVE.
@@ -743,9 +743,9 @@ supplied as the single argument NODE."
         (eq 'collision (parser-merge-domain domain))
         (null (symbol-value pf-symbol)))
     'collision
-    (parser-pf-set-primitive pf-symbol primitive) ))
+    (parser-pf-set-primitive pf-symbol primitive)))
 
-(defun parser-merge-domain-exclusive-except ( except domain pf-symbol primitve )
+(defun parser-merge-domain-exclusive-except (except domain pf-symbol primitve)
   "parser-merge-domain-exclusive-except EXCEPT DOMAIN PF-SYMBOL PRIMITIVE
 
    Merge PF-SYMBOL exclusive within DOMAIN with
@@ -760,9 +760,9 @@ supplied as the single argument NODE."
         (null (symbol-value except))
         (null (symbol-value pf-symbol)))
     'collision
-    (parser-pf-set-primitive pf-symbol primitive) ))
+    (parser-pf-set-primitive pf-symbol primitive)))
 
-(defun parser-merge-domain-combine ( domain pf-symbol primitive )
+(defun parser-merge-domain-combine (domain pf-symbol primitive)
   "parser-merge-domain-combine DOMAIN PF-SYMBOL PRIMITIVE
 
    Combine PF-SYMBOL within DOMAIN.
@@ -770,7 +770,7 @@ supplied as the single argument NODE."
   (parser-pf-fold-primitive domain t)
   (parser-pf-set-primitive pf-symbol primitive))
 
-(defun parser-merge-domain-combine-except ( except domain pf-symbol primitive )
+(defun parser-merge-domain-combine-except (except domain pf-symbol primitive)
   "FIXME"
   (if (symbol-value except)
     'collision
@@ -782,14 +782,14 @@ supplied as the single argument NODE."
 ;; semantic union co-routine.
 ;;----------------------------------------------------------------------
 
-(defun parser-union-feedback ( signal )
+(defun parser-union-feedback (signal)
   (when signal
     (parser-retry-after
       (if (eq signal 'collsion)
         (parser-instruction 'compile)
         signal))))
 
-(defun parser-union-closure ( pf-closure )
+(defun parser-union-closure (pf-closure)
   "parser-union-closure SEMANTICS
 
    Merge semantic primitives from list TAPE into SEMANTICS.
@@ -809,7 +809,7 @@ supplied as the single argument NODE."
   ;;        useful hook points.
 
   (save-lexical-closure pf-closure
-    (lambda ( primitive )
+    (lambda (primitive)
       (parser-union-feedback
         (lexical-let
           ((merge
@@ -868,13 +868,13 @@ supplied as the single argument NODE."
                ((eqn primitive 'return-operator) (parser-pf-set-primitive 'pf-rvalue-logic primitive))
 
                ;; when we don't know what it is.
-               (t 'unknown) )))
+               (t 'unknown))))
 
           ;; make sure that a modification of the semantic closure
           ;; closes the call phase.
           (when (and (null merge) (null pf-call-phase))
             (setq pf-call-phase t))
-          merge))) ))
+          merge)))))
 
 ;;----------------------------------------------------------------------
 ;; parser-function-generate
@@ -883,7 +883,7 @@ supplied as the single argument NODE."
 ;; The Parser Function Generator generates Parser Functions from a
 ;; Semantic Closure.
 
-(defun parser-prune-lambda ( &rest generated )
+(defun parser-prune-lambda (&rest generated)
   "parser-prune-lambda inserts a sequence of fragments into a lambda form pruning
    nils."
   `(lambda ()
@@ -906,16 +906,16 @@ supplied as the single argument NODE."
 
        (if pf-terms
          (progn
-           (setq predicate `(apply ',pf-relation '(,@(reverse pf-terms))) )
+           (setq predicate `(apply ',pf-relation '(,@(reverse pf-terms))))
            (if pf-closure
              `(funcall ',pf-closure ,(parser-prune-lambda (list predicate)))
              predicate))
 
          (if pf-closure
            `(funcall ',pf-closure ',pf-relation)
-           `(funcall ',pf-relation) )))))
+           `(funcall ',pf-relation))))))
 
-(defun parser-prune-recursion-environment ( match-call )
+(defun parser-prune-recursion-environment (match-call)
   "parser-prune-recursion-environment MATCH-CALL
 
    The Match Call (parser-emit-match-call) is interpolated into a
@@ -928,7 +928,7 @@ supplied as the single argument NODE."
        ,match-call)
   match-call))
 
-(defun parser-prune-match-phase ( match-call )
+(defun parser-prune-match-phase (match-call)
   "parser-prune-match-phase
 
    The match phase traps any parser-match-fail non-local exists
@@ -958,7 +958,7 @@ supplied as the single argument NODE."
       (progn
         (push `(parser-pop) pf-match-effects)
         (push `(parser-backtrack) pf-fail-effects))
-      (push `(parser-pop) pf-eval-effects)) ))
+      (push `(parser-pop) pf-eval-effects))))
 
 ;;----------------------------------------------------------------------
 ;; AST Domain
@@ -1016,14 +1016,14 @@ supplied as the single argument NODE."
                       'discard))
                   `(progn
                      (parser-ast-add-node ,(parser-emit-node-transform))
-                     nil))) ))
+                     nil)))))
 
           (pf-ast-transform
             (if pf-ast-branch
               (push
                 `(setq ast-root (funcall ',pf-ast-transform ast-root))
                 pf-match-effects)
-              (setq pf-ast-value `(funcall ',pf-ast-transform ast-root)))) )
+              (setq pf-ast-value `(funcall ',pf-ast-transform ast-root)))))
 
         (when pf-ast-branch
           ;; deferred: does this generate dead code in any cases ?
@@ -1031,14 +1031,14 @@ supplied as the single argument NODE."
 
         (unless pf-ast-value
           (setq pf-ast-value 'ast-root))
-        ))
-    ))
+))
+))
 
 ;;----------------------------------------------------------------------
 ;; Eval Phase
 ;;----------------------------------------------------------------------
 
-(defun parser-emit-value-with-effects ( effects rvalue )
+(defun parser-emit-value-with-effects (effects rvalue)
   "parser-emit-value-with-effects EFFECTS RVALUE
 
    Create a return value with an optional list of side-effects.
@@ -1068,9 +1068,9 @@ supplied as the single argument NODE."
 
     ;; when we lose the match call logical result in evaluation, but
     ;; require it later to compute the r-value binding is required.
-    (parser-return-discards-eval-p) ))
+    (parser-return-discards-eval-p)))
 
-(defun parser-prune-eval-phase ( match-phase )
+(defun parser-prune-eval-phase (match-phase)
   "Generate the evaluation phase stub."
   ;; the match result by this phase is always logic only as any
   ;; ast has already been consumed.
@@ -1087,7 +1087,7 @@ supplied as the single argument NODE."
         (setq pf-match-rvalue `(cons (parser-pos) ,pf-ast-value))
 
         (when (null pf-eval-logic)
-          (setq pf-eval-logic 'parser-match-p)) ))
+          (setq pf-eval-logic 'parser-match-p))))
 
       (pf-branch
         (progn
@@ -1096,7 +1096,7 @@ supplied as the single argument NODE."
           (when (null pf-eval-logic)
             (setq pf-eval-logic 'parser-match-p))
 
-          (setq pf-eval-value 'logical) ))
+          (setq pf-eval-value 'logical)))
 
       (pf-eval-logic (setq pf-eval-value 'logical)))
 
@@ -1114,7 +1114,7 @@ supplied as the single argument NODE."
 ;; Result Phase
 ;;----------------------------------------------------------------------
 
-(defun parser-prune-result-operator ( generated )
+(defun parser-prune-result-operator (generated)
   (if pf-rvalue-logic
     `(,pf-rvalue-logic ,generated)
     generated))
@@ -1127,7 +1127,7 @@ supplied as the single argument NODE."
             pf-ast-value
             (eq 'logical pf-eval-value))) t))
 
-(defun parser-prune-result-phase ( eval-phase )
+(defun parser-prune-result-phase (eval-phase)
 ;; FIXME: do the documentation work as a backtrack from this
 ;;        stage analysis wise.
   (lexical-let
@@ -1153,7 +1153,7 @@ supplied as the single argument NODE."
                         'nil
                         pf-ast-value))
 
-                  eval-phase) )))
+                  eval-phase))))
 
     (if pf-lexical-scope
       `(lexical-let*
@@ -1166,7 +1166,7 @@ supplied as the single argument NODE."
              (list r-value)))
       eval-phase)))
 
-(defun parser-pf-emit ( pf-closure )
+(defun parser-pf-emit (pf-closure)
 "parser-pf-emit CLOSURE
 
 The goal of this generator design is to produce elisp that
@@ -1235,7 +1235,7 @@ based upon the structure required.
         ;; the default relational operator is and. to get a
         ;; specific relational operator make sure it's the
         ;; first instruction after the call phase.
-        (setq pf-relation 'parser-relation-and)) )
+        (setq pf-relation 'parser-relation-and)))
 
     ;; any time we have a closure, or sequence, we will always need to
     ;; setup an AST recursion environment, even if there are no AST
@@ -1268,7 +1268,7 @@ based upon the structure required.
         (parser-prune-result-phase
           (parser-prune-eval-phase
             (parser-prune-match-phase
-              (parser-emit-match-call))))) )))
+              (parser-emit-match-call))))))))
 
 ;;----------------------------------------------------------------------
 ;; compile co-routine
@@ -1284,7 +1284,7 @@ based upon the structure required.
   "create a Match Function symbol table which is an objarray"
   (make-vector parser-pf-table-tuning 0))
 
-(defun parser-pf-link ( identifier &optional definition )
+(defun parser-pf-link (identifier &optional definition)
   "Retrieve or define a Parser Function. the name of the production is required,
    as well."
   (lexical-let
@@ -1301,13 +1301,13 @@ based upon the structure required.
 
     (intern identity parser-pf-table)))
 
-(defun parser-unique-mf-symbol ( basename )
+(defun parser-unique-mf-symbol (basename)
   (lexical-let
     ((unique-mf (make-symbol (concat basename (number-to-string parser-unique-id)))))
     (incf parser-unique-id)
     unique-mf))
 
-(defun parser-compile-terminate ( pf-closure )
+(defun parser-compile-terminate (pf-closure)
   (lexical-let
     ((entry-point (parser-pf-single-call-p pf-closure)))
 
@@ -1322,11 +1322,11 @@ based upon the structure required.
 
     entry-point))
 
-(defun parser-compile-closure ( semantics )
+(defun parser-compile-closure (semantics)
   (lexical-let
     ((closure semantics))
 
-    (lambda ( instruction data )
+    (lambda (instruction data)
       (cond
         ((eq instruction 'compile)
           (parser-continue-after
@@ -1335,7 +1335,7 @@ based upon the structure required.
               (progn
                 (parser-pf-link data (parser-compile-terminate closure))
                 nil)
-              (parser-instruction 'call (parser-compile-terminate closure)) )))
+              (parser-instruction 'call (parser-compile-terminate closure)))))
 
         ((eq instruction 'call)
           (when (parser-pf-call
@@ -1345,7 +1345,7 @@ based upon the structure required.
                     (parser-pf-link (parser-unique-mf-symbol "anonymous-term")  data)))
             (parser-retry-after 'compile)))
 
-        ((parser-retry-after 'unknown)) ))))
+        ((parser-retry-after 'unknown))))))
 
 ;;----------------------------------------------------------------------
 ;; compiler core
@@ -1356,7 +1356,7 @@ based upon the structure required.
 ;; as co-routines encompass the mechanism that reduces the grammar
 ;; classes to a uniform function design.
 
-(defun parser-with-instruction ( f i )
+(defun parser-with-instruction (f i)
   "parser-with-instruction F I
 
    apply function F to the instruction I extracting
@@ -1375,7 +1375,7 @@ based upon the structure required.
 
     (funcall f instruction data)))
 
-(defun parser-feedback ( result present future )
+(defun parser-feedback (result present future)
   (if (null result)
     future
     (lexical-let
@@ -1388,27 +1388,27 @@ based upon the structure required.
 
           ((eq splice-method 'continue)
             (append (cdr result) future))
-          ))) ))
+)))))
 
-(defun parser-co-compile ( closure )
+(defun parser-co-compile (closure)
   "parser-co-compile CLOSURE"
   (lexical-let
     ((continuation (parser-compile-closure closure)))
 
-    (lambda ( present future )
+    (lambda (present future)
       (parser-feedback (parser-with-instruction continuation present) present future))))
 
-(defun parser-co-union ( closure )
+(defun parser-co-union (closure)
   (lexical-let
     ((continuation (parser-union-closure closure)))
 
-    (lambda ( present future )
+    (lambda (present future)
       (parser-feedback (funcall continuation present) present future))))
 
-(defun swap-cons ( x )
+(defun swap-cons (x)
   (cons (cdr x) (car x)))
 
-(defun parser-compile-run ( semantics instructions )
+(defun parser-compile-run (semantics instructions)
   "parser-compile-run SEMANTICS INSTRUCTIONS
 
    parser-compile-run consumes instructions using a co-routine
@@ -1448,11 +1448,11 @@ based upon the structure required.
 
                             (eq 'union current))
                         union
-                        compile) )) ))
+                        compile)))))
 
           (when yield
             (parser-with-instruction
-              (lambda ( i data )
+              (lambda (i data)
                 (cond
                   ((eq i 'new-closure)
                     (progn
@@ -1463,7 +1463,7 @@ based upon the structure required.
                       (setq compile   (parser-co-compile closure))
 
                       (setq fail-count 0)
-                      (cdr yield)) )
+                      (cdr yield)))
 
                   ((eq i 'unknown)
                     (progn
@@ -1486,26 +1486,26 @@ based upon the structure required.
 
                   ((progn
                      (setq fail-count 0)
-                     yield)) ))
-              (car yield)) ))))
+                     yield))))
+              (car yield))))))
     closure))
 
 ;;----------------------------------------------------------------------
 ;; Tokens
 ;;----------------------------------------------------------------------
 
-(defun parser-token-capture ( captures )
+(defun parser-token-capture (captures)
   "parser-token-capture CAPTURES
    Stub.
   "
   (if (and (listp captures) (> (length captures) 1))
     (mapcar
-      (lambda ( cap )
+      (lambda (cap)
         (cons (match-beginning cap) (match-end cap)))
       captures)
-    (cons (match-beginning captures) (match-end captures))) )
+    (cons (match-beginning captures) (match-end captures))))
 
-(defun parser-token-api ( selection action )
+(defun parser-token-api (selection action)
   "parser-token-api SELECTION ACTION
 
    A token in the grammar has the form: /token id regex SELECTION ACTION.
@@ -1558,13 +1558,13 @@ based upon the structure required.
          ((signal 'parser-syntactic-error
             (parser-diagnostic selection
               "parser-token-api"
-              "lambda|function|number|symbol"))) )))
+              "lambda|function|number|symbol"))))))
 
     (if (and (not disable-action) action)
       `(funcall ',@action ,gen-select)
       gen-select)))
 
-(defun parser-token-function ( id &rest syntax )
+(defun parser-token-function (id &rest syntax)
   "Generate a token Match Function lambda."
   (lexical-let
     ((generated
@@ -1578,7 +1578,7 @@ based upon the structure required.
                    'nil
                    `(cons
                       ',id
-                      ,(parser-token-api selection (when (listp syntax) (cddr syntax)))) )) )))))
+                      ,(parser-token-api selection (when (listp syntax) (cddr syntax)))))))))))
     (parser-compile-trace
       "parser-token-function: emit token."
       (pp-to-string)
@@ -1592,7 +1592,7 @@ based upon the structure required.
 ;; Parser Term Relations are the lowest level primitives. Delayed
 ;; evaluation allows them to implement sequence logic.
 
-(defun parser-relation-or ( &rest match-list )
+(defun parser-relation-or (&rest match-list)
   "Combine Match Functions by or ; the first successful match is returned.
    nil is returned if no matches are found."
   (catch 'match
@@ -1605,10 +1605,10 @@ based upon the structure required.
              (parser-trace-match match-func match-result)
 
              (when match-result
-               (throw 'match match-result))) )))
+               (throw 'match match-result))))))
     nil))
 
-(defun parser-relation-and ( &rest match-list )
+(defun parser-relation-and (&rest match-list)
   (dolist (match-func match-list (parser-result-match))
     (parser-trace-on match-func
       (lexical-let
@@ -1618,9 +1618,9 @@ based upon the structure required.
         (unless (parser-match-p match-result)
           (throw 'parser-match-fail nil))
 
-        (parser-consume-match match-result))) ))
+        (parser-consume-match match-result)))))
 
-(defun parser-closure-greedy ( match-func )
+(defun parser-closure-greedy (match-func)
   "A positive closure predicate that applies the given
    Match Function as many times as it Matches and returns true
    if one or more matches was made."
@@ -1631,8 +1631,8 @@ based upon the structure required.
           ((progn
              (parser-consume-match production)
              (setq matched-once t)
-             nil)) ))
-    (if matched-once (parser-result-match)) ))
+             nil))))
+    (if matched-once (parser-result-match))))
 
 ;;----------------------------------------------------------------------
 ;; syntax
@@ -1650,7 +1650,7 @@ based upon the structure required.
     ;; call phase
 
     (puthash "relation"
-      (lambda ( term-relation )
+      (lambda (term-relation)
         (parser-strong-primitive 'relation term-relation)) syntax)
 
     (puthash "or"
@@ -1663,7 +1663,7 @@ based upon the structure required.
         (parser-strong-primitive 'relation 'parser-relation-and)) syntax)
 
     (puthash "closure"
-      (lambda ( closure )
+      (lambda (closure)
         (parser-strong-primitive 'closure closure)) syntax)
 
     (puthash "greedy"
@@ -1691,7 +1691,7 @@ based upon the structure required.
       (parser-strong-primitive 'eval-operator 'parser-negate-match) syntax)
 
     (puthash "production"
-      (lambda ( name )
+      (lambda (name)
         ;; a node named and called NAME.
         (list
           (parser-instruction 'call name)
@@ -1699,7 +1699,7 @@ based upon the structure required.
           (parser-strong-primitive 'ast-node name))) syntax)
 
     (puthash "alias"
-      (lambda ( alias name )
+      (lambda (alias name)
         ;; a term that creates a node NAME, called ALIAS.
         (list
           (parser-instruction 'call alias)
@@ -1707,11 +1707,11 @@ based upon the structure required.
           (parser-strong-primitive 'ast-node name))) syntax)
 
     (puthash "term"
-      (lambda ( name )
+      (lambda (name)
         ;; a term that does not create nodes.
         (list
           (parser-instruction 'call name)
-          (parser-instruction 'compile name) )) syntax)
+          (parser-instruction 'compile name))) syntax)
 
     (puthash "entry-point"
       ;; entry-point is unique in that the generator is tied into
@@ -1733,12 +1733,12 @@ based upon the structure required.
       (parser-strong-primitive 'return-operator 'parser-result-match) syntax)
 
     (puthash "token"
-      (lambda ( id &rest token-syntax )
+      (lambda (id &rest token-syntax)
         (parser-pf-link id (apply 'parser-token-function id token-syntax))
         (parser-instruction 'call id)) syntax)
 
     (puthash "transform"
-      (lambda ( func )
+      (lambda (func)
         (parser-strong-primitive 'ast-transform func)) syntax)
 
     syntax))
@@ -1748,13 +1748,13 @@ based upon the structure required.
     ((name-list nil))
 
     (maphash
-      (lambda ( name v )
+      (lambda (name v)
         (push name name-list))
       parser-syntax)
 
-    (apply 'concat (mapcar (lambda (x) (concat "|" x)) (cdr name-list))) ))
+    (apply 'concat (mapcar (lambda (x) (concat "|" x)) (cdr name-list)))))
 
-(defun parser-escaped-primitive ( symbol )
+(defun parser-escaped-primitive (symbol)
   "
   parser-escaped-primitive SYMBOL
 
@@ -1766,7 +1766,7 @@ based upon the structure required.
     (if (char-equal ?/ (aref name 0))
       (substring name 1))))
 
-(defun parser-apply-primitive-syntax ( primitive iterator next )
+(defun parser-apply-primitive-syntax (primitive iterator next)
   "parser-apply-primitive-syntax PRIMITIVE ITERATOR NEXT
 
    translates PRIMITIVE passing the resulting instruction list to
@@ -1804,9 +1804,9 @@ based upon the structure required.
 
         (progn
           (funcall iterator expand)
-          next)) ))
+          next))))
 
-(defun parser-expand-primitive ( primitive &rest args )
+(defun parser-expand-primitive (primitive &rest args)
   (let
     ((translation nil))
 
@@ -1815,15 +1815,15 @@ based upon the structure required.
       (tail-iterator 'translation)
       args)
 
-    (reverse (tail-list translation)) ))
+    (reverse (tail-list translation))))
 
-(defun parser-nest-descent ( closure descent )
+(defun parser-nest-descent (closure descent)
   (if descent
     (parser-compile-run closure
       (list (parser-instruction 'call (parser-compile-terminate descent))))
     closure))
 
-(defun parser-nest-term ( closure term term-semantics )
+(defun parser-nest-term (closure term term-semantics)
   (parser-compile-run closure
     (list
       (parser-instruction 'call
@@ -1833,7 +1833,7 @@ based upon the structure required.
               (cons (parser-instruction 'call term) (reverse term-semantics))))
           term)))))
 
-(defun parser-translate-form ( form )
+(defun parser-translate-form (form)
   "parser-translate-form FORM
 
    Recursive compile of the parser definition syntax of a FORM
@@ -1867,7 +1867,7 @@ based upon the structure required.
     (setq form-iterator (tail-iterator 'form-semantics))
 
     (consume-list form
-      (lambda ( current next )
+      (lambda (current next)
 ;;;         (parser-compile-message "parser-translate-form" (format "c:n %s %s"
 ;;;                                                           (pp-to-string current)
 ;;;                                                           (pp-to-string next)))
@@ -1901,7 +1901,7 @@ based upon the structure required.
 
                 (setq call-to current)
                 (setq call-iterator (tail-iterator 'call-semantics))
-                next)) )) ))
+                next))))))
 
     (when call-to
       (setq closure
@@ -1919,9 +1919,9 @@ based upon the structure required.
         (progn
           (parser-compile-message "parser-translate-form" "discarding effect-only descent.")
           nil)
-        rvalue)) ))
+        rvalue))))
 
-(defun parser-compile-start ( grammar )
+(defun parser-compile-start (grammar)
   "parser-compile-start GRAMMAR
 
    Start the compilation process with GRAMMAR producing either a
@@ -1934,14 +1934,14 @@ based upon the structure required.
         (parser-translate-form grammar)
         (parser-expand-primitive "entry-point"))
 
-      `(lambda ( start-pos )
+      `(lambda (start-pos)
          (save-excursion
            (let
              ((parser-position (cons start-pos nil))) ;; initialize the backtrack stack
              (goto-char start-pos)
 
              ;; enter the compiled parser function.
-             (funcall ',(parser-pf-link 'start)) ))))
+             (funcall ',(parser-pf-link 'start))))))
 
       (parser-syntactic-error
         (message "Syntactic Error: %s" (cdr diagnostic))
@@ -1953,13 +1953,13 @@ based upon the structure required.
 
       (parser-compile-error
         (message "ICE: Internal Parser Compiler error %s" (cdr diagnostic))
-        nil) ))
+        nil)))
 
 ;;----------------------------------------------------------------------
 ;; utilities
 ;;----------------------------------------------------------------------
 
-(defun parser-define ( fn parser )
+(defun parser-define (fn parser)
   "parser-define SYMBOL PARSER
 
    Set SYMBOL as a compiled parser. Use like this:
@@ -1981,10 +1981,10 @@ based upon the structure required.
       (fset parser-binding (eval parser))
       parser-binding)))
 
-(defun parser-extract-string ( region )
+(defun parser-extract-string (region)
   (filter-buffer-substring (car region) (cdr region) nil t))
 
-(defun parser-token-string ( capture )
+(defun parser-token-string (capture)
   "parser-token-string CAPTURE
 
    Return a string of the input bounded by CAPTURE - a cons
@@ -1994,7 +1994,7 @@ based upon the structure required.
     (mapcar 'parser-extract-string capture)
     (parser-extract-string capture)))
 
-(defun parser-compile-dump ( grammar )
+(defun parser-compile-dump (grammar)
   "Dump the code generation of the parser compiler given a quoted form."
 
   ;; The goal of dumping is to ensure that any user can create an
@@ -2023,7 +2023,7 @@ based upon the structure required.
     (pop-to-buffer parser-compile-trace t)
     compiled))
 
-(defun parser-interactive ( parser )
+(defun parser-interactive (parser)
   "parser-interactive PARSER
 
    An interactive command to run a compiled parser to see it's
@@ -2042,10 +2042,10 @@ based upon the structure required.
       (if parse-result
         (progn
           (setq parser-interactive-last (cdr parse-result))
-          (format "Yes matched to: %s, AST: %s" (car parse-result) (pp (cdr parse-result))) )
-        "No")) ))
+          (format "Yes matched to: %s, AST: %s" (car parse-result) (pp (cdr parse-result))))
+        "No"))))
 
-(defmacro parser-trace-list ( name &rest productions )
+(defmacro parser-trace-list (name &rest productions)
   "parser-trace-list NAME PRODUCTIONS
 
    create a parser trace list."
@@ -2053,7 +2053,7 @@ based upon the structure required.
     '(
        ,@(mapcar
            (lambda (trace)
-             `(,(car trace) . ,(cadr trace))) productions) )))
+             `(,(car trace) . ,(cadr trace))) productions))))
 
 (defun parser-trace (parser trace-list)
   "run test-parser interactively for testing and debugging."
@@ -2063,13 +2063,13 @@ STrace List? ")
     ((parser-trace-buffer (generate-new-buffer (format "parser-trace:%s" (symbol-name parser))))
      (parser-trace (eval trace-list)))
 
-    (parser-interactive parser) ))
+    (parser-interactive parser)))
 
 ;;----------------------------------------------------------------------
 ;; macro interface.
 ;;----------------------------------------------------------------------
 
-(defmacro parser-compile ( &rest grammar )
+(defmacro parser-compile (&rest grammar)
   "parser-compile &rest GRAMMAR
 
   parser-compile translates GRAMMAR into a Recursive Descent
@@ -2125,7 +2125,7 @@ STrace List? ")
 
     (if parsed
         ....
-      ))
+))
 
   Or you can define it externally which is better when it is
   used in more than one place:
@@ -2137,7 +2137,7 @@ STrace List? ")
 
     (if parsed
         ....
-      ))
+))
 
   The parser function returns a *single* production of the start
   symbol per call. If you need to parse a file call the parser
@@ -2426,7 +2426,7 @@ STrace List? ")
 
     (if (eq 'dump (car grammar))
       (parser-compile-dump (cdr grammar))
-      (parser-compile-start grammar)) ))
+      (parser-compile-start grammar))))
 
 (provide 'parser)
 ;;; parser.el ends here

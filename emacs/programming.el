@@ -20,7 +20,7 @@
 (setq treesit-font-lock-level 4)
 
 ;; disable treesit entirely until font lock issues are resolved
-(setq use-tree-sitter nil)
+(setq use-tree-sitter t)
 
 (defun use-tree-sitter (lang)
     (and
@@ -40,9 +40,6 @@
     (add-hook 'lsp-mode-hook #'lsp-lens-mode)
     (setq lsp-signature-render-documentation nil))
 
-;; Trigger completion immediately.
-(setq company-idle-delay 0)
-
 ;; disable electric stuff to avoid problems with my more sophisticated
 ;; modes
 
@@ -52,17 +49,18 @@
 (setq-default indent-tabs-mode nil)
 (setq-default lisp-body-indent my-tab-width)
 
+(setq-default sh-basic-offset my-tab-width)
+(setq-default sh-indentation my-tab-width)
+
 ;; programming packages not dependent on third party support
 
 ;; "code-formatting" - filladapt is orphaned
 (use-grail-profiles 0 "code-highlighting")
 
 ;; higher level functionality
-
 (use-grail-profiles 1 "emacs-lisp" "common-lisp" "scheme" "shell-scripting" "python")
 
 ;; advanced functionality
-
 (use-grail-profiles 3 "slime" "git")
 
 (setq vc-follow-symlinks t)
@@ -78,18 +76,21 @@
 
 (require 'cc-mode)
 
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'c)
+                                  '("\\.c\\'" . c-ts-mode)
+                                  '("\\.c\\'" . c-mode)))
 
-(setq auto-mode-alist (if (use-tree-sitter 'c)
-                          (append '(("\\.c\\'" . c-ts-mode)) auto-mode-alist)
-                          (append '(("\\.c\\'" . c-mode)) auto-mode-alist)))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'cpp)
+                                  '("\\.cc\\'"      . c++-ts-mode)
+                                  '("\\.cc\\'"      . c++-mode)))
 
-(setq auto-mode-alist (if (use-tree-sitter 'cpp)
-                          (append '(("\\.cc\\'"      . c++-ts-mode)
-                                       ("\\.cpp\\'"     . c++-ts-mode)
-                                       ("\\.h\\'"       . c++-ts-mode)) auto-mode-alist)
-                          (append '(("\\.cc\\'"      . c++-mode)
-                                       ("\\.cpp\\'"     . c++-mode)
-                                       ("\\.h\\'"       . c++-mode)) auto-mode-alist)))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'cpp)
+                                  '("\\.cpp\\'"      . c++-ts-mode)
+                                  '("\\.cpp\\'"      . c++-mode)))
+
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'cpp)
+                                  '("\\.h\\'"      . c++-ts-mode)
+                                  '("\\.h\\'"      . c++-mode)))
 
 (defun cc-syntax-offset ()
     (interactive)
@@ -136,11 +137,12 @@
 
 (require 'sh-script)
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'bash)
-                              '(("\\.sh\\'" . bash-ts-mode))
-                              '(("\\.sh\\'" . bash-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'bash)
+                                  '("\\.sh\\'" . bash-ts-mode)
+                                  '("\\.sh\\'" . bash-mode)))
+
+(when (use-tree-sitter 'bash)
+    (add-to-list 'major-mode-remap-alist '(sh-mode . bash-ts-mode)))
 
 (defun shell-mode-functions ()
     "shell-mode-functions
@@ -164,11 +166,9 @@
 ;; python
 ;;
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'python)
-                              '(("\\.py\\'" . python-ts-mode))
-                              '(("\\.py\\'" . python-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'python)
+                                  '("\\.py\\'" . python-ts-mode)
+                                  '("\\.py\\'" . python-mode)))
 
 (defun python/mode-functions ()
     "python-mode-functions
@@ -184,10 +184,11 @@
     global-eldoc-mode nil
     eldoc-documentation-functions nil)
 
-;; (setq eglot-ignored-server-capabilities '(:completionProvider))
+(setq eglot-ignored-server-capabilities '(:completionProvider))
 
-(add-to-list 'eglot-server-programs '(python-mode . ("pylsp")))
-
+(add-to-list 'eglot-server-programs  (if (treesit-language-available-p 'python)
+                                         '(python-ts-mode . ("pylsp"))
+                                         '(python-mode . ("pylsp"))))
 (defconst python/mode-name "python")
 
 (defun python/mode-setup ()
@@ -198,7 +199,6 @@
     (interactive)
 
     (eglot-ensure)
-    (company-mode)
 
     (programming-mode-generic 'python 'python/mode-functions))
 
@@ -213,16 +213,14 @@
 ;; java
 ;;
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'java)
-                              '(("\\.java\\'" . java-ts-mode))
-                              '(("\\.java\\'" . java-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'java)
+                                  '("\\.java\\'" . java-ts-mode)
+                                  '("\\.java\\'" . java-mode)))
 ;;
 ;; scheme
 ;;
 
-(setq auto-mode-alist (append '(("\\.scheme\\'"  . scheme-mode)) auto-mode-alist))
+(add-to-list 'auto-mode-alist '("\\.scheme\\'"  . scheme-mode))
 
 ;;
 ;; html
@@ -232,11 +230,9 @@
 
 (defconst html-mode-config/name "html")
 
-(setq auto-mode-alist (append
-                          (if (use-tree-sitter 'html)
-                              '(("\\.html\\'" . html-ts-mode))
-                              '(("\\.html\\'" . html-mode)))
-                          auto-mode-alist))
+(add-to-list 'auto-mode-alist (if (use-tree-sitter 'html)
+                                  '("\\.html\\'" . html-ts-mode)
+                                  '("\\.html\\'" . html-mode)))
 
 (defun html-mode/configuration ()
     (programming-mode-generic 'html nil html-mode-config/name)
@@ -244,3 +240,11 @@
     (dwim-tab-make-expander 'dwim-tab/after-word 'complete-at-point))
 
 (add-hook 'html-mode-hook 'html-mode/configuration)
+
+;;
+;; cperl-mode
+;;
+
+(add-to-list 'major-mode-remap-alist '(perl-mode . cperl-mode))
+(add-to-list 'auto-mode-alist '("\\.pl\\'" . cperl-mode))
+

@@ -19,7 +19,7 @@
 
         (beginning-of-buffer)
 
-        (replace-regexp bad-eol-regex good-eol-character nil (point) end-point) )) ))
+        (replace-regexp bad-eol-regex good-eol-character nil (point) end-point)))))
 
 (add-hook 'after-change-major-mode-hook 'warn-if-dos-eol-in-buffer t)
 

@@ -10,7 +10,7 @@
 (defvar grail-save-downloads nil
   "when t downloaded archive files will be saved to grail-dist-dir")
 
-(defun grail-recursive-delete-directory ( path )
+(defun grail-recursive-delete-directory (path)
   "grail-recursive-delete-directory PATH
 
    recursively delete the directory PATH. t on success.
@@ -21,9 +21,9 @@
 
     (unless (equal 0 (call-process-shell-command "rm" nil nil nil "-r" path))
       (grail-signal-fail "grail-recursive-delete-directory"
-        (format "path %s is not a directory or the user does not have permissions" path)) ) ))
+        (format "path %s is not a directory or the user does not have permissions" path)))))
 
-(defun grail-download-dir-and-file-path ( name )
+(defun grail-download-dir-and-file-path (name)
   (let
     ((dl-dir  nil))
 
@@ -35,10 +35,10 @@
             t)
           (error
               (throw 'grail-trap
-                '((message "grail: grail-download-dir-and-file-path could not create a download path for %s" name))) ))
-      (cons dl-dir (expand-file-name (concat dl-dir "/" name))) )))
+                '((message "grail: grail-download-dir-and-file-path could not create a download path for %s" name)))))
+      (cons dl-dir (expand-file-name (concat dl-dir "/" name))))))
 
-(defun grail-cleanup-download ( dl-dir-and-file &optional ignore-save )
+(defun grail-cleanup-download (dl-dir-and-file &optional ignore-save)
   "grail-cleanup-download
 
    delete the directory and the downloaded files.
@@ -51,13 +51,13 @@
       (when (not ignore-save)
         (delete-file (cdr dl-dir-and-file)))
       ;; otherwise it is a temp dir so nuke it
-      (grail-recursive-delete-directory (car dl-dir-and-file))) ))
+      (grail-recursive-delete-directory (car dl-dir-and-file)))))
 
 ;;----------------------------------------------------------------------
 ;; async chain.
 ;;----------------------------------------------------------------------
 
-(defun grail-buffer-exists-p ( buffer-name )
+(defun grail-buffer-exists-p (buffer-name)
   (if (not (eq nil (get-buffer buffer-name)))
     t
     nil))
@@ -65,7 +65,7 @@
 (defun get-time-in-seconds ()
   (truncate (time-to-seconds (current-time))))
 
-(defun grail-process-async-wait ( proc-buffer-name )
+(defun grail-process-async-wait (proc-buffer-name)
   (let
     ((timeout 30)
      (last-size (buffer-size (get-buffer proc-buffer-name)))
@@ -83,7 +83,7 @@
             (setq last-size check-size)
             (setq last-time (get-time-in-seconds)))
           (when (>  (- (get-time-in-seconds) last-time) timeout)
-            (throw 'timeout nil)) )))
+            (throw 'timeout nil)))))
     t)))
 
 
@@ -91,7 +91,7 @@
 ;; grail-run-and-wait
 ;;----------------------------------------------------------------------
 
-(defun grail-run-and-wait ( base-name fn )
+(defun grail-run-and-wait (base-name fn)
   (let*
     ((output-buffer-name   (generate-new-buffer-name base-name))
      (output-buffer-object (pop-to-buffer output-buffer-name nil t))
@@ -99,13 +99,13 @@
 
     (funcall fn output-buffer-object)
 
-    (grail-process-async-wait output-buffer-name) ))
+    (grail-process-async-wait output-buffer-name)))
 
 ;;----------------------------------------------------------------------
 ;; installation library
 ;;----------------------------------------------------------------------
 
-(defun grail-wget-url-async ( url path output-buffer )
+(defun grail-wget-url-async (url path output-buffer)
   "grail-wget-url-async URL PATH OUTPUT-BUFFER
 
    retrieve the URL to PATH, with OUTPUT-BUFFER as the output
@@ -120,7 +120,7 @@
     (error
       (progn
         (message "grail-wget-url failed %s" (format-signal-trap trapped-error))
-        nil)) ))
+        nil))))
 
 
 ;;
@@ -130,15 +130,15 @@
 (defvar grail-untar-strip-command nil)
 
 (defun grail-untar-strip-by-el ()
-  (setq grail-untar-strip-command (concat "--wildcards" " " (shell-quote-argument "*.el"))) )
+  (setq grail-untar-strip-command (concat "--wildcards" " " (shell-quote-argument "*.el"))))
 
-(defun grail-untar-strip-by-depth ( levels )
+(defun grail-untar-strip-by-depth (levels)
   (setq grail-untar-strip-command
     (if (> levels 0)
       (concat "--strip-components" " " (number-to-string levels))
       " ")))
 
-(defun grail-untar-async ( path target-dir compression output-buffer )
+(defun grail-untar-async (path target-dir compression output-buffer)
   "grail-untar-async PATH DIR COMPRESSION OUTPUT-BUFFER
 
    untar PATH in DIR with output going to OUTPUT-BUFFER.
@@ -160,9 +160,9 @@
     (error
       (progn
         (message "grail-untar-async failed %s" (format-signal-trap trapped-error))
-        nil)) ))
+        nil))))
 
-(defun grail-untar-local-archive ( path compression tar-buffer )
+(defun grail-untar-local-archive (path compression tar-buffer)
   "grail-untar-local-archive PATH COMPRESSION
 
    extract the local archive PATH in directory name with COMPRESSION.
@@ -181,7 +181,7 @@
         (message "archive program did not start for %s!" archive-path))
 
       ;; FIXME: how do we clean up the target directory ?
-      (lambda ( exit-status )
+      (lambda (exit-status)
         (message "extracting %s failed! status %s " archive-path exit-status))
 
       ;; what to do when it finishes.
@@ -189,9 +189,9 @@
         (message "extracting %s has completed." archive-path))
 
       ;; no chaining
-      nil) ))
+      nil)))
 
-(defun grail-untar-remote-archive ( name url compression tar-buffer)
+(defun grail-untar-remote-archive (name url compression tar-buffer)
   "grail-untar-remote-archive NAME URL COMPRESSION
 
    Download a tarball from a remote url and install it. It is currently
@@ -234,7 +234,7 @@
               (grail-cleanup-download dl-dir-and-file t))
 
             ;; the downloader fail cleanup function
-            (lambda ( exit-status )
+            (lambda (exit-status)
               (grail-cleanup-download dl-dir-and-file t)
               (message "download of %s failed! Install aborted, and downloads deleted." (cdr dl-dir-and-file)))
 
@@ -259,7 +259,7 @@ loads.\n")
                   (grail-cleanup-download dl-dir-and-file t))
 
                 ;; the tar fail cleanup function
-                (lambda ( exit-status )
+                (lambda (exit-status)
                   (insert (format "could not install files in %s from downloaded archive." grail-dist-elisp))
                   (grail-cleanup-download dl-dir-and-file t))
 
@@ -271,9 +271,9 @@ loads.\n")
                   t)
 
                 ;; terminate the chain.
-                nil))) )
+                nil))))
         ;; return nil if an abort is not thrown.
-        nil)) ))
+        nil))))
 
 ;;----------------------------------------------------------------------
 ;; tar installer
@@ -282,27 +282,27 @@ loads.\n")
 
 (defvar grail-tar-buffer "*grail tar*")
 
-(defun grail-tar-local-installer ( name url compression )
+(defun grail-tar-local-installer (name url compression)
   (let
     ((name-arg        name)
      (url-arg         url)
      (compression-arg compression))
 
     (grail-run-and-wait grail-tar-buffer
-      (lambda ( run-buffer )
-        (grail-untar-remote-archive name-arg url-arg compression run-buffer))) ))
+      (lambda (run-buffer)
+        (grail-untar-remote-archive name-arg url-arg compression run-buffer)))))
 
-(defun grail-tar-remote-installer ( name url compression )
+(defun grail-tar-remote-installer (name url compression)
   (let
     ((name-arg        name)
      (url-arg         url)
      (compression-arg compression))
 
     (grail-run-and-wait grail-tar-buffer
-      (lambda ( run-buffer )
-        (grail-untar-remote-archive name-arg url-arg compression run-buffer))) ))
+      (lambda (run-buffer)
+        (grail-untar-remote-archive name-arg url-arg compression run-buffer)))))
 
-(defun grail-tar-builder ( url target compression )
+(defun grail-tar-builder (url target compression)
   ;; When installing a local archive only the path and the compression
   ;; need be known, as the target directory and the like cannot be
   ;; ascertained without inspecting the archive.

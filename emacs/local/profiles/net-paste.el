@@ -25,7 +25,7 @@
                  (message "I sent: %S" data)))
     :error (cl-function
              (lambda (&key status-code &allow-other-keys)
-               (error "HTTP Error: %s" status-code)))) )
+               (error "HTTP Error: %s" status-code)))))
 
 ;;
 ;; net-paste interface
@@ -33,7 +33,7 @@
 
 (defun npaste-default-title ()
   (concat npaste-default-name "/"
-          (format-time-string "%a(%H:%M:%S)" (current-time))) )
+          (format-time-string "%a(%H:%M:%S)" (current-time))))
 
 (defun npaste-title ()
   (let
@@ -41,7 +41,7 @@
 
     (if (< (length paste-title) 1)
       (npaste-default-title)
-      (concat (npaste-default-title) "-" paste-title)) ))
+      (concat (npaste-default-title) "-" paste-title))))
 
 (defun paste-region ()
   (interactive)
