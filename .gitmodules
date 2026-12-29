@@ -376,11 +376,6 @@
 	branch = main
 	ignore = dirty
 
-[submodule "emacs/dist/acp"]
-	path = emacs/dist/git/acp
-	url = https://github.com/xenodium/acp.el.git
-	branch = main
-
 [submodule "emacs/dist/git/shell-maker"]
 	path = emacs/dist/git/shell-maker
 	url = https://github.com/xenodium/shell-maker.git
