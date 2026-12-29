@@ -382,3 +382,9 @@
 	branch = main
 	ignore = dirty
 
+[submodule "emacs/dist/git/acp"]
+	path = emacs/dist/git/acp
+	url = https://github.com/xenodium/acp.el.git
+	branch = main
+  ignore = dirty
+  
