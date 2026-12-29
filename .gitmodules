@@ -388,3 +388,12 @@
 	branch = main
   ignore = dirty
   
+[submodule "emacs/dist/git/projectile"]
+	path = emacs/dist/git/projectile
+	url = https://github.com/bbatsov/projectile.git
+	branch = master
+
+[submodule "emacs/dist/git/helm-projectile"]
+	path = emacs/dist/git/helm-projectile
+	url = https://github.com/bbatsov/helm-projectile.git
+	branch = master
