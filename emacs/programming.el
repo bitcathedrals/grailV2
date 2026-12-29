@@ -29,6 +29,9 @@
 
 (require 'eglot)
 
+(add-hook 'after-save-hook
+          #'executable-make-buffer-file-executable-if-script-p)
+
 (grail-ignore
     "programming.el"
     "loading lsp support"
