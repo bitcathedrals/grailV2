@@ -6,3 +6,5 @@
                   (auth-source-pick-first-password
                    :host "https://anthropic.com"
                    :user "apikey"))))
+
+(setq agent-shell-anthropic-default-model-id "haiku") ;
