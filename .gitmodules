@@ -392,8 +392,32 @@
 	path = emacs/dist/git/projectile
 	url = https://github.com/bbatsov/projectile.git
 	branch = master
+  ignore = dirty
 
 [submodule "emacs/dist/git/helm-projectile"]
 	path = emacs/dist/git/helm-projectile
 	url = https://github.com/bbatsov/helm-projectile.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/rg"]
+	path = emacs/dist/git/rg
+	url = https://github.com/dajva/rg.el.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/wgrep"]
+	path = emacs/dist/git/wgrep
+	url = https://github.com/mhayashi1120/Emacs-wgrep.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/helm-projectile-rg"]
+	path = emacs/dist/git/helm-projectile-rg
+	url = https://github.com/bbatsov/helm-projectile.git
+	branch = master
+  ignore = dirty
+[submodule "emacs/dist/git/helm-rg"]
+	path = emacs/dist/git/helm-rg
+	url = https://github.com/cosmicexplorer/helm-rg.git
 	branch = master

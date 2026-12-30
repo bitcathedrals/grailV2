@@ -1,13 +1,12 @@
 (require 'custom-key)
 (require 'visual-regexp-steroids)
 
+(require 'rg)
+(require 'helm-rg)
+
 (custom-key-group "search" "s" t
-  ("g" . grep)
-  ("r" . rgrep)
-  ("o" . occur)
-  ("f" . vr/isearch-forward)
-  ("b" . vr/isearch-backward)
-  ("t" . vr/query-replace))
+  ("s" . helm-rg)
+  ("r" . vr/query-replace))
 
 ;; we only have python3 so make visual-regex-steroids use that instead
 ;; of python
