@@ -20,3 +20,6 @@ Perl runs with -ne, or with -pe given a prefix argument."
           (goto-char (point-min))
           (message "%s [exit %s]" command status))))
     (display-buffer buf)))
+
+(provide 'perl-oneline)
+

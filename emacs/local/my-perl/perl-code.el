@@ -82,3 +82,5 @@ FILES is a shell file expression, such as *.log.  Perl runs in DIR."
                     (display-buffer out))
             (when temp
                 (delete-file temp)))))
+
+(provide 'perl-code)

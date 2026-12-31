@@ -1,98 +1,63 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
-(defun grail-elisp-files-only (path-arg)
-  (directory-files path-arg t ".*\.elc?$"))
+(defun grail-elisp-files-in-path (path-arg)
+    (directory-files path-arg nil "\\.elc?\\'"))
 
-(defun grail-subdirs-only (path-arg &optional test)
-  (let
-    ((dirs '()))
+(defun grail-system-path-p (name)
+    (or (string-prefix-p "." name)
+        (string-equal "." name)
+        (string-equal ".." name)))
 
-    (mapc
-      (lambda (path)
-        (let
-          ((name (file-name-base path)))
+(defun grail-elisp-dir-p (path &optional test)
+    (let ((name (file-name-base path)))
+        (when (and
+             (file-directory-p path)
+             (not (grail-system-path-p name))
+             (if test
+                     (funcall test path)
+                 t)
+             (grail-elisp-files-in-path path))
+            t)))
 
-          (when (and (not (string-equal "." name))
-                     (not (string-equal ".." name))
-                     (file-directory-p path)
-                  (if test (funcall test path) t))
-            (setq dirs (cons path dirs)))))
+;; (grail-elisp-dir-p  "~/.emacs.grail/local/elisp")
 
-      (directory-files path-arg t))
+(defun grail-elisp-subdirs-recurse (path-arg &optional test)
+  (let ((dirs nil))
+    (when (grail-elisp-dir-p path-arg test)
+        (add-to-list 'dirs path-arg)
 
-    dirs))
+        (mapc (lambda (path)
+                  (when (grail-elisp-dir-p path test)
+                      (let ((recurse (grail-elisp-subdirs-recurse path)))
+                          (when recurse
+                              ;; seriously? the order matters
+                             (setq dirs (append dirs recurse))))))
+              (directory-files path-arg t))
+        (mapcar 'expand-file-name dirs))))
 
-(defun grail-dirs-recurse (dir &optional test)
-  (if (and dir (file-directory-p dir))
-      (apply 'append (list dir) (mapcar 'grail-dirs-recurse (grail-subdirs-only dir test)))
-    '()))
+;; has subdirs
+;; (grail-elisp-subdirs-recurse "~/code/grail/emacs/dist/git/helm")
+;; (grail-elisp-subdirs-recurse "~/code/grail/emacs/dist/git/eat")
 
-(defun grail-new-load-path (&rest libraries)
-  (let
-      ((elisp-dirs '())
-       (lib-list  nil)
-       (verified '()))
+;; (grail-elisp-subdirs-recurse "~/.emacs.grail/local/")
 
-    (mapc
-       (lambda (lib-arg)
-         (if (listp lib-arg)
-           (setq lib-list (append lib-arg lib-list))
-           (setq lib-list (cons lib-arg lib-list))))
-      libraries)
+;; seriously? trailing slash required?
+(defun grail-elisp-subdirs-fixed (path-arg &optional test)
+    ;; your not going to believe this but the load-path doesnt
+    ;; work unless there is a trailing /
+    (append (mapcar (lambda (path)
+                        (expand-file-name (concat path "/")))
+                    (grail-elisp-subdirs-recurse path-arg test))))
 
-    (mapc
-      (lambda (lib-arg)
-       (when (file-directory-p lib-arg)
-         (setq verified (cons lib-arg verified))))
-      lib-list)
+;; (grail-elisp-subdirs-fixed grail-local-elisp)
 
-    (mapc
-     (lambda (lib-dir)
-       (progn
-         (when (grail-elisp-files-only lib-dir)
-           (setq elisp-dirs (cons lib-dir elisp-dirs)))
+(defun grail-elisp-top-level (path-arg &optional test)
+    (when (file-directory-p path-arg)
+        (flatten-tree (remq nil (mapcar (lambda (x) (grail-elisp-subdirs-fixed x test))
+                                        (directory-files path-arg t))))))
 
-         (let
-           ((sub-dirs (apply 'append
-                        (mapcar
-                          (lambda (nested-dir)
-                            (grail-dirs-recurse nested-dir 'grail-elisp-files-only))
-                          (grail-subdirs-only lib-dir)))))
-           (setq elisp-dirs (append sub-dirs elisp-dirs)))))
-      verified)
-
-    (let
-      ((final-path-list elisp-dirs))
-
-      (when grail-platform-load-path
-        (setq final-path-list (append elisp-dirs grail-platform-load-path)))
-
-      (setq load-path final-path-list))
-
-    verified))
-
-;;
-;; keep a table of all the dirs where we install so we can later
-;; lookup by package a path to get misc data files out and see
-;; if we have installed a package vs. it being built-in to emacs.
-;;
-
-(defvar grail-library-table (make-hash-table :test 'equal))
-
-(defun grail-update-library-dirs (library-list)
-  (mapc
-    (lambda (lib-dir)
-      (unless (gethash (file-name-base lib-dir) grail-library-table)
-        (puthash (file-name-base lib-dir) lib-dir grail-library-table)))
-    library-list))
-
-(defun grail-update-library-files (library-dir)
-  (when (file-directory-p library-dir)
-    (mapc
-     (lambda (elisp-file)
-       (unless (gethash (file-name-sans-extension elisp-file) grail-library-table)
-         (puthash (file-name-sans-extension elisp-file) elisp-file grail-library-table)))
-     (grail-elisp-files-only library-dir))))
+;; (grail-elisp-top-level "~/code/grail/emacs/local/")
+;; (flatten-tree (grail-elisp-top-level grail-local-elisp))
 
 (defun grail-update-load-path ()
   (interactive)
@@ -101,75 +66,28 @@
    update the load path. all of the paths listed are scanned for sub-dirs and
    added. everything is pre-pended to grail-platform-load-path.
   "
-  (let
-    ((libraries
-      (grail-new-load-path
-        ;;
-        ;; my code smells like roses so load first.
-        ;;
-        grail-local-elisp
+  (setq load-path (flatten-tree `(
+                                  ;;
+                                  ;; my elisp
+                                  ;;
+                                  ,(grail-elisp-top-level grail-local-elisp)
 
-        ;;
-        ;; fresh elisp
-        ;;
-        grail-dist-elisp
+                                  ;;
+                                  ;; vendor elisp code
+                                  ;;
+                                  ,(grail-elisp-top-level grail-dist-elisp)
+
+                                  ;;
+                                  ;; vendor git repositories
+                                  ;;
+                                  ,(grail-elisp-top-level grail-dist-git)
+
+                                  ;;
+                                  ;; boot load-path
+                                  ;;
+                                  ,grail-boot-load-path))))
+
+;; (grail-update-load-path)
+;; (mapc 'print load-path)
 
 
-        ;;
-        ;; fresh version control
-        ;;
-        grail-dist-git
-
-        ;;
-        ;; ELPA kinda stale
-        ;;
-        grail-elpa-load-path)))
-
-    (grail-update-library-dirs libraries)
-
-    (grail-update-library-files grail-local-elisp)
-    (grail-update-library-files grail-dist-elisp)))
-
-(defun grail-install-sentinel (package)
-  (gethash package grail-library-table))
-
-;;
-;; ELPA
-;;
-
-(require 'package)
-
-(defun grail-elpa-snoop/advise ()
-  (let
-    ((snooped (car load-path))) ;; elpa always cons's the new path on the front.
-
-    (when snooped
-      (message "grail: snooped load-path update %s from package.el" snooped)
-      (setq grail-elpa-load-path (cons snooped grail-elpa-load-path))
-      (grail-update-load-path))))
-
-(defun load-elpa-when-installed ()
-  "load-elpa-when-installed
-
-   If the ELPA package management system http://tromey.com/elpa/ is installed,
-   configure it for use, assuming a proper install by grail-install-elpa.
-
-   t is returned if succesful, otherwise nil is returned.
-  "
-  (interactive)
-  (if (< emacs-major-version 24)
-    (grail-report-info "grail-load" "cannot load ELPA min Emacs ver. is 24" emacs-major-version)
-    (progn
-      (setq-default package-user-dir (grail-dir-always grail-dist-elpa))
-
-      ;; ELPA is loaded so do the ugly parts and hook into package.el's guts
-      ;; to pick up it's modifications to load-path
-
-      (advice-add 'package-activate-1 :after #'grail-elpa-snoop/advise))))
-
-(grail-fail
- "grail-load ELPA"
- "running package initialize to trigger a ELPA package load"
-  (load-elpa-when-installed))
-
-(provide 'grail-load)

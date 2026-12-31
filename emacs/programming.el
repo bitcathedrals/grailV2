@@ -1,4 +1,4 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 (defconst my-tab-width 4 "my tab indention")
 
@@ -248,6 +248,5 @@
 ;; cperl-mode
 ;;
 
-(add-to-list 'major-mode-remap-alist '(perl-mode . cperl-mode))
-(add-to-list 'auto-mode-alist '("\\.pl\\'" . cperl-mode))
+(require 'my-perl)
 
