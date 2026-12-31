@@ -20,7 +20,7 @@ case $1 in
              libncurses5-dev libncursesw5-dev xz-utils \
              libffi-dev liblzma-dev libtree-sitter-dev \
              libgnutls28-dev autoconf texinfo \
-             libgtk-3-dev libtiff-dev libjpeg-dev gcc
+             libgtk-3-dev libtiff-dev libjpeg-dev gcc ripgrep
         doas apt install -y "libgccjit-$(gcc -dumpversion | cut -d. -f1)-dev"
         ;;
     "ubuntu-git")
@@ -97,7 +97,7 @@ case $1 in
         ;;
     "macos-deps")
         eval "$(/opt/emacs/bin/brew shellenv)" && \
-            arch -arm64 brew install autoconf automake texinfo nettle rust pkg-config libpng tree-sitter little-cms2 ctags libgccjit gnutls gcc libgccjit
+            arch -arm64 brew install autoconf automake texinfo nettle rust pkg-config libpng tree-sitter little-cms2 ctags libgccjit gnutls gcc libgccjit ripgrep
         ;;
     "macos-update")
         eval "$(/opt/emacs/bin/brew shellenv)" && arch -arm64 brew update && brew upgrade
