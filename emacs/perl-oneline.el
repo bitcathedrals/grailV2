@@ -1,4 +1,4 @@
-(defun perl/run-in-buffer (expr files &optional print-lines)
+(defun perl/one-liner (expr files &optional print-lines)
   "Run perl EXPR over FILES and put the output in the *perl* buffer.
 FILES is passed to the shell unquoted, so globs like *.log work.
 Perl runs with -ne, or with -pe given a prefix argument."
@@ -20,4 +20,3 @@ Perl runs with -ne, or with -pe given a prefix argument."
           (goto-char (point-min))
           (message "%s [exit %s]" command status))))
     (display-buffer buf)))
-
