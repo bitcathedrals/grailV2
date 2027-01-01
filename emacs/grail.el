@@ -248,14 +248,10 @@
          "grail-load-elisp"
          "loading file"
          t
-         (grail-report-info "grail-load-elisp" "loading path:" path)
          (when (load (expand-file-name path))
              (setq success t))
-         (grail-report-info "grail-load-elisp" "load good:" path))))
-
-
-;; (grail-report-info "grail-load-elisp" "loading path:" "foo.el")
-;; (grail-load-elisp "~/code/grail/emacs/local/my-elisp/my-elisp.el")
+         (grail-report-info "grail-load-elisp" "load good:" path)
+         success)))
 
 ;;
 ;; config files
@@ -499,7 +495,8 @@
                (grail-ignore
                 "user elisp loading"
                 "User Configuration"
-                (grail-report-info "user elisp loading" (format "loading user configuration %s" config-file))
+                (grail-report-info "Loading User Config"
+                                   (format "loading user configuration \"%s\"" (file-name-base config-file)))
                 (grail-load-elisp config-file))))
        config-files)))
 
