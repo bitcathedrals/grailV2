@@ -1,0 +1,1 @@
+{"permissions":{"deny":["Read(./emacs/dist/**)","Read(./acp/**)","Read(./archive/**)","Read(./node-modules/**)","Read(./desktop/**)","Read(./docs/**)","Read(./fonts/**)","Read(./misc/**)","Read(./tests/**)"]}}
