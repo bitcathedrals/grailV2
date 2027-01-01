@@ -81,11 +81,13 @@
 	url = https://gitlab.com/emacs-geiser/chicken.git
 	branch = master
 	ignore = dirty
+
 [submodule "emacs/dist/git/htmlize"]
 	path = emacs/dist/git/htmlize
 	url = https://github.com/hniksic/emacs-htmlize.git
 	branch = master
         ignore = dirty
+
 [submodule "emacs/dist/git/visual-regex"]
 	path = emacs/dist/git/visual-regex
 	url = https://github.com/benma/visual-regexp.el.git
@@ -179,19 +181,20 @@
 	path = emacs/dist/git/docker
 	url = https://github.com/Silex/docker.el.git
 	branch = main
-  ignore = dirty
+	ignore = dirty
 
 [submodule "emacs/dist/git/tablist"]
 	path = emacs/dist/git/tablist
 	url = https://github.com/politza/tablist.git
 	branch = master
-  ignore = dirty
+	ignore = dirty
 
 [submodule "emacs/dist/git/aio"]
 	path = emacs/dist/git/aio
 	url = https://github.com/politza/tablist.git
 	branch = master
-  ignore = dirty
+	ignore = dirty
+
 [submodule "emacs/dist/git/puni"]
 	path = emacs/dist/git/puni
 	url = https://github.com/AmaiKinono/puni.git
@@ -268,10 +271,12 @@
 	url = https://github.com/tree-sitter/tree-sitter-java.git
 	branch = master
 	ignore = dirty
+
 [submodule "emacs/dist/tree-sitter/bash"]
 	path = emacs/dist/tree-sitter/bash
 	url = https://github.com/tree-sitter/tree-sitter-bash.git
 	branch = master
+
 [submodule "emacs/dist/git/casual"]
 	path = emacs/dist/git/casual
 	url = https://github.com/kickingvegas/casual-calc.git
@@ -280,6 +285,7 @@
 	path = emacs/dist/git/casual-lib
 	url = https://github.com/kickingvegas/casual-lib.git
 	branch = main
+
 [submodule "emacs/dist/git/llama"]
 	path = emacs/dist/git/llama
 	url = https://github.com/tarsius/llama.git
@@ -353,13 +359,65 @@
 	branch = main
 
 [submodule "emacs/dist/git/pyvenv"]
-  path = emacs/dist/git/pyvenv
-  url = https://github.com/jorgenschaefer/pyvenv.git
-  ignore = dirty
-  branch = master
+	path = emacs/dist/git/pyvenv
+	url = https://github.com/jorgenschaefer/pyvenv.git
+	ignore = dirty
+	branch = master
 
 [submodule "emacs/dist/git/eat"]
 	path = emacs/dist/git/eat
 	url = https://github.com/kephale/emacs-eat.git
 	branch = master
-  ignore=dirty
+	ignore=dirty
+
+[submodule "emacs/dist/git/agent-shell"]
+	path = emacs/dist/git/agent-shell
+	url = https://github.com/xenodium/agent-shell.git
+	branch = main
+	ignore = dirty
+
+[submodule "emacs/dist/git/shell-maker"]
+	path = emacs/dist/git/shell-maker
+	url = https://github.com/xenodium/shell-maker.git
+	branch = main
+	ignore = dirty
+
+[submodule "emacs/dist/git/acp"]
+	path = emacs/dist/git/acp
+	url = https://github.com/xenodium/acp.el.git
+	branch = main
+  ignore = dirty
+  
+[submodule "emacs/dist/git/projectile"]
+	path = emacs/dist/git/projectile
+	url = https://github.com/bbatsov/projectile.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/helm-projectile"]
+	path = emacs/dist/git/helm-projectile
+	url = https://github.com/bbatsov/helm-projectile.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/rg"]
+	path = emacs/dist/git/rg
+	url = https://github.com/dajva/rg.el.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/wgrep"]
+	path = emacs/dist/git/wgrep
+	url = https://github.com/mhayashi1120/Emacs-wgrep.git
+	branch = master
+  ignore = dirty
+
+[submodule "emacs/dist/git/helm-projectile-rg"]
+	path = emacs/dist/git/helm-projectile-rg
+	url = https://github.com/bbatsov/helm-projectile.git
+	branch = master
+  ignore = dirty
+[submodule "emacs/dist/git/helm-rg"]
+	path = emacs/dist/git/helm-rg
+	url = https://github.com/cosmicexplorer/helm-rg.git
+	branch = master

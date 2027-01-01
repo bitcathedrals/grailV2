@@ -1,4 +1,4 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 (defconst my-tab-width 4 "my tab indention")
 
@@ -28,6 +28,9 @@
         (treesit-language-available-p lang)))
 
 (require 'eglot)
+
+(add-hook 'after-save-hook
+          #'executable-make-buffer-file-executable-if-script-p)
 
 (grail-ignore
     "programming.el"
@@ -245,6 +248,5 @@
 ;; cperl-mode
 ;;
 
-(add-to-list 'major-mode-remap-alist '(perl-mode . cperl-mode))
-(add-to-list 'auto-mode-alist '("\\.pl\\'" . cperl-mode))
+(require 'my-perl)
 

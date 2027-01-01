@@ -1,4 +1,4 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 ;; Grail loads an Emacs configuration in a robust, modular, and mode
 ;; aware manner.
@@ -6,8 +6,8 @@
 ;; The user has the opportunity to split their emacs configuration
 ;; into seperate files making it much easier to maintain. If the elisp
 ;; is sorted into the files treated as special, where grail loads them
-;; directly by name, then the configuration will work properly when
-;; emacs in started in different modes:
+;; directly by name, then the user configuration, it will work
+;; properly when emacs in started in different modes:
 
 ;; * tty           - a console frame
 ;; * gui           - a graphical frame
@@ -32,7 +32,6 @@
 
 ;; grail provides a sophisticated loader for loading custom code and
 ;; third party packages.
-
 
 (require 'server)
 
@@ -84,13 +83,12 @@
     (grail-report "Error/ignored" component message info))
 
 (defun grail-report-info (component &rest info)
-    (message "Grail Info (%s) %s" component (string-join (mapcar
-                                                          (lambda (data)
-                                                              (if (stringp data)
-                                                                      data
-                                                                  (pp-to-string data)))
-                                                          info)
-                                                         " > ")))
+    (message "Grail Info (%s) ->%s" component (string-join (mapcar
+                                                            (lambda (data)
+                                                                (concat " " (if (stringp data)
+                                                                                    data
+                                                                                (pp-to-string data))))
+                                                            info))))
 
 (defun grail-report-quiet (type component message &optional info)
     (message "Grail %s! (%s) while \"%s\": %s"
@@ -166,13 +164,13 @@
 
          ('grail-fail
           (progn
-              (grail-report-fail ,where ,what (list "attempting to recover" trap-error))
+              (grail-report-fail ,where ,what (list "attempting to recover from:" trap-error))
 
               (unless ,recover
                   (grail-signal-abort ,where ,what trap-error))))
          ('error
           (progn
-              (grail-report-fail ,where ,what (list "attempting to recover" trap-error))
+              (grail-report-fail ,where ,what (list "attempting to recover from:" trap-error))
 
               (unless ,recover
                   (grail-signal-abort ,where ,what trap-error))))))
@@ -236,22 +234,6 @@
             (make-directory path t)
             (expand-file-name path))))
 
-(defun grail-elisp-path (path)
-    (when path
-        (catch 'found-path
-            (mapc
-             (lambda (p)
-                 (let
-                         ((full-path (concat path p)))
-
-                     (if (file-readable-p full-path)
-                             (throw 'found-path full-path))))
-             '("" ".elc" ".el"))
-            nil)))
-
-(defun grail-user-path (path)
-    (grail-elisp-path (concat grail-elisp-root "/" path)))
-
 ;;
 ;; elisp loading
 ;;
@@ -259,44 +241,59 @@
 (defun grail-load-elisp (path)
     "grail-load-elisp PATH
 
-   load a required file. If the file is not found or a loading error occurs
-   a grail-fail signal is raised.
+     load a elisp file at path.
   "
-
-    (let
-            ((full-path (grail-elisp-path path)))
-
-        (unless full-path
-            (grail-signal-fail "grail-load-elisp" (format "file \"%s\" not found" path)))
-
-        (grail-fail
+    (let ((success nil))
+        (grail-recover
          "grail-load-elisp"
-         (format "loading a required elisp file: %s @ %s" path full-path)
+         "loading file"
+         t
+         (grail-report-info "grail-load-elisp" "loading path:" path)
+         (when (load (expand-file-name path))
+             (setq success t))
+         (grail-report-info "grail-load-elisp" "load good:" path))))
 
-         (load (expand-file-name full-path))
 
-         (grail-report-info "grail-load-elisp" "loaded path: " full-path))))
+;; (grail-report-info "grail-load-elisp" "loading path:" "foo.el")
+;; (grail-load-elisp "~/code/grail/emacs/local/my-elisp/my-elisp.el")
 
-(defun grail-load-user-elisp (path)
-    (grail-load-elisp (grail-user-path path)))
+;;
+;; config files
+;;
 
-(defun grail-try-elisp (path)
-    "grail-try-elisp PATH
+(defun grail-try-config-elisp (name)
+    "grail-try-config-elisp NAME
 
-   load a elisp file PATH if it exists otherwise ignore a non-existent file.
+     try to load a optional elisp file.
   "
-    (let
-            ((full-path (grail-elisp-path path)))
+    (grail-ignore
+     "grail-try-config-elisp"
+     "loading a optional elisp file."
+     (grail-load-elisp (concat grail-elisp-root "/" name))))
 
-        (when full-path
+
+(defun grail-skip-config-elisp (name)
+    "grail-skip-config-elisp NAME
+
+     try to load a optional elisp file.
+  "
+    (let ((path (concat grail-elisp-root "/" name)))
+        (when (file-exists-p path)
+
+            (grail-report-info "grail-skip-config-elisp" "loading an skipable elisp config" name)
+
             (grail-ignore
-             "grail-try-elisp"
-             (format "loading an optional elisp file: %s @ %s" path full-path)
+             "grail-skip-config-elisp"
+             "loading a skipable elisp file."
+             (grail-load-elisp path)))))
 
-             (load (expand-file-name full-path))
-             (grail-report-info "grail-try-elisp" "loaded path: " full-path)))))
+(defun grail-elisp-in-directory (path)
+    (mapcar (lambda (x) (concat path "/" x)) (directory-files path nil "\\.elc?\\'")))
 
-;; this has to be early.
+;;
+;; MacOS requires this hack to load native. It assumes the gcc compiler.
+;;
+
 (grail-ignore
 "Grail Core MacOS"
 "configuring LIBRARY_PATH"
@@ -314,10 +311,6 @@
                                    (getenv "LIBRARY_PATH")))
                    ":"))))))))
 
-
-(defun grail-try-user-elisp (path)
-    (grail-try-elisp (grail-user-path path)))
-
 ;;
 ;; Loading Entry Point
 ;;
@@ -331,10 +324,10 @@
   "Finding elisp-root"
 
   ;;
-  ;; establish the root of the USER_ELISP configuration tree.
+  ;; boot
   ;;
 
-  (defvar grail-elisp-root (concat (getenv "HOME") "/.emacs.grail/")
+  (defconst grail-elisp-root (concat (getenv "HOME") "/.emacs.grail/")
       "The root of the user's elisp tree")
 
   (grail-report-info "grail" "checking elisp-root" grail-elisp-root)
@@ -343,65 +336,42 @@
   (unless (grail-dir-if-ok grail-elisp-root)
       (grail-signal-fail "grail" "checking directory accessibility" "cannot read directory")))
 
- (defconst grail-local-dir
-     (concat grail-elisp-root "local/")
-     "The directory containing the user\'s local modifications to emacs
-     and elisp.
-
-     grail-local-emacs and grail-local-elisp are the preferred
-     variables for accessing user specific elisp paths.")
-
- (defconst grail-local-profiles (concat grail-local-dir "profiles/")
-     "The directory containing Grail profiles modules.")
-
- (defconst grail-local-emacs
-     (concat grail-local-dir "/emacs/")
-     "The directory containing Emacs packages that over-ride the packages
-     distributed with Emacs.")
+ (defconst grail-boot-load-path load-path
+     "The load-path as constructed by emacs before grail initialization")
+ ;;
+ ;; local elisp
+ ;;
 
  (defconst grail-local-elisp
-     (concat grail-local-dir "/elisp/")
-     "The directory containing Emacs libraries created and maintained by the
-     user.")
+     (concat grail-elisp-root "/local/")
+     "The directory containing elisp that is not purely configuration")
+
+ (defconst grail-local-profiles (concat grail-elisp-root "/profiles/")
+     "The directory containing Grail profiles modules.")
 
  (defconst grail-local-templates
-     (concat grail-local-dir "/templates/")
+     (concat grail-elisp-root "/templates/")
      "local templates maintained by the user.")
+
+ ;;
+ ;; dist elisp
+ ;;
 
  (defconst grail-dist-dir
      (concat grail-elisp-root "/dist/")
      "The directory for managing distributed packages")
 
- (defconst grail-dist-elpa
-     (concat grail-dist-dir "elpa/")
-     "ELPA managed third party elisp.")
-
- (defconst grail-dist-archive
-     (concat grail-dist-dir "/archive/")
-     "The directory for managing distributed packages")
-
- (defconst grail-dist-templates
-     (concat grail-dist-dir "/templates/")
-     "the directory containing third party docs")
-
- (defconst grail-elisp-dir "elisp/")
  (defconst grail-dist-elisp
-     (concat grail-dist-dir "/" grail-elisp-dir)
+     (concat grail-dist-dir "/elisp/")
      "The directory containing third-party elisp extensions of Emacs.")
 
- (defconst grail-git-dir "git/")
  (defconst grail-dist-git
-     (concat grail-dist-dir "/" grail-git-dir)
+     (concat grail-dist-dir "/git/")
      "git version control managed third party elisp")
 
- (defvar grail-elpa-load-path nil
-     "The load-path extensions made by ELPA package activation")
-
- (defvar grail-boot-load-path load-path
-     "The load-path as constructed by emacs before grail initialization")
-
- (defvar grail-platform-load-path load-path
-     "The load-path after the platform files have been loaded.")
+ ;;
+ ;; state
+ ;;
 
  (defconst grail-state-path (concat (getenv "HOME") "/.emacs.d/")
      "The grail session state & persistent data directory which defaults to .emacs.d")
@@ -409,9 +379,6 @@
  (defconst grail-settings-file
      (concat grail-state-path "/" "customize-settings.el")
      "The file where Emacs writes settings and customize data")
-
- (defconst grail-interpreters-path (concat grail-elisp-root "/interpreters/")
-     "the path to the grail interpreters directory for interpreter files.")
 
  (defconst grail-server-state (concat grail-state-path "/server/")
      "the path to the grail interpreters directory for interpreter files.")
@@ -422,16 +389,15 @@
  (defvar grail-config-load-ordered nil
      "a list of user-elisp files to load in order")
 
- ;;----------------------------------------------------------------------
+ ;;
  ;; load grail-load
  ;;
- ;; load grail-load so it's routines can be used from here down.
- ;;----------------------------------------------------------------------
+
  (grail-fail
   "grail elisp-root"
   "loading grail loader"
 
-  (grail-load-user-elisp "grail-load")
+  (grail-try-config-elisp "grail-load.el")
   (grail-report-info "grail" "loader loaded" "grail-load"))
 
  (grail-ignore
@@ -441,51 +407,36 @@
   ;; make sure there is a directory for session state and persistent data
   (grail-dir-always grail-state-path))
 
-
- ;;
- ;; ELPA and record the platform load-path before
- ;; the first update-load-path
- ;;
-
- (grail-ignore
-  "load standard elisp"
-  "loading ELPA packages"
-
-  (setq grail-platform-load-path load-path)
-  (load-elpa-when-installed))
-
- ;;
- ;; first update of load-path so my library functions
- ;; are available
- ;;
-
- (grail-fail
-  "update load-path"
-  "grail update-load-path first time"
-
-  (grail-update-load-path))
-
  ;;
  ;; load grail-profile so it's functions are available
  ;; for adding profiles
  ;;
 
- (grail-fail
+ (grail-ignore
   "grail profile load"
   "loading grail profile"
 
-  (grail-load-user-elisp "grail-profile")
-  (grail-report-info "grail" "profile loaded" "grail-profile"))
+  (grail-try-config-elisp "grail-profile")
+  (grail-report-info "grail" "profile modoule loaded" "grail-profile"))
 
  ;;
  ;; make elisp available early
  ;;
 
  (grail-ignore
-  "Load Terminal Display"
-  "Configure the display for Terminals"
+  "load elisp"
+  "load elisp file in grail for use early"
 
-  (grail-try-user-elisp "elisp"))
+  (grail-try-config-elisp "elisp"))
+
+ ;;
+ ;; generate load-path
+ ;;
+
+ (grail-fail "update load path"
+  "grail update load path for platform"
+
+  (grail-update-load-path))
 
  ;;
  ;; Host specific adaptation
@@ -502,70 +453,69 @@
   "load system elisp"
   "Loading the OS specific elisp."
 
-  (grail-try-user-elisp
-   (cond
-    ((string-equal "gnu/linux"      system-type)  "systems/linux")
-    ((string-equal "darwin"         system-type)  "systems/macos")
-    ((string-equal "berkeley-unix"  system-type)  "systems/BSD")
-    ((string-equal "gnu/windows-nt" system-type)  "systems/windows")))
+  (grail-try-config-elisp
+   (concat (cond
+            ((string-equal "gnu/linux"      system-type)  "systems/linux")
+            ((string-equal "darwin"         system-type)  "systems/macos")
+            ((string-equal "berkeley-unix"  system-type)  "systems/BSD")
+            ((string-equal "gnu/windows-nt" system-type)  "systems/windows"))))
 
   (let*
           ((full-hostname (system-name))
            (host (car (split-string full-hostname "\\."))))
 
-      (grail-try-user-elisp
-       (concat "hosts/" host)))
+      (grail-skip-config-elisp
+       (concat "hosts/" host ".el")))
 
-  (grail-try-user-elisp
-   (concat "users/" (user-login-name))))
+  (grail-skip-config-elisp
+   (concat "users/" (concat (user-login-name) ".el"))))
 
  (defconst grail-config-load-masked '("grail.el"
                                       "grail-load.el"
                                       "grail-profile.el"
-                                      "graphical-display.el"
-                                      "terminal-display.el"
+                                      "graphical-modes.el"
+                                      "grail-graphical.el"
+                                      "terminal.el"
                                       "elisp.el"))
 
  (grail-ignore
   "user-elisp loading"
-
+  "load the ordered emacs config files"
   (mapc
    (lambda (ordered-config)
-       (grail-try-user-elisp ordered-config))
+       (grail-try-config-elisp ordered-config))
    grail-config-load-ordered))
 
  (grail-ignore
   "user-elisp loading"
-  "pre-defined user elisp files"
-
+  "user elisp files in ~/.emacs.grail"
   (let
-          ((config-files (grail-elisp-files-only grail-elisp-root))
+          ((config-files (grail-elisp-in-directory grail-elisp-root))
            (no-load (append grail-config-load-ordered grail-config-load-masked)))
 
       (mapc
        (lambda (config-file)
            (unless (member (file-name-nondirectory config-file) no-load)
                (grail-ignore
+                "user elisp loading"
                 "User Configuration"
-                (format "loading user configuration %s" config-file)
-
-                (grail-try-elisp config-file))))
-
+                (grail-report-info "user elisp loading" (format "loading user configuration %s" config-file))
+                (grail-load-elisp config-file))))
        config-files)))
 
  (grail-ignore
   "Load Terminal Display"
   "Configure the display for Terminals"
 
-  (grail-try-user-elisp "terminal-display"))
+  (grail-try-config-elisp "terminal"))
 
  (grail-ignore
   "Load Graphical Display"
   "Configure the display for Graphical Windows"
 
-  (grail-try-user-elisp "graphical-display")
+  (grail-try-config-elisp "grail-graphical")
 
-  (grail-load-graphical (selected-frame)))
+  (grail-try-config-elisp "graphical-modes"))
 
  (grail-ignore
   "Grail Profiles"
@@ -578,5 +528,4 @@
   "Staring Emacs server"
 
   (unless server-process
-      (server-start)))
-)
+      (server-start))))
