@@ -1,0 +1,7 @@
+#! /usr/bin/env bash
+
+BIN=$(dirname $0)
+GRAIL=$(dirname $BIN)
+
+cd ${GRAIL}/acp && npx claude-agent-acp
+
