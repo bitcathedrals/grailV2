@@ -1,4 +1,5 @@
 #! /usr/bin/env bash
 
-npm install -g @agentclientprotocol/claude-agent-acp
+test -d acp || mkdir acp
+cd acp && npm install @agentclientprotocol/claude-agent-acp
 
