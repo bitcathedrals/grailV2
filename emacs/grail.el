@@ -235,6 +235,18 @@
             (expand-file-name path))))
 
 ;;
+;; profiling
+;;
+
+(defmacro elapsed (&rest body)
+  "Execute BODY and return the elapsed time as a formatted string in seconds."
+  (declare (indent 0))
+  (let ((start (make-symbol "start")))
+    `(let ((,start (current-time)))
+       ,@body
+       (format "%.4fs" (float-time (time-subtract (current-time) ,start))))))
+
+;;
 ;; elisp loading
 ;;
 
@@ -248,10 +260,11 @@
          "grail-load-elisp"
          "loading file"
          t
-         (when (load (expand-file-name path))
-             (setq success t))
-         (grail-report-info "grail-load-elisp" "load good:" path)
-         success)))
+         (let ((time (elapsed
+                         (load (expand-file-name path))
+                         (setq success t))))
+             (grail-report-info "grail-load-elisp" "load good:" path "elapsed:" time)
+             success))))
 
 ;;
 ;; config files

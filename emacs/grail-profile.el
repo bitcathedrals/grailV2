@@ -50,26 +50,21 @@
      (info nil))
 
     (if (gethash path grail-profile/loaded)
-      (push (format "grail: skipping already loaded profile [%s]" profile) info)
-      (condition-case trap
+        (push (format "grail: skipping already loaded profile [%s]" profile) info)
         (progn
-          (push (format "grail: loading [%s] -> %s" profile path) info)
-
-          (load path)
-
-          (push "grail: load [OK]" info)
-          (push profile grail-ok)
-
-          (puthash path t grail-profile/loaded))
-        (error
-          (progn
-            (push (format "grail: [FAIL!] %s [details] %s"
-                    (pp-to-string (car trap))
-                    (pp-to-string (cdr trap)))
-              info)
-            (push profile grail-failed)))))
-
-    (grail-info (reverse info))))
+            (let ((succcess nil)
+                  (time (elapsed
+                            (load (expand-file-name path))
+                            (setq success t))))
+                (grail-report-info "grail-load-profile" "load good:" path "elapsed:" time)
+                (if success
+                    (progn
+                        (push profile grail-ok)
+                        (puthash path t grail-profile/loaded)
+                        t)
+                    (progn
+                        (push profile grail-failed)
+                        nil)))))))
 
 (defun grail-load-all-profiles ()
   "grail-load-requested-profiles
