@@ -1,6 +1,7 @@
 ;; -*-no-byte-compile: t; -*-
 
 (require 'custom-key)
+(require 'user-commands)
 
 ;; get rid of that horrible dinging
 (setq ring-bell-function 'ignore)          ;; not only is this annoying it
@@ -153,4 +154,7 @@
   ("f" . toggle-frame-fullscreen)
   ("x" . delete-window)
   ("p" . put-window-layout)
-  ("g" . get-window-layout))
+  ("g" . get-window-layout)
+  ("r" . region-to-clipboard)
+  ("b" . buffer-to-clipboard))
+

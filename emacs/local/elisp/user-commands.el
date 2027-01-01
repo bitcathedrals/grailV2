@@ -41,7 +41,7 @@
   "copy the entire buffer to the clipboard"
   (interactive)
   (mark-whole-buffer)
-  (copy-region-to-clipboard))
+  (region-to-clipboard))
 
 (defun show-call (fn)
   "show-call
@@ -73,7 +73,7 @@
 
       (copy-region-as-kill start end))))
 
-(defun copy-region-to-clipboard ()
+(defun region-to-clipboard ()
   "copy the region to the clipboard"
   (interactive)
   (gui-select-text (filter-buffer-substring (region-beginning) (region-end))))
