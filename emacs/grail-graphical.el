@@ -70,6 +70,9 @@
 
     (setq treesit-font-lock-level 4)
 
+    (set-face-background 'region "RoyalBlue")
+    (set-face-foreground 'region "grey65")
+
     (set-face-background 'erc-notice-face personal-bg-color)
     (set-face-foreground 'erc-notice-face "grey70")
 

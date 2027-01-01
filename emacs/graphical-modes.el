@@ -1,23 +1,17 @@
 
 (defconst grail-micparen-background "grey20")
 
-(defun display-mic-paren ()
-    (grail-ignore
-        "Load and configure mic-paren"
-        "configure mic-paren which performs background highlighting"
+(with-eval-after-load 'mic-paren
+    (paren-activate)
 
-        (require 'mic-paren)
+    (set-face-background 'paren-face-match grail-micparen-background)
+    (set-face-foreground 'paren-face-match "SandyBrown")
 
-        (paren-activate)
+    (set-face-background 'paren-face-mismatch grail-micparen-background)
+    (set-face-foreground 'paren-face-mismatch "IndianRed")
 
-        (set-face-background 'paren-face-match grail-micparen-background)
-        (set-face-foreground 'paren-face-match "SandyBrown")
-
-        (set-face-background 'paren-face-mismatch grail-micparen-background)
-        (set-face-foreground 'paren-face-mismatch "IndianRed")
-
-        (set-face-background 'paren-face-no-match grail-micparen-background)
-        (set-face-foreground 'paren-face-no-match "IndianRed")))
+    (set-face-background 'paren-face-no-match grail-micparen-background)
+    (set-face-foreground 'paren-face-no-match "IndianRed"))
 
 (defun display-faces-for-cperl ()
     (setq cperl-invalid-face nil)
@@ -105,37 +99,26 @@
         (set-face-background 'ediff-fine-diff-Ancestor diff-merge-bg)
         (set-face-foreground 'ediff-fine-diff-Ancestor diff-merge-fg)))
 
-(defun display-faces-for-magit ()
-    "display-faces-for-magit
+(with-eval-after-load 'magit
+    (set-face-foreground 'git-commit-summary "grey60")
 
-     set the faces colors for magit
-  "
-    (interactive)
+    (set-face-background 'magit-diff-removed-highlight "DarkOrange4")
+    (set-face-foreground 'magit-diff-removed-highlight "grey60")
 
-    (grail-ignore
-        "Load and configure magit"
-        "theme magit"
-        (require 'magit)
+    (set-face-background 'magit-diff-context-highlight "grey20")
+    (set-face-foreground 'magit-diff-context-highlight "grey60")
 
-        (set-face-foreground 'git-commit-summary "grey60")
+    (set-face-background 'magit-diff-added-highlight "DarkOliveGreen")
+    (set-face-foreground 'magit-diff-added-highlight "grey60")
 
-        (set-face-background 'magit-diff-removed-highlight "DarkOrange4")
-        (set-face-foreground 'magit-diff-removed-highlight "grey60")
+    (set-face-background 'magit-diff-removed "DarkOrange4")
+    (set-face-foreground 'magit-diff-removed "grey60")
 
-        (set-face-background 'magit-diff-context-highlight "grey20")
-        (set-face-foreground 'magit-diff-context-highlight "grey60")
+    (set-face-background 'magit-diff-context "grey20")
+    (set-face-foreground 'magit-diff-context "grey60")
 
-        (set-face-background 'magit-diff-added-highlight "DarkOliveGreen")
-        (set-face-foreground 'magit-diff-added-highlight "grey60")
-
-        (set-face-background 'magit-diff-removed "DarkOrange4")
-        (set-face-foreground 'magit-diff-removed "grey60")
-
-        (set-face-background 'magit-diff-context "grey20")
-        (set-face-foreground 'magit-diff-context "grey60")
-
-        (set-face-background 'magit-diff-added "DarkOliveGreen")
-        (set-face-foreground 'magit-diff-added "grey60")))
+    (set-face-background 'magit-diff-added "DarkOliveGreen")
+    (set-face-foreground 'magit-diff-added "grey60"))
 
 (defun display-faces-for-diff-mode ()
     "display-faces-for-diff-mode
@@ -191,37 +174,30 @@
     (set-face-attribute 'whitespace-trailing nil :underline t)
     (set-face-attribute 'whitespace-trailing nil :inverse-video nil))
 
-(defun display-faces-for-helm ()
-    (interactive)
-    (grail-ignore
-        "Load and configure helm"
-        "theme helm"
+(with-eval-after-load 'helm
+    (set-face-background 'helm-source-header "black")
+    (set-face-foreground 'helm-source-header "DeepSkyBlue4")
 
-        (require 'helm)
+    (set-face-background 'helm-visible-mark "black")
+    (set-face-foreground 'helm-visible-mark "orange1")
 
-        (set-face-background 'helm-source-header "black")
-        (set-face-foreground 'helm-source-header "DeepSkyBlue4")
+    (set-face-background 'helm-header "black")
+    (set-face-foreground 'helm-header "LightSteelBlue")
 
-        (set-face-background 'helm-visible-mark "black")
-        (set-face-foreground 'helm-visible-mark "orange1")
+    (set-face-background 'helm-candidate-number "black")
+    (set-face-foreground 'helm-candidate-number "firebrick1")
 
-        (set-face-background 'helm-header "black")
-        (set-face-foreground 'helm-header "LightSteelBlue")
+    (set-face-background 'helm-selection "grey20")
+    (set-face-foreground 'helm-selection "LightSteelBlue")
 
-        (set-face-background 'helm-candidate-number "black")
-        (set-face-foreground 'helm-candidate-number "firebrick1")
+    (set-face-background 'helm-selection "grey20")
+    (set-face-foreground 'helm-selection "LightSteelBlue")
 
-        (set-face-background 'helm-selection "grey20")
-        (set-face-foreground 'helm-selection "LightSteelBlue")
+    (set-face-background 'helm-ff-directory personal-bg-color)
+    (set-face-foreground 'helm-selection "LightSteelBlue4")
 
-        (set-face-background 'helm-selection "grey20")
-        (set-face-foreground 'helm-selection "LightSteelBlue")
-
-        (set-face-background 'helm-ff-directory personal-bg-color)
-        (set-face-foreground 'helm-selection "LightSteelBlue4")
-
-        (set-face-background 'helm-ff-directory personal-bg-color)
-        (set-face-foreground 'helm-ff-directory "LightSteelBlue4")))
+    (set-face-background 'helm-ff-directory personal-bg-color)
+    (set-face-foreground 'helm-ff-directory "LightSteelBlue4"))
 
 (defun display-faces-for-paren ()
     (interactive)
@@ -258,14 +234,11 @@
     (require 'ediff)
     (display-faces-for-ediff)
 
+    (require 'diff-mode)
     (display-faces-for-diff-mode)
-
-    (display-faces-for-magit)
 
     (require 'whitespace)
     (display-faces-for-whitespace-mode)
-
-    (display-faces-for-helm)
 
     ;; seems to collide with mic-paren
 ;;     (display-faces-for-paren)
@@ -277,9 +250,6 @@
     (display-faces-for-term)
 
     (require 'smerge-mode)
-    (display-faces-for-smerge)
-
-    (set-face-background 'region "RoyalBlue")
-    (set-face-foreground 'region "grey65"))
+    (display-faces-for-smerge))
 
 (grail-reload-graphical-modes)
