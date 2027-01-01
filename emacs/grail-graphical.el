@@ -124,10 +124,22 @@
 
     (setq elisp-fontify-semantically t)
 
+    (set-face-attribute 'elisp-non-local-exit nil
+                        :foreground "grey65"
+                        :weight 'normal
+                        :slant 'normal
+                        :underline nil)
+
+    (set-face-attribute 'elisp-condition nil
+                        :foreground "grey65"
+                        :weight 'normal
+                        :slant 'normal
+                        :underline nil)
+
     (set-face-attribute 'elisp-binding-variable nil
                         :foreground "grey65"
                         :weight 'normal
-                        :slant 'italic
+                        :slant 'normal
                         :underline nil)
 
     (set-face-attribute 'elisp-bound-variable nil
