@@ -12,6 +12,8 @@
 (helm-projectile-on)
 (projectile-mode +1)
 
+(setq projectile-indexing-method 'hybrid)
+
 (custom-key-group "projectile" "p" t
                   ("s" . projectile-switch-project)
                   ("f" . projectile-find-file)
@@ -21,4 +23,10 @@
                   ("r" . projectile-replace)
                   ("e" . wgrep-change-to-wgrep-mode))
 
+(defun proj/list-dirs ()
+    (interactive)
+
+    (with-output-to-temp-buffer "*Projectile Dirs*"
+        (dolist (dir (projectile-current-project-dirs))
+            (princ (concat dir "\n")))))
 
