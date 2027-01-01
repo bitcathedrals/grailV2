@@ -2,16 +2,10 @@
 ;; org mode loading - configuration in profile
 ;;
 
-(require 'org)
+(defun my-org/load ()
+    "my-org/load
 
-(require 'bibtex)
-
-(require 'oc)
-(require 'oc-bibtex)
-
-(require 'org-ref)
-(require 'org-ref-helm)
-
-(use-grail-profiles 0 "org-mode")
-
-
+     Load org mode and customize it.
+    "
+    (interactive)
+    (require 'my-org))

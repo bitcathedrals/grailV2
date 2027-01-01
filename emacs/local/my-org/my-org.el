@@ -2,6 +2,16 @@
 ;; org-mode configuration
 ;;
 
+(require 'org)
+
+(require 'bibtex)
+
+(require 'oc)
+(require 'oc-bibtex)
+
+(require 'org-ref)
+(require 'org-ref-helm)
+
 (require 'ebib)
 
 (bibtex-set-dialect 'biblatex)
@@ -73,7 +83,7 @@
          ("hidelinks" "hyperref" nil)
          ("backend=biber" "biblatex" t)))
 
-(defconst profile/org-latex-dir (concat grail-local-dir "/latex/") "the grail latex directory")
+(defconst profile/org-latex-dir (concat grail-local-elisp "/latex/") "the grail latex directory")
 
 (defun profile/org-load-common (type org)
     (with-temp-buffer
@@ -245,4 +255,4 @@
 (add-hook 'org-mode-hook 'org-indent-mode)
 (setq org-startup-indented t)
 
-(provide 'profile/org-mode)
+(provide 'my-org)
