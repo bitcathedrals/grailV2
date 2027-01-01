@@ -3,6 +3,5 @@
 BIN=$(dirname $0)
 GRAIL=$(dirname $BIN)
 
-echo ${GRAIL}
 cd ${GRAIL}/acp && npx claude-agent-acp
 
