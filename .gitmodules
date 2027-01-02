@@ -417,7 +417,15 @@
 	url = https://github.com/bbatsov/helm-projectile.git
 	branch = master
   ignore = dirty
+
 [submodule "emacs/dist/git/helm-rg"]
 	path = emacs/dist/git/helm-rg
 	url = https://github.com/cosmicexplorer/helm-rg.git
 	branch = master
+
+[submodule "emacs/dist/git/lsp-scheme"]
+	path = emacs/dist/git/lsp-scheme
+	url = https://github.com/emacsmirror/lsp-scheme.git
+	branch = master
+  ignore = dirty
+
