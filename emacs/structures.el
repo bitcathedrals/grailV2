@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'elisp-utilities)
 
 (require 'programming-generic)

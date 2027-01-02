@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'ps-print)
 
 (defun pdf-print-buffer-with-faces (&optional filename)

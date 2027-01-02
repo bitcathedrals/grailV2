@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'custom-key)
 
 (require 'projectile)
