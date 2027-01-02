@@ -45,6 +45,8 @@
 
 (put 'erase-buffer 'disabled nil)             ;; enable erase-buffer, no hand-holding.
 
+(setq compilation-scroll-output t)
+
 (defun reg-insert-buffer ()
   "insert the current buffer into a register"
   (interactive)
