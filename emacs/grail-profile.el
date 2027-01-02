@@ -53,10 +53,17 @@
         (push (format "grail: skipping already loaded profile [%s]" profile) info)
         (progn
             (let ((succcess nil)
-                  (time (elapsed
-                            (ignore-errors (load (expand-file-name path)))
-                            (setq success t))))
+                  (time nil))
+
+                (setq time (elapsed
+                               (grail-ignore
+                                "grail-load-profile"
+                                "loading the profile"
+                                (load (expand-file-name path))
+                                (setq success t))))
+
                 (grail-report-info "grail-load-profile" "load good:" path "elapsed:" time)
+
                 (if success
                     (progn
                         (push profile grail-ok)
