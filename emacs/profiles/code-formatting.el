@@ -1,6 +1,4 @@
-;; -*-no-byte-compile: t; -*-
-
-;; adaptive fill for maintaining indentation inside comments
+;; -*- lexical-binding: t; -*-
 
 ;; orphaned. on emacs orphanage. Going to drop it.
 

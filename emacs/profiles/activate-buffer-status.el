@@ -1,8 +1,7 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 (require 'buffer-status)
 
-(setq after-change-major-mode-hook
-  (append after-change-major-mode-hook '(buffer-display-status)))
+(add-hook 'after-change-major-mode-hook 'buffer-display-status)
 
 (provide 'profile/activate-buffer-status)

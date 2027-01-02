@@ -173,9 +173,10 @@
 
     (when (and
             (not (looking-back "^"))
-            (thing-at-point 'word)
-            (syntax-move/enabled))
-      (syntax-move/forward)
+            (thing-at-point 'word))
+
+        (when (syntax-move/enabled)
+            (syntax-move/forward))
 
       (if (not (equal before (point)))
         t
@@ -198,7 +199,6 @@
   (unless (try-complete-dwim)
     (unless (dwim-tab-hop)
       (funcall dwim-tab-indent))))
-
 
 (defun turn-on-dwim-tab (&optional indent-function)
   (interactive)

@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'puni)
 
 (make-variable-buffer-local 'syntax-move/configured)
@@ -6,6 +8,9 @@
 (make-variable-buffer-local 'sytax-move/up)
 (make-variable-buffer-local 'syntax-move/down)
 (make-variable-buffer-local 'syntax-move/mark)
+
+(defun syntax-move/enabled ()
+    (boundp 'syntax-move/forward))
 
 (defun syntax-mode/bind-for-mode (mode)
     (syntax-move/bind-lang mode)
@@ -38,15 +43,6 @@
                 (call-interactively binding))
             (funcall binding))
         (syntax-move/error-msg  "syntax-move: no binding for - " (symbol-name binding))))
-
-
-(defun syntax-move/enabled ()
-    "syntax-move/enabled
-
-   return non-nil if syntax-move is enabled in the buffer.
-  "
-    (when (boundp 'syntax-move/configured)
-        t))
 
 (defun syntax-move/forward ()
     "syntax-move/forward

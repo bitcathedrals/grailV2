@@ -1,4 +1,6 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
+
+(require 'elisp-utilities)
 
 (require 'custom-key)
 (require 'borg-repl)
@@ -66,6 +68,6 @@
 
     (turn-on-dwim-tab 'lisp-indent-line))
 
-(add-hook 'scheme-mode-hook 'profile/scheme-setup)
+(add-hook 'scheme-mode-hook (ignore-errors-wrapper 'profile/scheme-setup))
 
 (provide 'profile/scheme)

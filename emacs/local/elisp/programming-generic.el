@@ -1,23 +1,20 @@
 ;; -*- lexical-binding: t; -*-
 
 (require 'subr-x)
+(require 'utilities)
 (require 'elisp-utilities)
 
 (require 'hideshow)
 
-(require 'utilities)
+(require 'subr-x)
+
 (require 'buffer-ring)
 (require 'custom-key)
 
 (require 'vcsh)
-
 (require 'eglot)
 
-(when (not (grail-ignore
-               "programming-generic configuration"
-               "loading syntax-move"
-               (require 'syntax-move)))
-    (defun syntax-mode/bind-for-mode (mode)))
+(require 'syntax-move)
 
 ;;
 ;; some generic code editing stuff
@@ -91,9 +88,11 @@
         ("w" . xref-find-definitions-other-window)
         ("p" . xref-go-back)
         ("n" . xref-go-forward)
-        ("g" . search-buffer-functions))
+        ("g" . search-buffer-functions)
+        ("t" . toggle-debug-on-error))
 
-    (syntax-mode/bind-for-mode lang)
+    (when (syntax-move/enabled)
+            (syntax-mode/bind-for-mode lang))
 
     (buffer-ring/add (or mode-name (symbol-name major-mode)))
     (buffer-ring/local-keybindings)
