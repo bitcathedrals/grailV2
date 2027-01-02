@@ -1,11 +1,13 @@
 ;; -*- lexical-binding: t; -*-
 
+(require 'subr-x)
+(require 'elisp-utilities)
+
 (require 'hideshow)
 
+(require 'utilities)
 (require 'buffer-ring)
 (require 'custom-key)
-(require 'utilities)
-(require 'subr-x)
 
 (require 'vcsh)
 

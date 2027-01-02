@@ -1,3 +1,5 @@
+(require 'elisp-utilities)
+
 (require 'dynamic-ring)
 (require 'buffer-status)
 (require 'custom-key)

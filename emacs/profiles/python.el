@@ -1,7 +1,9 @@
 ;; -*-no-byte-compile: t; -*-
 
-(require 'buffer-ring)
 (require 'subr-x)
+(require 'elisp-utilities)
+
+(require 'buffer-ring)
 (require 'vc)
 
 (require 'pyvenv)

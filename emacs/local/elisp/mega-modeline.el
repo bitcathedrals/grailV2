@@ -1,4 +1,5 @@
 (require 'vc-git)
+(require 'elisp-utilities)
 
 (which-function-mode)
 

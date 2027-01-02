@@ -429,16 +429,6 @@
   (grail-report-info "grail" "profile modoule loaded" "grail-profile"))
 
  ;;
- ;; make elisp available early
- ;;
-
- (grail-ignore
-  "load elisp"
-  "load elisp file in grail for use early"
-
-  (grail-try-config-elisp "elisp"))
-
- ;;
  ;; generate load-path
  ;;
 
@@ -484,8 +474,7 @@
                                       "grail-profile.el"
                                       "graphical-modes.el"
                                       "grail-graphical.el"
-                                      "terminal.el"
-                                      "elisp.el"))
+                                      "terminal.el"))
 
  (grail-ignore
   "user-elisp loading"
