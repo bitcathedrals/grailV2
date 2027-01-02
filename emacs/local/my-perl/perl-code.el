@@ -1,22 +1,22 @@
 ;; -*- lexical-binding: t; -*-
 
-(defvar-local my/perl-scratch-files "" "Shell file expression passed to perl.")
-(defvar-local my/perl-scratch-dir nil "Directory perl runs in.")
-(defvar-local my/perl-scratch-output nil "Output buffer for this code buffer.")
+(defvar-local my-perl/perl-scratch-files "" "Shell file expression passed to perl.")
+(defvar-local my-perl/perl-scratch-dir nil "Directory perl runs in.")
+(defvar-local my-perl/perl-scratch-output nil "Output buffer for this code buffer.")
 
 ;; Keep the settings if saving the buffer changes its major mode.
-(dolist (var '(my/perl-scratch-files my/perl-scratch-dir
-                                     my/perl-scratch-output my/perl-scratch-mode))
+(dolist (var '(my-perl/perl-scratch-files my-perl/perl-scratch-dir
+                                          my-perl/perl-scratch-output my-perl/scratch-mode))
     (put var 'permanent-local t))
 
-(define-minor-mode my/perl-scratch-mode
-    "Run the current Perl buffer with \\<my/perl-scratch-mode-map>\\[my/perl-scratch-run]."
+(define-minor-mode my-perl/scratch-mode
+    "Run the current Perl buffer with \\<my-perl/scratch-mode-map>\\[my-perl/perl-scratch-run]."
     :lighter " PlRun"
     :keymap (let ((map (make-sparse-keymap)))
-                (define-key map (kbd "C-c C-c") #'my/perl-scratch-run)
+                (define-key map (kbd "C-c C-c") #'my-perl/run-code)
                 map))
 
-(defun perl/code (files dir)
+(defun my-perl/code (files dir)
     "Open a Perl code window and an output window.
 FILES is a shell file expression, such as *.log.  Perl runs in DIR."
     (interactive
@@ -33,17 +33,17 @@ FILES is a shell file expression, such as *.log.  Perl runs in DIR."
             (setq default-directory dir)
 
             (perl-mode)
-            (my/perl-scratch-mode 1)
+            (my-perl/scratch-mode 1)
 
-            (setq my/perl-scratch-files files
-                  my/perl-scratch-dir dir
-                  my/perl-scratch-output out))
+            (setq my-perl/perl-scratch-files files
+                  my-perl/perl-scratch-dir dir
+                  my-perl/perl-scratch-output out))
 
         (delete-other-windows)
         (switch-to-buffer code)
         (set-window-buffer (split-window-right) out)))
 
-(defun perl/run-code ()
+(defun my-perl/run-code ()
     "Run the code buffer with perl and show the result in its output buffer."
     (interactive)
 
@@ -54,15 +54,15 @@ FILES is a shell file expression, such as *.log.  Perl runs in DIR."
                      (make-temp-file "perl-" nil ".pl")))
            (script (or temp buffer-file-name))
 
-           (dir my/perl-scratch-dir)
+           (dir my-perl/perl-scratch-dir)
 
            (command (format "perl %s %s"
                             (shell-quote-argument script)
-                            my/perl-scratch-files))
+                            my-perl/perl-scratch-files))
 
-           (out (if (buffer-live-p my/perl-scratch-output)
-                        my/perl-scratch-output
-                    (setq my/perl-scratch-output
+           (out (if (buffer-live-p my-perl/perl-scratch-output)
+                        my-perl/perl-scratch-output
+                    (setq my-perl/perl-scratch-output
                           (generate-new-buffer "*perl-output*")))))
         (unwind-protect
                 (progn

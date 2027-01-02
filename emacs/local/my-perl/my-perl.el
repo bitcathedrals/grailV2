@@ -1,6 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
 (require 'perl-code)
+(require 'perl-oneline)
 
 (defconst perl-mode-name "perl-mode")
 
