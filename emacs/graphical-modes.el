@@ -15,13 +15,15 @@
     (set-face-foreground 'paren-face-no-match "IndianRed"))
 
 (defun display-faces-for-cperl ()
+    (interactive)
+
     (setq cperl-invalid-face nil)
 
     (set-face-background 'cperl-array-face personal-bg-color)
-    (set-face-foreground 'cperl-array-face "khaki3")
+    (set-face-foreground 'cperl-array-face "SeaGreen")
 
     (set-face-background 'cperl-hash-face personal-bg-color)
-    (set-face-foreground 'cperl-hash-face "aquamarine3")
+    (set-face-foreground 'cperl-hash-face "SeaGreen")
 
     (set-face-background 'cperl-nonoverridable-face personal-bg-color)
     (set-face-foreground 'cperl-nonoverridable-face "goldenrod3"))
