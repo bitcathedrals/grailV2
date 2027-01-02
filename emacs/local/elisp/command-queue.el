@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'async-command-builders)
 (require 'idle-queue)
 

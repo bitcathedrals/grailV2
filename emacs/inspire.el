@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (setq
   words-of-encouragement '("The name is Bond. James Bond."
                            "These are your father's parentheses. Elegant weapons from a more civilized age."

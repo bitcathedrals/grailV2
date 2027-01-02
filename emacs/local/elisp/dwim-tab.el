@@ -1,5 +1,4 @@
 ;; -*- lexical-binding: nil; -*-
-
 ;;
 ;; dwim-tab is magic.
 ;;
