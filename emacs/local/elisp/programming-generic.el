@@ -6,11 +6,14 @@
 
 (require 'hideshow)
 
+(require 'subr-x)
+
 (require 'buffer-ring)
 (require 'custom-key)
 
 (require 'vcsh)
 (require 'eglot)
+
 (require 'syntax)
 
 ;;
