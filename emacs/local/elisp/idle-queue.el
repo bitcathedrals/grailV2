@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; how many idle seconds for the idle hook runs.
 (defconst idle-queue-delay 4)
 

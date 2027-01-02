@@ -1,3 +1,5 @@
+;; -*- lexical-binding: nil; -*-
+
 (require 'elisp-utilities)
 
 (require 'dynamic-ring)

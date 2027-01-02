@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'gnus)
 
 ;; it tries to pull bbdb-site which I will fix later

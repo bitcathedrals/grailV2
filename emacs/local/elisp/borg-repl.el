@@ -1,3 +1,5 @@
+;; -*- lexical-binding: nil; -*-
+
 (make-variable-buffer-local 'borg-repl/repl-name)
 (make-variable-buffer-local 'borg-repl/create-repl)
 (make-variable-buffer-local 'borg-repl/eval-line)

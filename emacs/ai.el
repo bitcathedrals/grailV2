@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (require 'agent-shell)
 
 (setq agent-shell-anthropic-authentication
