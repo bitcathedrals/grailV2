@@ -58,7 +58,7 @@
 ;; programming packages not dependent on third party support
 
 ;; "code-formatting" - filladapt is orphaned
-(use-grail-profiles 0 "code-highlighting" "parentheses")
+(use-grail-profiles 0 "code-highlighting" "parentheses" "syntax-move")
 
 ;; higher level functionality
 (use-grail-profiles 1 "emacs-lisp" "common-lisp" "scheme" "shell-scripting" "python")

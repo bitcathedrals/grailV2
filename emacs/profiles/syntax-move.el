@@ -1,3 +1,4 @@
+(require 'syntax)
 (require 'puni)
 
 (make-variable-buffer-local 'syntax-move/configured)
@@ -38,15 +39,6 @@
                 (call-interactively binding))
             (funcall binding))
         (syntax-move/error-msg  "syntax-move: no binding for - " (symbol-name binding))))
-
-
-(defun syntax-move/enabled ()
-    "syntax-move/enabled
-
-   return non-nil if syntax-move is enabled in the buffer.
-  "
-    (when (boundp 'syntax-move/configured)
-        t))
 
 (defun syntax-move/forward ()
     "syntax-move/forward
