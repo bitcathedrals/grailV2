@@ -1,4 +1,4 @@
-;; -*- lexical-binding: t; -*-
+;; -*- lexical-binding: nil; -*-
 
 (require 'woman)
 (require 'exec-path-from-shell)
@@ -65,7 +65,7 @@
         ((helper-paths (macos-path-helper))
 
             (new-exec-path exec-path)
-            (new-woman-path woman-path) )
+            (new-woman-path woman-path))
 
         (mapc
             (lambda (mac-path)
