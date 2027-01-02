@@ -54,7 +54,7 @@
         (progn
             (let ((succcess nil)
                   (time (elapsed
-                            (load (expand-file-name path))
+                            (ignore-errors (load (expand-file-name path)))
                             (setq success t))))
                 (grail-report-info "grail-load-profile" "load good:" path "elapsed:" time)
                 (if success
