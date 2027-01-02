@@ -1,4 +1,6 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
+
+(require 'elisp-utilities)
 
 (require 'programming-generic)
 (require 'dwim-tab)
@@ -18,6 +20,6 @@
     'bash-ts-mode-hook
     'bash-mode-hook)
 
-  'profile/shell-mode-setup)
+  (ignore-errors-wrapper 'profile/shell-mode-setup))
 
 (provide 'profile/shell-scripting)
