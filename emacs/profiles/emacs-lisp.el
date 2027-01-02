@@ -5,7 +5,6 @@
 (require 'custom-key)
 (require 'borg-repl)
 (require 'programming-generic)
-(require 'syntax)
 
 (defconst elisp/mode-name "elisp-mode")
 

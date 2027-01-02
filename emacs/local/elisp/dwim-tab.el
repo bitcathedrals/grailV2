@@ -1,7 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
 (require 'thingatpt)
-(require 'syntax)
+(require 'syntax-move)
 
 (defvar dwim-tab-register-expand nil
   "dwim-tab function for expanding registers")
@@ -175,8 +175,8 @@
             (not (looking-back "^"))
             (thing-at-point 'word))
 
-        ;; (when (syntax-move/enabled)
-        ;;     (syntax-move/forward))
+        (when (syntax-move/enabled)
+            (syntax-move/forward))
 
       (if (not (equal before (point)))
         t

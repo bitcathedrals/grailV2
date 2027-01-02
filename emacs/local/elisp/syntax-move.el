@@ -1,4 +1,5 @@
-(require 'syntax)
+;; -*- lexical-binding: t; -*-
+
 (require 'puni)
 
 (make-variable-buffer-local 'syntax-move/configured)
@@ -7,6 +8,9 @@
 (make-variable-buffer-local 'sytax-move/up)
 (make-variable-buffer-local 'syntax-move/down)
 (make-variable-buffer-local 'syntax-move/mark)
+
+(defun syntax-move/enabled ()
+    (boundp 'syntax-move/forward))
 
 (defun syntax-mode/bind-for-mode (mode)
     (syntax-move/bind-lang mode)

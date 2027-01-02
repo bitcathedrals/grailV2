@@ -1,4 +1,4 @@
-;; -*- lexical-binding: nil; -*-
+;; -*- lexical-binding: t; -*-
 
 (require 'subr-x)
 (require 'utilities)
@@ -14,7 +14,7 @@
 (require 'vcsh)
 (require 'eglot)
 
-(require 'syntax)
+(require 'syntax-move)
 
 ;;
 ;; some generic code editing stuff
