@@ -125,11 +125,12 @@
   (let* ((wrapper-name (format "ignore-wrap-%s" (symbol-name fn-sym)))
          (existing (intern-soft wrapper-name)))
     (if (and existing (fboundp existing))
-            (let ((wrapper-sym (intern wrapper-name)))
-                (fset wrapper-sym
-                      (lambda (&rest args)
-                          (ignore-errors
-                           (apply fn-sym args))))
-                wrapper-sym))))
+            existing
+        (let ((wrapper-sym (intern wrapper-name)))
+            (fset wrapper-sym
+                  (lambda (&rest args)
+                      (ignore-errors
+                          (apply fn-sym args))))
+            wrapper-sym))))
 
 (provide 'elisp-utilities)
