@@ -1,4 +1,6 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
+
+(require 'elisp-utilities)
 
 (require 'restclient)
 
@@ -25,4 +27,4 @@
 
   (programmming-mode-generic nil 'http-methods))
 
-(add-hook 'restclient-mode-hook 'setup-restclient)
+(add-hook 'restclient-mode-hook (ignore-errors-wrapper 'setup-restclient))

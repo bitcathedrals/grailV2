@@ -1,4 +1,6 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
+
+(require 'elisp-utilities)
 
 (require 'custom-key)
 (require 'borg-repl)
@@ -56,6 +58,6 @@
 
     (turn-on-dwim-tab 'lisp-indent-line))
 
-(add-hook 'emacs-lisp-mode-hook 'emacs-lisp/profile)
+(add-hook 'emacs-lisp-mode-hook (ignore-errors-wrapper 'emacs-lisp/profile))
 
 (provide 'profile/emacs-lisp)

@@ -1,4 +1,4 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 (defun goto-scheme ()
   (interactive)

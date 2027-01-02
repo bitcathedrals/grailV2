@@ -132,7 +132,7 @@
 
     (programming-mode-generic 'c++))
 
-(add-hook 'c++-mode-hook 'c++-mode-setup t)
+(add-hook 'c++-mode-hook (ignore-errors-wrapper 'c++-mode-setup) t)
 
 ;;
 ;; bash mode
@@ -163,7 +163,7 @@
     (interactive)
     (programming-mode-generic 'shell 'shell-mode-functions))
 
-(add-hook 'shell-mode-hook 'shell-mode-setup)
+(add-hook 'shell-mode-hook (ignore-errors-wrapper 'shell-mode-setup))
 
 ;;
 ;; python
@@ -210,7 +210,7 @@
         'python-ts-mode-hook
         'python-mode-hook)
 
-    'python/mode-setup)
+    (ignore-errors-wrapper 'python/mode-setup))
 
 ;;
 ;; java
@@ -242,7 +242,7 @@
 
     (dwim-tab-make-expander 'dwim-tab/after-word 'complete-at-point))
 
-(add-hook 'html-mode-hook 'html-mode/configuration)
+(add-hook 'html-mode-hook (ignore-errors-wrapper 'html-mode/configuration))
 
 ;;
 ;; cperl-mode

@@ -1,4 +1,4 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 (require 'woman)
 (require 'exec-path-from-shell)

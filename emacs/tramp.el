@@ -1,13 +1,13 @@
-;; -*-no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
-;;----------------------------------------------------------------------
+;;
 ;; tramp setup for emacs.
-;;----------------------------------------------------------------------
+;;
 
 (require 'tramp)
 
-                                        ; tramp-chunksize is defensive to reduce problems with hangs from sending
-                                        ; to large of chunks
+; tramp-chunksize is defensive to reduce problems with hangs from sending
+; to large of chunks
 
 (setq-default
  tramp-shell-prompt-pattern  "$"

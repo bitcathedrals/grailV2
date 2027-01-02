@@ -1,8 +1,9 @@
-;; -*- lexical-binding: t; no-byte-compile: t; -*-
+;; -*- lexical-binding: t; -*-
 
 ;;
 ;; slime
 ;;
+
 (require 'borg-repl)
 (require 'mode-tools)
 (require 'profile/common-lisp)
