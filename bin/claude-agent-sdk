@@ -3,4 +3,5 @@
 BIN=$(dirname $0)
 GRAIL=$(dirname $BIN)
 
-cd ${GRAIL}/acp && exec npx claude-agent-sdk
+cd ${GRAIL}/acp && exec npx anthropic-ai-sdk
+
