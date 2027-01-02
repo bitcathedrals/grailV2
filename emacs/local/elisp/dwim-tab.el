@@ -1,5 +1,17 @@
 ;; -*- lexical-binding: nil; -*-
 
+;;
+;; dwim-tab is magic.
+;;
+;; 1. local context detection -> expander/action
+;; 2. global context detection -> expander/action
+;; 3. completion after word
+;; 4. syntax navigation
+;; 5. indentation
+;;
+;; One tab to rule them all.
+;;
+
 (require 'thingatpt)
 (require 'syntax-move)
 
