@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 
 (defconst grail-micparen-background "grey20")
 
